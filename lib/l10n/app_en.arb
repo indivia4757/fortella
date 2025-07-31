@@ -1,0 +1,206 @@
+{
+  "appTitle": "Fortella",
+  "@appTitle": {
+    "description": "The title of the application"
+  },
+  "palmReading": "Palm Reading",
+  "@palmReading": {
+    "description": "Palm reading menu title"
+  },
+  "faceReading": "Face Reading",
+  "@faceReading": {
+    "description": "Face reading menu title"
+  },
+  "palmInstruction": "Take photos of both your left and right hands",
+  "@palmInstruction": {
+    "description": "Instruction for palm reading"
+  },
+  "faceInstruction": "Take or select a photo of your face",
+  "@faceInstruction": {
+    "description": "Instruction for face reading"
+  },
+  "aiAnalysisDescription": "AI analyzes your photos to provide personalized fortune readings",
+  "@aiAnalysisDescription": {
+    "description": "Description of AI analysis"
+  },
+  "palmAnalysisDescription": "AI comprehensively analyzes both hands for more accurate fortune readings",
+  "@palmAnalysisDescription": {
+    "description": "Description of palm analysis"
+  },
+  "leftHand": "Left Hand",
+  "@leftHand": {
+    "description": "Left hand label"
+  },
+  "rightHand": "Right Hand", 
+  "@rightHand": {
+    "description": "Right hand label"
+  },
+  "leftHandDescription": "Innate Fortune",
+  "@leftHandDescription": {
+    "description": "Left hand description"
+  },
+  "rightHandDescription": "Acquired Fortune",
+  "@rightHandDescription": {
+    "description": "Right hand description"
+  },
+  "leftHandDetail": "Natural personality and abilities",
+  "@leftHandDetail": {
+    "description": "Left hand detailed description"
+  },
+  "rightHandDetail": "Current situation and effort results",
+  "@rightHandDetail": {
+    "description": "Right hand detailed description"
+  },
+  "takePhoto": "Take Photo",
+  "@takePhoto": {
+    "description": "Take photo button"
+  },
+  "retakePhoto": "Retake Photo", 
+  "@retakePhoto": {
+    "description": "Retake photo button"
+  },
+  "takeFromCamera": "Take from Camera",
+  "@takeFromCamera": {
+    "description": "Camera option"
+  },
+  "selectFromGallery": "Select from Gallery",
+  "@selectFromGallery": {
+    "description": "Gallery option"
+  },
+  "selectAgain": "Select Again",
+  "@selectAgain": {
+    "description": "Select again button"
+  },
+  "analyzeFortune": "Analyze Fortune",
+  "@analyzeFortune": {
+    "description": "Analyze fortune button"
+  },
+  "comprehensivePalmAnalysis": "Comprehensive Palm Analysis",
+  "@comprehensivePalmAnalysis": {
+    "description": "Comprehensive palm analysis button"
+  },
+  "leftHandAnalysis": "Left Hand Analysis",
+  "@leftHandAnalysis": {
+    "description": "Left hand analysis button"
+  },
+  "rightHandAnalysis": "Right Hand Analysis",
+  "@rightHandAnalysis": {
+    "description": "Right hand analysis button"
+  },
+  "analyzingPhoto": "AI is analyzing your photo...",
+  "@analyzingPhoto": {
+    "description": "Loading message during analysis"
+  },
+  "error": "Error",
+  "@error": {
+    "description": "Error dialog title"
+  },
+  "ok": "OK",
+  "@ok": {
+    "description": "OK button"
+  },
+  "imageSelectionError": "Image selection error: {error}",
+  "@imageSelectionError": {
+    "description": "Image selection error message",
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "fortuneAnalysisError": "Fortune analysis error: {error}",
+  "@fortuneAnalysisError": {
+    "description": "Fortune analysis error message", 
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "comprehensivePalmResult": "Comprehensive Palm Analysis Result",
+  "@comprehensivePalmResult": {
+    "description": "Comprehensive palm analysis result title"
+  },
+  "leftHandResult": "Left Hand Analysis Result",
+  "@leftHandResult": {
+    "description": "Left hand analysis result title"
+  },
+  "rightHandResult": "Right Hand Analysis Result", 
+  "@rightHandResult": {
+    "description": "Right hand analysis result title"
+  },
+  "faceReadingResult": "Face Reading Result",
+  "@faceReadingResult": {
+    "description": "Face reading result title"
+  },
+  "aiFortuneDescription": "AI provides your fortune reading",
+  "@aiFortuneDescription": {
+    "description": "AI fortune description on home screen"
+  },
+  "fortuneCheckDescription": "Check your unique fortune through palm or face reading",
+  "@fortuneCheckDescription": {
+    "description": "Fortune check description on home screen"
+  },
+  "leftHandLabel": "Left Hand (Innate Fortune)",
+  "@leftHandLabel": {
+    "description": "Left hand section label"
+  },
+  "rightHandLabel": "Right Hand (Acquired Fortune)",
+  "@rightHandLabel": {
+    "description": "Right hand section label"
+  },
+  "retakePhoto": "Retake Photo",
+  "@retakePhoto": {
+    "description": "Retake photo button"
+  },
+  "imageSelectionError": "Image selection error: {error}",
+  "@imageSelectionError": {
+    "description": "Image selection error message",
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "fortuneAnalysisError": "Fortune analysis error: {error}",
+  "@fortuneAnalysisError": {
+    "description": "Fortune analysis error message",
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "analyzeComprehensivePalm": "Comprehensive Palm Analysis",
+  "@analyzeComprehensivePalm": {
+    "description": "Comprehensive palm analysis button"
+  },
+  "analyzeLeftHand": "Left Hand Analysis",
+  "@analyzeLeftHand": {
+    "description": "Left hand analysis button"
+  },
+  "analyzeRightHand": "Right Hand Analysis",
+  "@analyzeRightHand": {
+    "description": "Right hand analysis button"
+  },
+  "analysisInProgress": "AI is analyzing your photo...",
+  "@analysisInProgress": {
+    "description": "Loading message during analysis"
+  },
+  "copyResult": "Copy Result",
+  "@copyResult": {
+    "description": "Copy result button"
+  },
+  "shareResult": "Share Result",
+  "@shareResult": {
+    "description": "Share result button"
+  },
+  "copiedToClipboard": "Copied to clipboard",
+  "@copiedToClipboard": {
+    "description": "Copied to clipboard message"
+  },
+  "shareTitle": "Fortella - AI Fortune Analysis Result",
+  "@shareTitle": {
+    "description": "Share title for sharing fortune results"
+  }
+} 
