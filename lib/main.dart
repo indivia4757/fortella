@@ -5,6 +5,8 @@ import 'package:provider/provider.dart';
 import 'screens/home_screen.dart';
 import 'services/language_service.dart';
 import 'services/ad_service.dart';
+import 'services/user_profile_service.dart';
+import 'services/report_service.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -12,8 +14,15 @@ void main() async {
   // AdMob 초기화
   await AdService.initialize();
   
+  // Supabase 초기화 (신고 기능용)
+  await ReportService.initialize();
+  
   final languageService = LanguageService();
   await languageService.loadLanguage();
+  
+  // UserProfile 서비스 초기화
+  final userProfileService = UserProfileService();
+  await userProfileService.initialize();
   
   runApp(
     ChangeNotifierProvider.value(
@@ -48,6 +57,7 @@ class MyApp extends StatelessWidget {
           supportedLocales: const [
             Locale('ko', ''), // Korean (기본)
             Locale('en', ''), // English
+            Locale('zh', ''), // Chinese (Simplified)
           ],
           localeResolutionCallback: (locale, supportedLocales) {
             // 사용자가 설정한 언어가 있으면 그것을 우선 사용

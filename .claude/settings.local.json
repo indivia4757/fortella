@@ -1,0 +1,31 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(flutter analyze:*)",
+      "Bash(find:*)",
+      "Bash(ls:*)",
+      "Bash(flutter:*)",
+      "Bash(/usr/local/bin/flutter --version)",
+      "Bash(/opt/homebrew/bin/flutter --version)",
+      "Bash(echo $PATH)",
+      "Bash(/Users/gme/development/flutter/bin/flutter analyze)",
+      "Bash(/Users/gme/development/flutter/bin/flutter analyze lib/screens/couple_compatibility_screen.dart)",
+      "Bash(/Users/gme/development/flutter/bin/flutter build apk --dry-run)",
+      "Bash(/Users/gme/development/flutter/bin/flutter pub get)",
+      "Bash(/Users/gme/development/flutter/bin/flutter analyze lib/screens/home_screen.dart)",
+      "Bash(/Users/gme/development/flutter/bin/flutter gen-l10n)",
+      "Bash(/Users/gme/development/flutter/bin/flutter clean)",
+      "Bash(pod install:*)",
+      "Bash(/Users/gme/development/flutter/bin/flutter build ios --release --no-codesign)",
+      "Bash(python3:*)",
+      "Bash(keytool:*)",
+      "Bash(/Users/gme/development/flutter/bin/flutter build appbundle --release)",
+      "Bash(mv:*)",
+      "Bash(export PATH=\"$PATH:/Users/gme/development/flutter/bin\")",
+      "Bash(xcrun simctl list:*)",
+      "Bash(/usr/bin/xcrun simctl boot \"8AA55998-FE6F-455B-85B5-2730453F036D\")",
+      "Bash(/usr/bin/open:*)"
+    ],
+    "deny": []
+  }
+}

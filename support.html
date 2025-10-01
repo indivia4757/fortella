@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fortella - 지원 및 고객 서비스</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        .logo {
+            font-size: 36px;
+            font-weight: bold;
+            color: #E94560;
+            margin-bottom: 10px;
+        }
+        .subtitle {
+            font-size: 18px;
+            color: #666;
+            margin-bottom: 30px;
+        }
+        .lang-switch {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .lang-switch a {
+            color: #E94560;
+            text-decoration: none;
+            margin: 0 15px;
+            font-weight: bold;
+            padding: 8px 16px;
+            border: 2px solid #E94560;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+        }
+        .lang-switch a:hover, .lang-switch a.active {
+            background-color: #E94560;
+            color: white;
+        }
+        .support-section {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border-left: 5px solid #E94560;
+        }
+        .contact-method {
+            display: flex;
+            align-items: center;
+            padding: 20px;
+            background: white;
+            border-radius: 10px;
+            margin: 15px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+        .contact-method:hover {
+            transform: translateY(-2px);
+        }
+        .contact-icon {
+            font-size: 24px;
+            margin-right: 20px;
+            width: 40px;
+            text-align: center;
+        }
+        .contact-info h3 {
+            margin: 0 0 10px 0;
+            color: #0F3460;
+        }
+        .contact-info p {
+            margin: 0;
+            color: #666;
+        }
+        .contact-link {
+            color: #E94560;
+            font-weight: bold;
+            text-decoration: none;
+        }
+        .contact-link:hover {
+            text-decoration: underline;
+        }
+        .faq-section {
+            margin: 30px 0;
+        }
+        .faq-item {
+            background: white;
+            border-radius: 10px;
+            margin: 15px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        .faq-question {
+            background: #f1f3f4;
+            padding: 20px;
+            cursor: pointer;
+            font-weight: bold;
+            color: #0F3460;
+            border-bottom: 1px solid #ddd;
+        }
+        .faq-answer {
+            padding: 20px;
+            display: none;
+        }
+        .faq-answer.active {
+            display: block;
+        }
+        .app-info {
+            text-align: center;
+            margin: 40px 0;
+            padding: 30px;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            border-radius: 15px;
+            color: white;
+        }
+        .version-info {
+            font-size: 14px;
+            color: #666;
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+        }
+        h1, h2 {
+            color: #0F3460;
+        }
+        h2 {
+            border-bottom: 2px solid #E94560;
+            padding-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo">🔮 Fortella</div>
+            <div class="subtitle">AI 손금·관상 운세 앱</div>
+        </div>
+
+        <div class="lang-switch">
+            <a href="#ko" class="active">한국어</a>
+            <a href="#en">English</a>
+        </div>
+
+        <!-- 한국어 버전 -->
+        <div id="ko">
+            <h1>지원 및 고객 서비스</h1>
+            
+            <div class="app-info">
+                <h2>안녕하세요! 👋</h2>
+                <p>Fortella를 이용해 주셔서 감사합니다. 궁금한 점이나 문제가 있으시면 언제든지 연락해 주세요.</p>
+            </div>
+
+            <div class="support-section">
+                <h2>📞 연락처</h2>
+                
+                <div class="contact-method">
+                    <div class="contact-icon">📧</div>
+                    <div class="contact-info">
+                        <h3>이메일 지원</h3>
+                        <p>가장 빠른 응답을 위해 이메일로 연락해 주세요</p>
+                        <a href="mailto:support@fortella.app" class="contact-link">support@fortella.app</a>
+                    </div>
+                </div>
+
+                <div class="contact-method">
+                    <div class="contact-icon">🔒</div>
+                    <div class="contact-info">
+                        <h3>개인정보 관련 문의</h3>
+                        <p>개인정보 처리 및 보호에 관한 문의사항</p>
+                        <a href="mailto:privacy@fortella.app" class="contact-link">privacy@fortella.app</a>
+                    </div>
+                </div>
+
+                <div class="contact-method">
+                    <div class="contact-icon">⏰</div>
+                    <div class="contact-info">
+                        <h3>응답 시간</h3>
+                        <p>평일 기준 24-48시간 내 응답드립니다</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="faq-section">
+                <h2>💡 자주 묻는 질문</h2>
+                
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq('faq1')">
+                        Q. 업로드한 사진은 안전한가요?
+                    </div>
+                    <div class="faq-answer" id="faq1">
+                        <p>네, 완전히 안전합니다. 업로드된 모든 사진은 분석 완료 즉시 자동으로 삭제되며, 어떤 서버나 기기에도 저장되지 않습니다.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq('faq2')">
+                        Q. 분석 결과가 정확한가요?
+                    </div>
+                    <div class="faq-answer" id="faq2">
+                        <p>Fortella는 엔터테인먼트 목적의 앱입니다. AI 분석 결과는 재미를 위한 것이며, 과학적 근거나 의학적 조언이 아닙니다.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq('faq3')">
+                        Q. 앱이 작동하지 않아요
+                    </div>
+                    <div class="faq-answer" id="faq3">
+                        <p>앱을 완전히 종료한 후 다시 실행해 보세요. 문제가 지속되면 기기 모델, iOS 버전, 앱 버전과 함께 support@fortella.app로 문의해 주세요.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq('faq4')">
+                        Q. 환불이 가능한가요?
+                    </div>
+                    <div class="faq-answer" id="faq4">
+                        <p>Fortella는 무료 앱입니다. 광고 제거나 유료 기능이 있다면 App Store 환불 정책에 따라 처리됩니다.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="support-section">
+                <h2>📱 문의 시 포함해 주세요</h2>
+                <ul>
+                    <li>기기 모델 (예: iPhone 14 Pro)</li>
+                    <li>iOS 버전 (예: iOS 17.1)</li>
+                    <li>앱 버전 (설정 > 일반 > Fortella 앱 정보)</li>
+                    <li>문제 상황에 대한 자세한 설명</li>
+                    <li>스크린샷 (가능한 경우)</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- English Version -->
+        <div id="en" style="display: none;">
+            <h1>Support & Customer Service</h1>
+            
+            <div class="app-info">
+                <h2>Hello! 👋</h2>
+                <p>Thank you for using Fortella. If you have any questions or issues, please don't hesitate to contact us.</p>
+            </div>
+
+            <div class="support-section">
+                <h2>📞 Contact Information</h2>
+                
+                <div class="contact-method">
+                    <div class="contact-icon">📧</div>
+                    <div class="contact-info">
+                        <h3>Email Support</h3>
+                        <p>Contact us via email for the fastest response</p>
+                        <a href="mailto:support@fortella.app" class="contact-link">support@fortella.app</a>
+                    </div>
+                </div>
+
+                <div class="contact-method">
+                    <div class="contact-icon">🔒</div>
+                    <div class="contact-info">
+                        <h3>Privacy Inquiries</h3>
+                        <p>Questions about personal data processing and protection</p>
+                        <a href="mailto:privacy@fortella.app" class="contact-link">privacy@fortella.app</a>
+                    </div>
+                </div>
+
+                <div class="contact-method">
+                    <div class="contact-icon">⏰</div>
+                    <div class="contact-info">
+                        <h3>Response Time</h3>
+                        <p>We respond within 24-48 hours on business days</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="faq-section">
+                <h2>💡 Frequently Asked Questions</h2>
+                
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq('faq1-en')">
+                        Q. Are uploaded photos safe?
+                    </div>
+                    <div class="faq-answer" id="faq1-en">
+                        <p>Yes, completely safe. All uploaded photos are automatically deleted immediately after analysis completion and are not stored on any server or device.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq('faq2-en')">
+                        Q. Are the analysis results accurate?
+                    </div>
+                    <div class="faq-answer" id="faq2-en">
+                        <p>Fortella is an entertainment-purpose app. AI analysis results are for fun and are not scientific evidence or medical advice.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq('faq3-en')">
+                        Q. The app is not working
+                    </div>
+                    <div class="faq-answer" id="faq3-en">
+                        <p>Try completely closing the app and restarting it. If the problem persists, please contact support@fortella.app with your device model, iOS version, and app version.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq('faq4-en')">
+                        Q. Can I get a refund?
+                    </div>
+                    <div class="faq-answer" id="faq4-en">
+                        <p>Fortella is a free app. If there are ad removal or premium features, refunds are processed according to App Store refund policy.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="support-section">
+                <h2>📱 Please Include When Contacting</h2>
+                <ul>
+                    <li>Device model (e.g., iPhone 14 Pro)</li>
+                    <li>iOS version (e.g., iOS 17.1)</li>
+                    <li>App version (Settings > General > Fortella app info)</li>
+                    <li>Detailed description of the issue</li>
+                    <li>Screenshots (if possible)</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="version-info">
+            <p>Fortella v1.0 | YSoft | 2024</p>
+            <p><a href="privacy_policy_deploy/" style="color: #666;">개인정보처리방침 | Privacy Policy</a></p>
+        </div>
+    </div>
+
+    <script>
+        function toggleFaq(faqId) {
+            const answer = document.getElementById(faqId);
+            const isActive = answer.classList.contains('active');
+            
+            // Close all FAQ answers
+            document.querySelectorAll('.faq-answer').forEach(item => {
+                item.classList.remove('active');
+            });
+            
+            // Toggle current FAQ
+            if (!isActive) {
+                answer.classList.add('active');
+            }
+        }
+
+        // Language switching functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const hash = window.location.hash;
+            if (hash === '#en') {
+                showEnglish();
+            } else {
+                showKorean();
+            }
+        });
+
+        function showKorean() {
+            document.getElementById('ko').style.display = 'block';
+            document.getElementById('en').style.display = 'none';
+            document.querySelector('.lang-switch a[href="#ko"]').classList.add('active');
+            document.querySelector('.lang-switch a[href="#en"]').classList.remove('active');
+        }
+
+        function showEnglish() {
+            document.getElementById('ko').style.display = 'none';
+            document.getElementById('en').style.display = 'block';
+            document.querySelector('.lang-switch a[href="#ko"]').classList.remove('active');
+            document.querySelector('.lang-switch a[href="#en"]').classList.add('active');
+        }
+
+        // Handle language switch clicks
+        document.querySelectorAll('.lang-switch a').forEach(function(link) {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = this.getAttribute('href');
+                
+                if (target === '#ko') {
+                    showKorean();
+                } else if (target === '#en') {
+                    showEnglish();
+                }
+                
+                window.location.hash = target;
+            });
+        });
+    </script>
+</body>
+</html>

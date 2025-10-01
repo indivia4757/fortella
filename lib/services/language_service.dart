@@ -50,5 +50,6 @@ class LanguageService extends ChangeNotifier {
   static const List<Map<String, String>> supportedLanguages = [
     {'code': 'ko', 'name': '한국어', 'flag': '🇰🇷'}, // 기본 언어
     {'code': 'en', 'name': 'English', 'flag': '🇺🇸'},
+    {'code': 'zh', 'name': '中文', 'flag': '🇨🇳'},
   ];
 } 

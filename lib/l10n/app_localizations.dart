@@ -7,6 +7,7 @@ import 'package:intl/intl.dart' as intl;
 
 import 'app_localizations_en.dart';
 import 'app_localizations_ko.dart';
+import 'app_localizations_zh.dart';
 
 // ignore_for_file: type=lint
 
@@ -96,6 +97,7 @@ abstract class AppLocalizations {
   static const List<Locale> supportedLocales = <Locale>[
     Locale('en'),
     Locale('ko'),
+    Locale('zh'),
   ];
 
   /// The title of the application
@@ -119,7 +121,7 @@ abstract class AppLocalizations {
   /// Instruction for palm reading
   ///
   /// In en, this message translates to:
-  /// **'Take photos of both your left and right hands'**
+  /// **'Take photos of your left hand, right hand, or both'**
   String get palmInstruction;
 
   /// Instruction for face reading
@@ -137,7 +139,7 @@ abstract class AppLocalizations {
   /// Description of palm analysis
   ///
   /// In en, this message translates to:
-  /// **'AI comprehensively analyzes both hands for more accurate fortune readings'**
+  /// **'Analysis is possible with just one hand\nBoth hands provide more accurate results'**
   String get palmAnalysisDescription;
 
   /// Left hand label
@@ -185,7 +187,7 @@ abstract class AppLocalizations {
   /// Retake photo button
   ///
   /// In en, this message translates to:
-  /// **'Retake Photo'**
+  /// **'Retake'**
   String get retakePhoto;
 
   /// Camera option
@@ -355,6 +357,888 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Fortella - AI Fortune Analysis Result'**
   String get shareTitle;
+
+  /// Couple compatibility menu title
+  ///
+  /// In en, this message translates to:
+  /// **'Couple Compatibility'**
+  String get coupleCompatibility;
+
+  /// Couple compatibility description
+  ///
+  /// In en, this message translates to:
+  /// **'Check compatibility with two photos'**
+  String get coupleCompatibilityDescription;
+
+  /// Couple compatibility analysis page title
+  ///
+  /// In en, this message translates to:
+  /// **'Couple Compatibility Analysis'**
+  String get coupleCompatibilityAnalysis;
+
+  /// Face compatibility analysis description
+  ///
+  /// In en, this message translates to:
+  /// **'Upload photos of two people\'s faces and AI will analyze their compatibility'**
+  String get faceCompatibilityDescription;
+
+  /// Palm compatibility analysis description
+  ///
+  /// In en, this message translates to:
+  /// **'Upload palm photos of two people and AI will analyze their palm compatibility'**
+  String get palmCompatibilityDescription;
+
+  /// Analysis method selection title
+  ///
+  /// In en, this message translates to:
+  /// **'Select Analysis Method'**
+  String get analysisMethodSelection;
+
+  /// Face compatibility option
+  ///
+  /// In en, this message translates to:
+  /// **'Face Compatibility'**
+  String get faceCompatibility;
+
+  /// Face analysis subtitle
+  ///
+  /// In en, this message translates to:
+  /// **'Face Analysis'**
+  String get faceAnalysis;
+
+  /// Palm compatibility option
+  ///
+  /// In en, this message translates to:
+  /// **'Palm Compatibility'**
+  String get palmCompatibility;
+
+  /// Palm analysis subtitle
+  ///
+  /// In en, this message translates to:
+  /// **'Palm Analysis'**
+  String get palmAnalysis;
+
+  /// First person label
+  ///
+  /// In en, this message translates to:
+  /// **'First Person'**
+  String get firstPerson;
+
+  /// Second person label
+  ///
+  /// In en, this message translates to:
+  /// **'Second Person'**
+  String get secondPerson;
+
+  /// Camera button
+  ///
+  /// In en, this message translates to:
+  /// **'Camera'**
+  String get camera;
+
+  /// Gallery button
+  ///
+  /// In en, this message translates to:
+  /// **'Gallery'**
+  String get gallery;
+
+  /// Analyze compatibility button
+  ///
+  /// In en, this message translates to:
+  /// **'Analyze Compatibility'**
+  String get analyzeCompatibility;
+
+  /// Analyze palm compatibility button
+  ///
+  /// In en, this message translates to:
+  /// **'Analyze Palm Compatibility'**
+  String get analyzePalmCompatibility;
+
+  /// Analyzing compatibility loading message
+  ///
+  /// In en, this message translates to:
+  /// **'Analyzing compatibility...'**
+  String get analyzingCompatibility;
+
+  /// Analyzing palm compatibility loading message
+  ///
+  /// In en, this message translates to:
+  /// **'Analyzing palm compatibility...'**
+  String get analyzingPalmCompatibility;
+
+  /// Compatibility analysis result title
+  ///
+  /// In en, this message translates to:
+  /// **'Compatibility Analysis Result'**
+  String get compatibilityAnalysisResult;
+
+  /// Palm compatibility analysis result title
+  ///
+  /// In en, this message translates to:
+  /// **'Palm Compatibility Analysis Result'**
+  String get palmCompatibilityAnalysisResult;
+
+  /// Compatibility analysis error message
+  ///
+  /// In en, this message translates to:
+  /// **'Compatibility analysis error: {error}'**
+  String compatibilityAnalysisError(String error);
+
+  /// Report content button
+  ///
+  /// In en, this message translates to:
+  /// **'Report Content'**
+  String get reportContent;
+
+  /// Report dialog title
+  ///
+  /// In en, this message translates to:
+  /// **'Report Inappropriate Content'**
+  String get reportTitle;
+
+  /// Report dialog description
+  ///
+  /// In en, this message translates to:
+  /// **'If you found inappropriate or offensive content, please let us know.'**
+  String get reportDescription;
+
+  /// Report reason input hint
+  ///
+  /// In en, this message translates to:
+  /// **'Please describe the reason for reporting...'**
+  String get reportReasonHint;
+
+  /// Cancel button
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get cancel;
+
+  /// Submit button
+  ///
+  /// In en, this message translates to:
+  /// **'Submit'**
+  String get submit;
+
+  /// Report submitted success message
+  ///
+  /// In en, this message translates to:
+  /// **'Report submitted successfully'**
+  String get reportSubmitted;
+
+  /// Report submission error message
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to submit report: {error}'**
+  String reportError(String error);
+
+  /// Message when ad is watched and analysis starts
+  ///
+  /// In en, this message translates to:
+  /// **'Ad watched - starting analysis automatically.'**
+  String get adWatchedAutoAnalysis;
+
+  /// Message when ad is skipped for palm reading
+  ///
+  /// In en, this message translates to:
+  /// **'You need to watch the ad to analyze palm reading. Please press the button again.'**
+  String get adSkippedPalmMessage;
+
+  /// Message when ad is skipped for face reading
+  ///
+  /// In en, this message translates to:
+  /// **'You need to watch the ad to analyze face reading. Please press the button again.'**
+  String get adSkippedFaceMessage;
+
+  /// Message when ad is loading for palm reading
+  ///
+  /// In en, this message translates to:
+  /// **'Loading ad. Please try palm reading analysis again in a moment.'**
+  String get adLoadingPalmMessage;
+
+  /// Message when ad is loading for face reading
+  ///
+  /// In en, this message translates to:
+  /// **'Loading ad. Please try face reading analysis again in a moment.'**
+  String get adLoadingFaceMessage;
+
+  /// Message when ad is not watched
+  ///
+  /// In en, this message translates to:
+  /// **'Ad not watched. Please press the analysis button again or watch the ad.'**
+  String get adNotWatchedMessage;
+
+  /// Message when ad is loading
+  ///
+  /// In en, this message translates to:
+  /// **'Loading ad. Please try again in a moment.'**
+  String get adLoadingWaitMessage;
+
+  /// Copy failed error message
+  ///
+  /// In en, this message translates to:
+  /// **'Copy failed: {error}'**
+  String copyFailed(String error);
+
+  /// Share failed error message
+  ///
+  /// In en, this message translates to:
+  /// **'Share failed: {error}'**
+  String shareFailed(String error);
+
+  /// Report processing message
+  ///
+  /// In en, this message translates to:
+  /// **'Processing report...'**
+  String get reportProcessing;
+
+  /// Unknown error message
+  ///
+  /// In en, this message translates to:
+  /// **'An unknown error occurred.'**
+  String get unknownError;
+
+  /// Profile settings screen title
+  ///
+  /// In en, this message translates to:
+  /// **'Profile Settings'**
+  String get profileSettings;
+
+  /// Name label
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get name;
+
+  /// Name input hint
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your name'**
+  String get nameHint;
+
+  /// Birth date label
+  ///
+  /// In en, this message translates to:
+  /// **'Birth Date'**
+  String get birthDate;
+
+  /// Birth date selection hint
+  ///
+  /// In en, this message translates to:
+  /// **'Select your birth date'**
+  String get birthDateHint;
+
+  /// Birth time label
+  ///
+  /// In en, this message translates to:
+  /// **'Birth Time'**
+  String get birthTime;
+
+  /// Birth time selection hint
+  ///
+  /// In en, this message translates to:
+  /// **'Select your birth time'**
+  String get birthTimeHint;
+
+  /// Gender label
+  ///
+  /// In en, this message translates to:
+  /// **'Gender'**
+  String get gender;
+
+  /// Male gender option
+  ///
+  /// In en, this message translates to:
+  /// **'Male'**
+  String get male;
+
+  /// Female gender option
+  ///
+  /// In en, this message translates to:
+  /// **'Female'**
+  String get female;
+
+  /// Profile information section title
+  ///
+  /// In en, this message translates to:
+  /// **'Profile Information'**
+  String get profileInfo;
+
+  /// Save profile button text
+  ///
+  /// In en, this message translates to:
+  /// **'Save Profile'**
+  String get saveProfile;
+
+  /// Profile saved success message
+  ///
+  /// In en, this message translates to:
+  /// **'Profile saved successfully.'**
+  String get profileSaved;
+
+  /// Notification dialog title
+  ///
+  /// In en, this message translates to:
+  /// **'Notification'**
+  String get notification;
+
+  /// Enter name validation message
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter your name.'**
+  String get enterName;
+
+  /// Select birth date validation message
+  ///
+  /// In en, this message translates to:
+  /// **'Please select your birth date.'**
+  String get selectBirthDate;
+
+  /// Select birth time validation message
+  ///
+  /// In en, this message translates to:
+  /// **'Please select your birth time.'**
+  String get selectBirthTime;
+
+  /// Select gender validation message
+  ///
+  /// In en, this message translates to:
+  /// **'Please select your gender.'**
+  String get selectGender;
+
+  /// No description provided for @age.
+  ///
+  /// In en, this message translates to:
+  /// **'Age'**
+  String get age;
+
+  /// No description provided for @ageYears.
+  ///
+  /// In en, this message translates to:
+  /// **'{age} years old'**
+  String ageYears(Object age);
+
+  /// No description provided for @birthTimeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Birth Time'**
+  String get birthTimeLabel;
+
+  /// No description provided for @fortuneInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Fortune Information'**
+  String get fortuneInfo;
+
+  /// No description provided for @zodiacSign.
+  ///
+  /// In en, this message translates to:
+  /// **'Zodiac Sign'**
+  String get zodiacSign;
+
+  /// No description provided for @chineseZodiac.
+  ///
+  /// In en, this message translates to:
+  /// **'Chinese Zodiac'**
+  String get chineseZodiac;
+
+  /// No description provided for @fourPillars.
+  ///
+  /// In en, this message translates to:
+  /// **'Four Pillars'**
+  String get fourPillars;
+
+  /// No description provided for @palmImages.
+  ///
+  /// In en, this message translates to:
+  /// **'Palm Images'**
+  String get palmImages;
+
+  /// No description provided for @addImage.
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get addImage;
+
+  /// No description provided for @changeImage.
+  ///
+  /// In en, this message translates to:
+  /// **'Change'**
+  String get changeImage;
+
+  /// No description provided for @deleteImage.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get deleteImage;
+
+  /// No description provided for @selectImageSource.
+  ///
+  /// In en, this message translates to:
+  /// **'Select Image Source'**
+  String get selectImageSource;
+
+  /// No description provided for @leftHandImageSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Left hand image saved successfully.'**
+  String get leftHandImageSaved;
+
+  /// No description provided for @rightHandImageSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Right hand image saved successfully.'**
+  String get rightHandImageSaved;
+
+  /// No description provided for @imageSaveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to save image.'**
+  String get imageSaveFailed;
+
+  /// No description provided for @imageSelectionFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Image selection error: {error}'**
+  String imageSelectionFailed(Object error);
+
+  /// No description provided for @deleteImageTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete Image'**
+  String get deleteImageTitle;
+
+  /// No description provided for @deleteLeftHandConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Do you want to delete the left hand image?'**
+  String get deleteLeftHandConfirm;
+
+  /// No description provided for @deleteRightHandConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Do you want to delete the right hand image?'**
+  String get deleteRightHandConfirm;
+
+  /// No description provided for @leftHandImageDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Left hand image deleted successfully.'**
+  String get leftHandImageDeleted;
+
+  /// No description provided for @rightHandImageDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Right hand image deleted successfully.'**
+  String get rightHandImageDeleted;
+
+  /// No description provided for @selectImageMethod.
+  ///
+  /// In en, this message translates to:
+  /// **'Select Image Method'**
+  String get selectImageMethod;
+
+  /// No description provided for @useProfileImage.
+  ///
+  /// In en, this message translates to:
+  /// **'Use Profile Image'**
+  String get useProfileImage;
+
+  /// No description provided for @noProfileImage.
+  ///
+  /// In en, this message translates to:
+  /// **'No {hand} image saved in profile.'**
+  String noProfileImage(Object hand);
+
+  /// No description provided for @sajuFortune.
+  ///
+  /// In en, this message translates to:
+  /// **'Saju Fortune'**
+  String get sajuFortune;
+
+  /// No description provided for @sajuFortuneDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Analyze Saju with birth date and time'**
+  String get sajuFortuneDescription;
+
+  /// No description provided for @biorhythm.
+  ///
+  /// In en, this message translates to:
+  /// **'Biorhythm'**
+  String get biorhythm;
+
+  /// No description provided for @todayFortune.
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s Fortune'**
+  String get todayFortune;
+
+  /// No description provided for @monthlyFortune.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly Fortune'**
+  String get monthlyFortune;
+
+  /// No description provided for @biorhythmDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Physical, Emotional, Intellectual Rhythm'**
+  String get biorhythmDescription;
+
+  /// No description provided for @todayFortuneDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s fortune reading'**
+  String get todayFortuneDescription;
+
+  /// No description provided for @monthlyFortuneDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'This month\'s fortune reading'**
+  String get monthlyFortuneDescription;
+
+  /// No description provided for @adRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Ad Required'**
+  String get adRequired;
+
+  /// No description provided for @adRequiredMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Ad not fully watched.\nPlease watch the ad to access {feature}.'**
+  String adRequiredMessage(Object feature);
+
+  /// No description provided for @biorhythmAdRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Please watch the ad to view biorhythm.'**
+  String get biorhythmAdRequired;
+
+  /// No description provided for @todayFortuneAdRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Please watch the ad to view today\'s fortune.'**
+  String get todayFortuneAdRequired;
+
+  /// No description provided for @monthlyFortuneAdRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Please watch the ad to view monthly fortune.'**
+  String get monthlyFortuneAdRequired;
+
+  /// No description provided for @analyzing.
+  ///
+  /// In en, this message translates to:
+  /// **'Analyzing...'**
+  String get analyzing;
+
+  /// No description provided for @calculatingBiorhythm.
+  ///
+  /// In en, this message translates to:
+  /// **'Calculating biorhythm...'**
+  String get calculatingBiorhythm;
+
+  /// No description provided for @generatingTodayFortune.
+  ///
+  /// In en, this message translates to:
+  /// **'AI is analyzing your palm and Saju\nto generate today\'s fortune...'**
+  String get generatingTodayFortune;
+
+  /// No description provided for @generatingMonthlyFortune.
+  ///
+  /// In en, this message translates to:
+  /// **'AI is analyzing your palm and Saju\nto generate this month\'s fortune...'**
+  String get generatingMonthlyFortune;
+
+  /// No description provided for @analyzeBiorhythm.
+  ///
+  /// In en, this message translates to:
+  /// **'Analyze Biorhythm'**
+  String get analyzeBiorhythm;
+
+  /// No description provided for @generateTodayFortune.
+  ///
+  /// In en, this message translates to:
+  /// **'Generate Today\'s Fortune'**
+  String get generateTodayFortune;
+
+  /// No description provided for @generateMonthlyFortune.
+  ///
+  /// In en, this message translates to:
+  /// **'Generate Monthly Fortune'**
+  String get generateMonthlyFortune;
+
+  /// No description provided for @biorhythmAnalysisDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Analyze physical, emotional, and intellectual\nrhythms based on your birth date.'**
+  String get biorhythmAnalysisDescription;
+
+  /// No description provided for @todayFortuneAnalysisDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'AI analyzes today\'s fortune based on\nyour palm and Saju information.'**
+  String get todayFortuneAnalysisDescription;
+
+  /// No description provided for @monthlyFortuneAnalysisDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'AI analyzes this month\'s fortune based on\nyour palm and Saju information.'**
+  String get monthlyFortuneAnalysisDescription;
+
+  /// No description provided for @profileRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile Required'**
+  String get profileRequired;
+
+  /// No description provided for @palmImageRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Palm Image Required'**
+  String get palmImageRequired;
+
+  /// No description provided for @profileRequiredMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Please complete your profile\nto view {feature}.'**
+  String profileRequiredMessage(Object feature);
+
+  /// No description provided for @palmImageRequiredMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Please register palm photos\nto view {feature}.'**
+  String palmImageRequiredMessage(Object feature);
+
+  /// No description provided for @goToProfileSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to Profile Settings'**
+  String get goToProfileSettings;
+
+  /// No description provided for @dateSelection.
+  ///
+  /// In en, this message translates to:
+  /// **'Date Selection'**
+  String get dateSelection;
+
+  /// No description provided for @monthSelection.
+  ///
+  /// In en, this message translates to:
+  /// **'Month Selection'**
+  String get monthSelection;
+
+  /// No description provided for @yesterday.
+  ///
+  /// In en, this message translates to:
+  /// **'Yesterday'**
+  String get yesterday;
+
+  /// No description provided for @today.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get today;
+
+  /// No description provided for @tomorrow.
+  ///
+  /// In en, this message translates to:
+  /// **'Tomorrow'**
+  String get tomorrow;
+
+  /// No description provided for @lastMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Last Month'**
+  String get lastMonth;
+
+  /// No description provided for @thisMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'This Month'**
+  String get thisMonth;
+
+  /// No description provided for @nextMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Next Month'**
+  String get nextMonth;
+
+  /// No description provided for @biorhythmChart.
+  ///
+  /// In en, this message translates to:
+  /// **'Biorhythm Chart'**
+  String get biorhythmChart;
+
+  /// No description provided for @biorhythmDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Biorhythm Details'**
+  String get biorhythmDetails;
+
+  /// No description provided for @todaysAdvice.
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s Advice'**
+  String get todaysAdvice;
+
+  /// No description provided for @physicalRhythm.
+  ///
+  /// In en, this message translates to:
+  /// **'Physical Rhythm'**
+  String get physicalRhythm;
+
+  /// No description provided for @emotionalRhythm.
+  ///
+  /// In en, this message translates to:
+  /// **'Emotional Rhythm'**
+  String get emotionalRhythm;
+
+  /// No description provided for @intellectualRhythm.
+  ///
+  /// In en, this message translates to:
+  /// **'Intellectual Rhythm'**
+  String get intellectualRhythm;
+
+  /// No description provided for @physical.
+  ///
+  /// In en, this message translates to:
+  /// **'Physical'**
+  String get physical;
+
+  /// No description provided for @emotional.
+  ///
+  /// In en, this message translates to:
+  /// **'Emotional'**
+  String get emotional;
+
+  /// No description provided for @intellectual.
+  ///
+  /// In en, this message translates to:
+  /// **'Intellectual'**
+  String get intellectual;
+
+  /// No description provided for @physicalDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Stamina, Health, Athletic Ability'**
+  String get physicalDescription;
+
+  /// No description provided for @emotionalDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Mood, Emotion, Creativity'**
+  String get emotionalDescription;
+
+  /// No description provided for @intellectualDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Thinking, Concentration, Learning'**
+  String get intellectualDescription;
+
+  /// No description provided for @high.
+  ///
+  /// In en, this message translates to:
+  /// **'High'**
+  String get high;
+
+  /// No description provided for @medium.
+  ///
+  /// In en, this message translates to:
+  /// **'Medium'**
+  String get medium;
+
+  /// No description provided for @low.
+  ///
+  /// In en, this message translates to:
+  /// **'Low'**
+  String get low;
+
+  /// No description provided for @fortuneResult.
+  ///
+  /// In en, this message translates to:
+  /// **'Fortune Result'**
+  String get fortuneResult;
+
+  /// No description provided for @fortuneDisclaimer.
+  ///
+  /// In en, this message translates to:
+  /// **'* This fortune is generated by AI based on palm reading and Saju information, for reference only.'**
+  String get fortuneDisclaimer;
+
+  /// No description provided for @share.
+  ///
+  /// In en, this message translates to:
+  /// **'Share'**
+  String get share;
+
+  /// No description provided for @refresh.
+  ///
+  /// In en, this message translates to:
+  /// **'Refresh'**
+  String get refresh;
+
+  /// No description provided for @viewFortune.
+  ///
+  /// In en, this message translates to:
+  /// **'View Fortune'**
+  String get viewFortune;
+
+  /// No description provided for @chineseName.
+  ///
+  /// In en, this message translates to:
+  /// **'Chinese Name'**
+  String get chineseName;
+
+  /// No description provided for @chineseNameOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Chinese Name (Optional)'**
+  String get chineseNameOptional;
+
+  /// No description provided for @chineseNameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g., 金英熙'**
+  String get chineseNameHint;
+
+  /// No description provided for @chineseNameHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter Chinese name for Five Elements analysis'**
+  String get chineseNameHelper;
+
+  /// No description provided for @nameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get nameLabel;
+
+  /// No description provided for @ageLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Age'**
+  String get ageLabel;
+
+  /// No description provided for @genderLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Gender'**
+  String get genderLabel;
+
+  /// No description provided for @zodiacSignLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Zodiac Sign'**
+  String get zodiacSignLabel;
+
+  /// No description provided for @chineseZodiacLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Chinese Zodiac'**
+  String get chineseZodiacLabel;
 }
 
 class _AppLocalizationsDelegate
@@ -368,7 +1252,7 @@ class _AppLocalizationsDelegate
 
   @override
   bool isSupported(Locale locale) =>
-      <String>['en', 'ko'].contains(locale.languageCode);
+      <String>['en', 'ko', 'zh'].contains(locale.languageCode);
 
   @override
   bool shouldReload(_AppLocalizationsDelegate old) => false;
@@ -381,6 +1265,8 @@ AppLocalizations lookupAppLocalizations(Locale locale) {
       return AppLocalizationsEn();
     case 'ko':
       return AppLocalizationsKo();
+    case 'zh':
+      return AppLocalizationsZh();
   }
 
   throw FlutterError(

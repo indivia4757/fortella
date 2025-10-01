@@ -4,75 +4,100 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-This is a Flutter mobile application project named "foretuneai" - an AI-powered fortune telling app that analyzes palm reading and face reading photos using ChatGPT API. Users can capture or select photos from gallery to get personalized fortune readings in Korean.
+Fortella is a Flutter mobile application that provides AI-powered fortune telling through palm reading and couple compatibility analysis. The app captures photos via camera or gallery selection and uses OpenAI's GPT-4 Vision API to generate detailed fortune readings in both Korean and English.
 
 ## Development Commands
 
-**Prerequisites:** Ensure Flutter SDK is installed and available in PATH.
+**Prerequisites:** Flutter SDK installed and available in PATH at `/Users/gme/development/flutter/bin/flutter`
 
 ### Core Development Commands
-- `flutter run` - Run the app in debug mode
-- `flutter run --release` - Run the app in release mode
-- `flutter hot-reload` - Apply code changes without restarting (press 'r' in terminal)
-- `flutter hot-restart` - Restart the app (press 'R' in terminal)
+- `flutter run` - Run app in debug mode with hot reload
+- `flutter run --release` - Run optimized release build
+- `flutter build apk --release` - Build Android APK for distribution
+- `flutter build appbundle --release` - Build Android App Bundle for Play Store
+- `flutter build ios --release --no-codesign` - Build iOS app (requires macOS/Xcode)
 
-### Build Commands
-- `flutter build apk` - Build Android APK
-- `flutter build ios` - Build for iOS (requires macOS with Xcode)
-- `flutter build web` - Build for web platform
+### Code Quality & Testing
+- `flutter analyze` - Run Dart static analysis using `flutter_lints`
+- `flutter test` - Execute all widget and unit tests
+- `flutter pub get` - Install/refresh dependencies from pubspec.yaml
 
-### Testing and Analysis
-- `flutter test` - Run all unit and widget tests
-- `flutter analyze` - Run static code analysis with Dart linter
-- `flutter pub get` - Install/update dependencies from pubspec.yaml
-- `flutter pub upgrade` - Upgrade dependencies to latest compatible versions
+### iOS-specific Commands
+- `cd ios && pod install` - Install iOS dependencies (required after adding new packages)
+- `open ios/Runner.xcworkspace` - Open iOS project in Xcode
 
 ### Development Tools
-- `flutter doctor` - Check Flutter installation and dependencies
-- `flutter devices` - List connected devices for testing
-- `flutter logs` - Show device logs
+- `flutter doctor` - Verify Flutter installation and dependencies
+- `flutter devices` - List available test devices
+- `flutter clean` - Clean build artifacts and reset the project
+- `flutter gen-l10n` - Generate localization files from ARB sources
 
 ## Architecture
 
-### Project Structure
-- `lib/main.dart` - Main application entry point
-- `lib/screens/home_screen.dart` - Main landing page
-- `lib/screens/fortune_screen.dart` - Fortune analysis screen
-- `lib/services/chatgpt_service.dart` - ChatGPT API integration
-- `lib/services/image_service.dart` - Image handling utilities
-- `test/` - Widget and unit tests
-- `android/` - Android permissions and configuration
-- `ios/` - iOS permissions and configuration
+### State Management & Localization
+- **Provider Pattern**: Uses `provider` package for state management
+- **LanguageService**: Manages i18n between Korean/English with SharedPreferences persistence
+- **Localization**: Full i18n support via `flutter_localizations` with ARB files in `lib/l10n/`
 
-### Key Components
-- **MyApp**: Root MaterialApp widget with custom theming and navigation setup
-- **HomeScreen**: Main landing page with fortune type selection (palm/face reading)
-- **FortuneScreen**: Image capture and fortune analysis screen
-- **ChatGPTService**: Service for communicating with OpenAI API
-- **ImageService**: Service for camera/gallery image handling
+### Service Layer Architecture
+- **ChatGPTService**: OpenAI GPT-4 Vision API integration with specialized prompts for palm and compatibility analysis
+- **ImageService**: Camera and gallery image handling with base64 conversion
+- **AdService**: Google AdMob integration with banner and interstitial ads
+- **UserProfileService**: User profile management with local storage
+- **ReportService**: Supabase integration for user reports and feedback
 
-### Dependencies
-- `cupertino_icons` - iOS-style icons
-- `flutter_lints` - Recommended linting rules for Flutter
-- `image_picker` - Camera and gallery image selection
-- `camera` - Camera functionality
-- `http` - HTTP requests for ChatGPT API
-- `dio` - Advanced HTTP client
-- `image` - Image processing utilities
-- `path_provider` - File system path access
+### Screen Architecture
+- **HomeScreen**: Landing page with fortune type selection (palm, compatibility) and language switcher
+- **FortuneScreen**: Multi-image capture interface supporting left hand, right hand, or both hands for palm reading
+- **CoupleCompatibilityScreen**: Dual image capture for couple compatibility analysis
+- **ProfileScreen**: User profile management with gender and birth date settings
 
-### Platform Support
-- Android: Camera/storage permissions in AndroidManifest.xml
-- iOS: Camera/photo library permissions in Info.plist with Korean descriptions
-- Both platforms configured for image capture and API access
+### Key Technical Features
+- **Multi-image Analysis**: Supports single/dual image (one hand/both hands/couple), with different prompts
+- **Base64 Image Processing**: Images converted to base64 for API transmission
+- **Custom Gradient UI**: Dark theme with purple/pink gradient backgrounds
+- **Responsive Localization**: Dynamic language switching with immediate UI updates
+- **Platform-specific Ad IDs**: Separate test and production AdMob configurations
 
-## API Configuration
+## API & Configuration
 
-- ChatGPT API key is configured in `lib/services/chatgpt_service.dart`
-- Uses GPT-4 Vision Preview model for image analysis
-- Korean prompts for palm reading and face reading analysis
+### OpenAI Integration
+- Model: GPT-4 Turbo with vision capabilities
+- Specialized prompts for Korean and English readings
+- Token limits: 1500 (single image), 2000 (dual image)
+- Detailed prompts including age predictions, career suggestions, and life period analysis
+
+### AdMob Configuration
+- Test mode enabled for development
+- Banner ads on HomeScreen
+- Interstitial ads shown after fortune readings
+- Platform-specific ad unit IDs in `AdService`
+
+### Supabase Integration
+- Anonymous authentication for user reports
+- Report storage with timestamps and metadata
+- Configuration in `lib/config/supabase_config.dart`
+
+## Build & Release
+
+### Android Release Build
+```bash
+flutter build appbundle --release
+# Output: build/app/outputs/bundle/release/app-release.aab
+```
+
+### iOS Release Build
+```bash
+cd ios && pod install
+flutter build ios --release --no-codesign
+# Then use Xcode for signing and distribution
+```
 
 ## Testing Strategy
-- Widget tests are located in `test/widget_test.dart`
-- Uses `flutter_test` framework for widget testing
-- Test camera permissions and API integration on physical devices
+
+- Widget tests in `test/widget_test.dart`
+- Physical device testing required for:
+  - Camera permissions and functionality
+  - Gallery image selection
+  - AdMob ad display
+  - API integration with real endpoints

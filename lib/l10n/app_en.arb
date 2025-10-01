@@ -11,7 +11,7 @@
   "@faceReading": {
     "description": "Face reading menu title"
   },
-  "palmInstruction": "Take photos of both your left and right hands",
+  "palmInstruction": "Take photos of your left hand, right hand, or both",
   "@palmInstruction": {
     "description": "Instruction for palm reading"
   },
@@ -23,7 +23,7 @@
   "@aiAnalysisDescription": {
     "description": "Description of AI analysis"
   },
-  "palmAnalysisDescription": "AI comprehensively analyzes both hands for more accurate fortune readings",
+  "palmAnalysisDescription": "Analysis is possible with just one hand\nBoth hands provide more accurate results",
   "@palmAnalysisDescription": {
     "description": "Description of palm analysis"
   },
@@ -202,5 +202,350 @@
   "shareTitle": "Fortella - AI Fortune Analysis Result",
   "@shareTitle": {
     "description": "Share title for sharing fortune results"
-  }
+  },
+  "coupleCompatibility": "Couple Compatibility",
+  "@coupleCompatibility": {
+    "description": "Couple compatibility menu title"
+  },
+  "coupleCompatibilityDescription": "Check compatibility with two photos",
+  "@coupleCompatibilityDescription": {
+    "description": "Couple compatibility description"
+  },
+  "coupleCompatibilityAnalysis": "Couple Compatibility Analysis",
+  "@coupleCompatibilityAnalysis": {
+    "description": "Couple compatibility analysis page title"
+  },
+  "faceCompatibilityDescription": "Upload photos of two people's faces and AI will analyze their compatibility",
+  "@faceCompatibilityDescription": {
+    "description": "Face compatibility analysis description"
+  },
+  "palmCompatibilityDescription": "Upload palm photos of two people and AI will analyze their palm compatibility",
+  "@palmCompatibilityDescription": {
+    "description": "Palm compatibility analysis description"
+  },
+  "analysisMethodSelection": "Select Analysis Method",
+  "@analysisMethodSelection": {
+    "description": "Analysis method selection title"
+  },
+  "faceCompatibility": "Face Compatibility",
+  "@faceCompatibility": {
+    "description": "Face compatibility option"
+  },
+  "faceAnalysis": "Face Analysis",
+  "@faceAnalysis": {
+    "description": "Face analysis subtitle"
+  },
+  "palmCompatibility": "Palm Compatibility",
+  "@palmCompatibility": {
+    "description": "Palm compatibility option"
+  },
+  "palmAnalysis": "Palm Analysis",
+  "@palmAnalysis": {
+    "description": "Palm analysis subtitle"
+  },
+  "firstPerson": "First Person",
+  "@firstPerson": {
+    "description": "First person label"
+  },
+  "secondPerson": "Second Person",
+  "@secondPerson": {
+    "description": "Second person label"
+  },
+  "camera": "Camera",
+  "@camera": {
+    "description": "Camera button"
+  },
+  "gallery": "Gallery",
+  "@gallery": {
+    "description": "Gallery button"
+  },
+  "retakePhoto": "Retake",
+  "@retakePhoto": {
+    "description": "Retake photo button"
+  },
+  "analyzeCompatibility": "Analyze Compatibility",
+  "@analyzeCompatibility": {
+    "description": "Analyze compatibility button"
+  },
+  "analyzePalmCompatibility": "Analyze Palm Compatibility", 
+  "@analyzePalmCompatibility": {
+    "description": "Analyze palm compatibility button"
+  },
+  "analyzingCompatibility": "Analyzing compatibility...",
+  "@analyzingCompatibility": {
+    "description": "Analyzing compatibility loading message"
+  },
+  "analyzingPalmCompatibility": "Analyzing palm compatibility...",
+  "@analyzingPalmCompatibility": {
+    "description": "Analyzing palm compatibility loading message"
+  },
+  "compatibilityAnalysisResult": "Compatibility Analysis Result",
+  "@compatibilityAnalysisResult": {
+    "description": "Compatibility analysis result title"
+  },
+  "palmCompatibilityAnalysisResult": "Palm Compatibility Analysis Result",
+  "@palmCompatibilityAnalysisResult": {
+    "description": "Palm compatibility analysis result title"
+  },
+  "compatibilityAnalysisError": "Compatibility analysis error: {error}",
+  "@compatibilityAnalysisError": {
+    "description": "Compatibility analysis error message",
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "reportContent": "Report Content",
+  "@reportContent": {
+    "description": "Report content button"
+  },
+  "reportTitle": "Report Inappropriate Content",
+  "@reportTitle": {
+    "description": "Report dialog title"
+  },
+  "reportDescription": "If you found inappropriate or offensive content, please let us know.",
+  "@reportDescription": {
+    "description": "Report dialog description"
+  },
+  "reportReasonHint": "Please describe the reason for reporting...",
+  "@reportReasonHint": {
+    "description": "Report reason input hint"
+  },
+  "cancel": "Cancel",
+  "@cancel": {
+    "description": "Cancel button"
+  },
+  "submit": "Submit",
+  "@submit": {
+    "description": "Submit button"
+  },
+  "reportSubmitted": "Report submitted successfully",
+  "@reportSubmitted": {
+    "description": "Report submitted success message"
+  },
+  "reportError": "Failed to submit report: {error}",
+  "@reportError": {
+    "description": "Report submission error message",
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "adWatchedAutoAnalysis": "Ad watched - starting analysis automatically.",
+  "@adWatchedAutoAnalysis": {
+    "description": "Message when ad is watched and analysis starts"
+  },
+  "adSkippedPalmMessage": "You need to watch the ad to analyze palm reading. Please press the button again.",
+  "@adSkippedPalmMessage": {
+    "description": "Message when ad is skipped for palm reading"
+  },
+  "adSkippedFaceMessage": "You need to watch the ad to analyze face reading. Please press the button again.",
+  "@adSkippedFaceMessage": {
+    "description": "Message when ad is skipped for face reading"
+  },
+  "adLoadingPalmMessage": "Loading ad. Please try palm reading analysis again in a moment.",
+  "@adLoadingPalmMessage": {
+    "description": "Message when ad is loading for palm reading"
+  },
+  "adLoadingFaceMessage": "Loading ad. Please try face reading analysis again in a moment.",
+  "@adLoadingFaceMessage": {
+    "description": "Message when ad is loading for face reading"
+  },
+  "adNotWatchedMessage": "Ad not watched. Please press the analysis button again or watch the ad.",
+  "@adNotWatchedMessage": {
+    "description": "Message when ad is not watched"
+  },
+  "adLoadingWaitMessage": "Loading ad. Please try again in a moment.",
+  "@adLoadingWaitMessage": {
+    "description": "Message when ad is loading"
+  },
+  "copyFailed": "Copy failed: {error}",
+  "@copyFailed": {
+    "description": "Copy failed error message",
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "shareFailed": "Share failed: {error}",
+  "@shareFailed": {
+    "description": "Share failed error message",
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "reportProcessing": "Processing report...",
+  "@reportProcessing": {
+    "description": "Report processing message"
+  },
+  "unknownError": "An unknown error occurred.",
+  "@unknownError": {
+    "description": "Unknown error message"
+  },
+  "profileSettings": "Profile Settings",
+  "@profileSettings": {
+    "description": "Profile settings screen title"
+  },
+  "name": "Name",
+  "@name": {
+    "description": "Name label"
+  },
+  "nameHint": "Enter your name",
+  "@nameHint": {
+    "description": "Name input hint"
+  },
+  "birthDate": "Birth Date",
+  "@birthDate": {
+    "description": "Birth date label"
+  },
+  "birthDateHint": "Select your birth date",
+  "@birthDateHint": {
+    "description": "Birth date selection hint"
+  },
+  "birthTime": "Birth Time",
+  "@birthTime": {
+    "description": "Birth time label"
+  },
+  "birthTimeHint": "Select your birth time",
+  "@birthTimeHint": {
+    "description": "Birth time selection hint"
+  },
+  "gender": "Gender",
+  "@gender": {
+    "description": "Gender label"
+  },
+  "male": "Male",
+  "@male": {
+    "description": "Male gender option"
+  },
+  "female": "Female",
+  "@female": {
+    "description": "Female gender option"
+  },
+  "profileInfo": "Profile Information",
+  "@profileInfo": {
+    "description": "Profile information section title"
+  },
+  "saveProfile": "Save Profile",
+  "@saveProfile": {
+    "description": "Save profile button text"
+  },
+  "profileSaved": "Profile saved successfully.",
+  "@profileSaved": {
+    "description": "Profile saved success message"
+  },
+  "notification": "Notification",
+  "@notification": {
+    "description": "Notification dialog title"
+  },
+  "enterName": "Please enter your name.",
+  "@enterName": {
+    "description": "Enter name validation message"
+  },
+  "selectBirthDate": "Please select your birth date.",
+  "@selectBirthDate": {
+    "description": "Select birth date validation message"
+  },
+  "selectBirthTime": "Please select your birth time.",
+  "@selectBirthTime": {
+    "description": "Select birth time validation message"
+  },
+  "selectGender": "Please select your gender.",
+  "@selectGender": {
+    "description": "Select gender validation message"
+  },
+  "age": "Age",
+  "ageYears": "{age} years old",
+  "birthTimeLabel": "Birth Time",
+  "fortuneInfo": "Fortune Information",
+  "zodiacSign": "Zodiac Sign",
+  "chineseZodiac": "Chinese Zodiac",
+  "fourPillars": "Four Pillars",
+  "palmImages": "Palm Images",
+  "addImage": "Add",
+  "changeImage": "Change",
+  "deleteImage": "Delete",
+  "selectImageSource": "Select Image Source",
+  "leftHandImageSaved": "Left hand image saved successfully.",
+  "rightHandImageSaved": "Right hand image saved successfully.",
+  "imageSaveFailed": "Failed to save image.",
+  "imageSelectionFailed": "Image selection error: {error}",
+  "deleteImageTitle": "Delete Image",
+  "deleteLeftHandConfirm": "Do you want to delete the left hand image?",
+  "deleteRightHandConfirm": "Do you want to delete the right hand image?",
+  "leftHandImageDeleted": "Left hand image deleted successfully.",
+  "rightHandImageDeleted": "Right hand image deleted successfully.",
+  "selectImageMethod": "Select Image Method",
+  "useProfileImage": "Use Profile Image",
+  "noProfileImage": "No {hand} image saved in profile.",
+  "sajuFortune": "Saju Fortune",
+  "sajuFortuneDescription": "Analyze Saju with birth date and time",
+  "biorhythm": "Biorhythm",
+  "todayFortune": "Today's Fortune",
+  "monthlyFortune": "Monthly Fortune",
+  "biorhythmDescription": "Physical, Emotional, Intellectual Rhythm",
+  "todayFortuneDescription": "Today's fortune reading",
+  "monthlyFortuneDescription": "This month's fortune reading",
+  "adRequired": "Ad Required",
+  "adRequiredMessage": "Ad not fully watched.\nPlease watch the ad to access {feature}.",
+  "biorhythmAdRequired": "Please watch the ad to view biorhythm.",
+  "todayFortuneAdRequired": "Please watch the ad to view today's fortune.",
+  "monthlyFortuneAdRequired": "Please watch the ad to view monthly fortune.",
+  "analyzing": "Analyzing...",
+  "calculatingBiorhythm": "Calculating biorhythm...",
+  "generatingTodayFortune": "AI is analyzing your palm and Saju\nto generate today's fortune...",
+  "generatingMonthlyFortune": "AI is analyzing your palm and Saju\nto generate this month's fortune...",
+  "analyzeBiorhythm": "Analyze Biorhythm",
+  "generateTodayFortune": "Generate Today's Fortune",
+  "generateMonthlyFortune": "Generate Monthly Fortune",
+  "biorhythmAnalysisDescription": "Analyze physical, emotional, and intellectual\nrhythms based on your birth date.",
+  "todayFortuneAnalysisDescription": "AI analyzes today's fortune based on\nyour palm and Saju information.",
+  "monthlyFortuneAnalysisDescription": "AI analyzes this month's fortune based on\nyour palm and Saju information.",
+  "profileRequired": "Profile Required",
+  "palmImageRequired": "Palm Image Required",
+  "profileRequiredMessage": "Please complete your profile\nto view {feature}.",
+  "palmImageRequiredMessage": "Please register palm photos\nto view {feature}.",
+  "goToProfileSettings": "Go to Profile Settings",
+  "dateSelection": "Date Selection",
+  "monthSelection": "Month Selection",
+  "yesterday": "Yesterday",
+  "today": "Today",
+  "tomorrow": "Tomorrow",
+  "lastMonth": "Last Month",
+  "thisMonth": "This Month",
+  "nextMonth": "Next Month",
+  "biorhythmChart": "Biorhythm Chart",
+  "biorhythmDetails": "Biorhythm Details",
+  "todaysAdvice": "Today's Advice",
+  "physicalRhythm": "Physical Rhythm",
+  "emotionalRhythm": "Emotional Rhythm",
+  "intellectualRhythm": "Intellectual Rhythm",
+  "physical": "Physical",
+  "emotional": "Emotional",
+  "intellectual": "Intellectual",
+  "physicalDescription": "Stamina, Health, Athletic Ability",
+  "emotionalDescription": "Mood, Emotion, Creativity",
+  "intellectualDescription": "Thinking, Concentration, Learning",
+  "high": "High",
+  "medium": "Medium",
+  "low": "Low",
+  "fortuneResult": "Fortune Result",
+  "fortuneDisclaimer": "* This fortune is generated by AI based on palm reading and Saju information, for reference only.",
+  "share": "Share",
+  "refresh": "Refresh",
+  "viewFortune": "View Fortune",
+  "chineseName": "Chinese Name",
+  "chineseNameOptional": "Chinese Name (Optional)",
+  "chineseNameHint": "e.g., 金英熙",
+  "chineseNameHelper": "Enter Chinese name for Five Elements analysis",
+  "nameLabel": "Name",
+  "ageLabel": "Age",
+  "genderLabel": "Gender",
+  "zodiacSignLabel": "Zodiac Sign",
+  "chineseZodiacLabel": "Chinese Zodiac"
 } 
