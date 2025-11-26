@@ -24,6 +24,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
   DateTime? _selectedBirthDate;
   TimeOfDay? _selectedBirthTime;
   String? _selectedGender;
+  String? _selectedCountry;
 
   @override
   void initState() {
@@ -39,6 +40,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
       _selectedBirthDate = profile.birthDate;
       _selectedBirthTime = profile.birthTime;
       _selectedGender = profile.gender;
+      _selectedCountry = profile.country;
       setState(() {});
     }
   }
@@ -136,6 +138,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
       birthDate: _selectedBirthDate,
       birthTime: _selectedBirthTime,
       gender: _selectedGender,
+      country: _selectedCountry,
       leftHandImage: currentProfile?.leftHandImage,
       rightHandImage: currentProfile?.rightHandImage,
     );
@@ -376,7 +379,77 @@ class _ProfileScreenState extends State<ProfileScreen> {
               ),
             ],
           ),
+          const SizedBox(height: 15),
+
+          // 국가 선택
+          const Text(
+            '국가',
+            style: TextStyle(
+              color: AppColors.textSecondary,
+              fontSize: 16,
+            ),
+          ),
+          const SizedBox(height: 8),
+          _buildCountryDropdown(),
         ],
+      ),
+    );
+  }
+
+  Widget _buildCountryDropdown() {
+    final localizations = AppLocalizations.of(context)!;
+    
+    // 국가 목록 (한국어)
+    final countries = [
+      '대한민국',
+      '미국',
+      '중국',
+      '일본',
+      '영국',
+      '프랑스',
+      '독일',
+      '캐나다',
+      '호주',
+      '대만',
+      '홍콩',
+      '싱가포르',
+      '태국',
+      '베트남',
+      '기타',
+    ];
+
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 4),
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(10),
+        border: Border.all(color: AppColors.cardBorder),
+      ),
+      child: DropdownButtonHideUnderline(
+        child: DropdownButton<String>(
+          value: _selectedCountry,
+          hint: Text(
+            '국가를 선택하세요',
+            style: const TextStyle(color: AppColors.textTertiary),
+          ),
+          isExpanded: true,
+          dropdownColor: AppColors.surface,
+          style: const TextStyle(
+            color: AppColors.textPrimary,
+            fontSize: 16,
+          ),
+          icon: const Icon(Icons.arrow_drop_down, color: AppColors.accent),
+          items: countries.map((String country) {
+            return DropdownMenuItem<String>(
+              value: country,
+              child: Text(country),
+            );
+          }).toList(),
+          onChanged: (String? newValue) {
+            setState(() {
+              _selectedCountry = newValue;
+            });
+          },
+        ),
       ),
     );
   }

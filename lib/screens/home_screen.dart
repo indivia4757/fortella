@@ -11,6 +11,8 @@ import 'couple_compatibility_screen.dart';
 import 'saju_fortune_screen.dart';
 import 'today_fortune_screen.dart';
 import 'monthly_fortune_screen.dart';
+import 'matching/matching_screen.dart';
+import 'chat/chat_list_screen.dart';
 import 'biorhythm_screen.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -175,9 +177,9 @@ class _HomeScreenState extends State<HomeScreen> {
                 size: 24,
               ),
               const SizedBox(width: 10),
-              const Text(
-                'Daily Fortune', // This will show "데일리 운세" in Korean or can be added to localization if needed
-                style: TextStyle(
+              Text(
+                localizations.dailyFortune, // This will show "데일리 운세" in Korean or can be added to localization if needed
+                style: const TextStyle(
                   color: AppColors.textPrimary,
                   fontSize: 22,
                   fontWeight: FontWeight.bold,
@@ -243,6 +245,44 @@ class _HomeScreenState extends State<HomeScreen> {
               context,
               MaterialPageRoute(
                 builder: (context) => const MonthlyFortuneScreen(),
+              ),
+            );
+          },
+        ),
+
+        const SizedBox(height: 15),
+
+        // 매칭 찾기 버튼
+        _buildDailyFortuneButton(
+          context,
+          '운명의 상대 찾기', // Localization needed
+          '나와 잘 맞는 상대를 찾아보세요', // Localization needed
+          Icons.favorite,
+          Colors.pink,
+          () {
+            Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (context) => const MatchingScreen(),
+              ),
+            );
+          },
+        ),
+
+        const SizedBox(height: 15),
+
+        // 채팅 목록 버튼
+        _buildDailyFortuneButton(
+          context,
+          '채팅 목록', // Localization needed
+          '매칭된 상대와 대화를 나눠보세요', // Localization needed
+          Icons.chat,
+          Colors.blue,
+          () {
+            Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (context) => const ChatListScreen(),
               ),
             );
           },
@@ -466,9 +506,9 @@ class _HomeScreenState extends State<HomeScreen> {
                         ),
                         boxShadow: [
                           BoxShadow(
-                            color: Colors.white.withValues(alpha: 0.5),
-                            blurRadius: 15,
-                            spreadRadius: 2,
+                            color: Colors.white.withValues(alpha: 0.2),
+                            blurRadius: 10,
+                            spreadRadius: 1,
                           ),
                         ],
                       ),

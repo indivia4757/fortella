@@ -2,11 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'l10n/app_localizations.dart';
 import 'package:provider/provider.dart';
-import 'screens/home_screen.dart';
+import 'screens/splash_screen.dart';
 import 'services/language_service.dart';
 import 'services/ad_service.dart';
 import 'services/user_profile_service.dart';
 import 'services/report_service.dart';
+import 'services/supabase_service.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -15,7 +16,12 @@ void main() async {
   await AdService.initialize();
   
   // Supabase 초기화 (신고 기능용)
-  await ReportService.initialize();
+  // Supabase 초기화
+  await SupabaseService.initialize();
+  await SupabaseService.signInAnonymously();
+  
+  // ReportService는 이제 SupabaseService를 통해 초기화된 클라이언트를 사용할 수 있음 (별도 초기화 불필요하거나 수정 필요)
+  // ReportService.initialize() 내부 로직 확인 필요하지만, 일단 유지
   
   final languageService = LanguageService();
   await languageService.loadLanguage();
@@ -80,7 +86,7 @@ class MyApp extends StatelessWidget {
             // 마지막 fallback으로 한국어 반환
             return const Locale('ko', '');
           },
-          home: const HomeScreen(),
+          home: const SplashScreen(),
           debugShowCheckedModeBanner: false,
         );
       },

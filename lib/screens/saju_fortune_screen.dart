@@ -80,7 +80,7 @@ class _SajuFortuneScreenState extends State<SajuFortuneScreen> {
     final profile = profileService.currentProfile;
 
     if (profile == null || !profile.hasCompleteProfile) {
-      _showErrorDialog('프로필 정보를 먼저 입력해주세요.');
+      _showErrorDialog(AppLocalizations.of(context)!.profileRequired);
       return;
     }
 
@@ -171,7 +171,7 @@ class _SajuFortuneScreenState extends State<SajuFortuneScreen> {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: Text(
-          '광고를 시청하지 않았습니다. 사주 분석을 보려면 광고를 끝까지 시청해주세요.',
+          localizations.adSkippedSajuMessage,
           style: const TextStyle(color: Colors.white),
         ),
         backgroundColor: AppColors.surfaceLight,
@@ -194,7 +194,7 @@ class _SajuFortuneScreenState extends State<SajuFortuneScreen> {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: Text(
-          '광고가 로딩 중입니다. 잠시 후 다시 시도해주세요.',
+          localizations.adLoadingWaitMessage,
           style: const TextStyle(color: Colors.white),
         ),
         backgroundColor: AppColors.surfaceLight,
@@ -240,8 +240,8 @@ class _SajuFortuneScreenState extends State<SajuFortuneScreen> {
     if (_fortuneResult != null) {
       try {
         await Share.share(
-          '내 사주 운세\n\n$_fortuneResult\n\n--- Fortella ---',
-          subject: '내 사주 운세',
+          '${AppLocalizations.of(context)!.shareSajuTitle}\n\n$_fortuneResult\n\n${AppLocalizations.of(context)!.shareAppFooter}',
+          subject: AppLocalizations.of(context)!.shareSajuTitle,
         );
       } catch (e) {
         if (mounted) {
@@ -403,9 +403,9 @@ class _SajuFortuneScreenState extends State<SajuFortuneScreen> {
     return Scaffold(
       backgroundColor: AppColors.background,
       appBar: AppBar(
-        title: const Text(
-          '사주 운세',
-          style: TextStyle(
+        title: Text(
+          AppLocalizations.of(context)!.sajuFortune,
+          style: const TextStyle(
             color: AppColors.textPrimary,
             fontWeight: FontWeight.bold,
           ),
@@ -464,8 +464,8 @@ class _SajuFortuneScreenState extends State<SajuFortuneScreen> {
             color: AppColors.accent,
           ),
           const SizedBox(height: 15),
-          const Text(
-            '사주팔자 운세 분석',
+          Text(
+            AppLocalizations.of(context)!.sajuAnalysisTitle,
             style: TextStyle(
               color: AppColors.textPrimary,
               fontSize: 18,
@@ -474,8 +474,8 @@ class _SajuFortuneScreenState extends State<SajuFortuneScreen> {
             textAlign: TextAlign.center,
           ),
           const SizedBox(height: 10),
-          const Text(
-            'AI가 생년월일, 출생시간을 기반으로\n사주팔자와 운세를 상세히 분석해드립니다.\n한자 이름을 입력하시면 오행 분석도 포함됩니다.',
+          Text(
+            AppLocalizations.of(context)!.sajuAnalysisDescription,
             style: TextStyle(
               color: AppColors.textSecondary,
               fontSize: 14,
@@ -499,8 +499,8 @@ class _SajuFortuneScreenState extends State<SajuFortuneScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Text(
-            '내 프로필',
+          Text(
+            AppLocalizations.of(context)!.myProfile,
             style: TextStyle(
               color: AppColors.textPrimary,
               fontSize: 16,
@@ -508,19 +508,19 @@ class _SajuFortuneScreenState extends State<SajuFortuneScreen> {
             ),
           ),
           const SizedBox(height: 12),
-          _buildInfoRow('이름', profile.name ?? ''),
+          _buildInfoRow(AppLocalizations.of(context)!.nameLabel, profile.name ?? ''),
           if (profile.chineseName != null && profile.chineseName!.isNotEmpty)
-            _buildInfoRow('한자 이름', profile.chineseName!),
-          _buildInfoRow('생년월일', '${profile.birthDate!.year}년 ${profile.birthDate!.month}월 ${profile.birthDate!.day}일'),
-          _buildInfoRow('출생시간', profile.birthTime!.format()),
-          _buildInfoRow('성별', profile.gender ?? ''),
+            _buildInfoRow(AppLocalizations.of(context)!.chineseName, profile.chineseName!),
+          _buildInfoRow(AppLocalizations.of(context)!.birthDate, '${profile.birthDate!.year}.${profile.birthDate!.month}.${profile.birthDate!.day}'),
+          _buildInfoRow(AppLocalizations.of(context)!.birthTime, profile.birthTime!.format()),
+          _buildInfoRow(AppLocalizations.of(context)!.genderLabel, profile.gender ?? ''),
           const SizedBox(height: 8),
-          _buildInfoRow('띠', profile.chineseZodiac ?? ''),
-          _buildInfoRow('별자리', profile.zodiacSign ?? ''),
+          _buildInfoRow(AppLocalizations.of(context)!.chineseZodiacLabel, profile.chineseZodiac ?? ''),
+          _buildInfoRow(AppLocalizations.of(context)!.zodiacSignLabel, profile.zodiacSign ?? ''),
           if (profile.fourPillars.isNotEmpty) ...[
             const SizedBox(height: 8),
-            const Text(
-              '사주팔자',
+            Text(
+              AppLocalizations.of(context)!.fourPillars,
               style: TextStyle(
                 color: AppColors.textPrimary,
                 fontSize: 14,
@@ -588,8 +588,8 @@ class _SajuFortuneScreenState extends State<SajuFortuneScreen> {
             color: AppColors.textSecondary,
           ),
           const SizedBox(height: 20),
-          const Text(
-            '프로필 정보가 필요합니다',
+          Text(
+            AppLocalizations.of(context)!.profileRequiredTitle,
             style: TextStyle(
               color: AppColors.textPrimary,
               fontSize: 18,
@@ -598,8 +598,8 @@ class _SajuFortuneScreenState extends State<SajuFortuneScreen> {
             textAlign: TextAlign.center,
           ),
           const SizedBox(height: 10),
-          const Text(
-            '사주 운세를 보려면 프로필에서\n이름, 생년월일, 출생시간, 성별을\n먼저 입력해주세요.',
+          Text(
+            AppLocalizations.of(context)!.sajuProfileRequiredMessage,
             style: TextStyle(
               color: AppColors.textSecondary,
               fontSize: 14,
@@ -617,9 +617,9 @@ class _SajuFortuneScreenState extends State<SajuFortuneScreen> {
               );
             },
             icon: const Icon(Icons.arrow_forward, size: 20),
-            label: const Text(
-              '프로필 설정하러 가기',
-              style: TextStyle(fontSize: 16),
+            label: Text(
+              AppLocalizations.of(context)!.goToProfileSettings,
+              style: const TextStyle(fontSize: 16),
             ),
             style: ElevatedButton.styleFrom(
               backgroundColor: AppColors.accent,
@@ -657,14 +657,14 @@ class _SajuFortuneScreenState extends State<SajuFortuneScreen> {
         child: InkWell(
           borderRadius: BorderRadius.circular(15),
           onTap: _showAdAndAnalyze,
-          child: const Row(
+          child: Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Icon(Icons.auto_awesome, color: AppColors.textOnPrimary, size: 24),
-              SizedBox(width: 10),
+              const Icon(Icons.auto_awesome, color: AppColors.textOnPrimary, size: 24),
+              const SizedBox(width: 10),
               Text(
-                '사주 운세 보기',
-                style: TextStyle(
+                AppLocalizations.of(context)!.viewSajuFortune,
+                style: const TextStyle(
                   color: AppColors.textOnPrimary,
                   fontSize: 16,
                   fontWeight: FontWeight.bold,
@@ -691,7 +691,7 @@ class _SajuFortuneScreenState extends State<SajuFortuneScreen> {
           ),
           const SizedBox(height: 20),
           Text(
-            '사주를 분석하는 중...',
+            localizations.analyzingSaju,
             style: const TextStyle(
               color: AppColors.textPrimary,
               fontSize: 16,
@@ -722,10 +722,10 @@ class _SajuFortuneScreenState extends State<SajuFortuneScreen> {
                 size: 24,
               ),
               const SizedBox(width: 10),
-              const Expanded(
+              Expanded(
                 child: Text(
-                  '사주 운세 분석 결과',
-                  style: TextStyle(
+                  AppLocalizations.of(context)!.sajuResultTitle,
+                  style: const TextStyle(
                     color: AppColors.textPrimary,
                     fontSize: 18,
                     fontWeight: FontWeight.bold,

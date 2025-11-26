@@ -613,4 +613,117 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get chineseZodiacLabel => '띠';
+
+  @override
+  String get dailyFortune => '데일리 운세';
+
+  @override
+  String get analysisInterrupted => '분석 중단';
+
+  @override
+  String get analysisInterruptedMessage =>
+      '현재 손금을 분석하고 있습니다.\n분석을 중단하고 나가시겠습니까?';
+
+  @override
+  String get continueAnalysis => '계속 분석';
+
+  @override
+  String get stopAndExit => '중단하고 나가기';
+
+  @override
+  String estimatedTime(String seconds) {
+    return '예상 시간: 약 $seconds초';
+  }
+
+  @override
+  String get almostDone => '곧 완료됩니다...';
+
+  @override
+  String get couplePalmCompatibilityAnalysis => '커플 손금 궁합 분석';
+
+  @override
+  String get adSkippedCompatibilityMessage =>
+      '광고를 시청해야 궁합 분석을 할 수 있습니다. 분석하려면 버튼을 다시 눌러주세요.';
+
+  @override
+  String get adLoadingCompatibilityMessage =>
+      '광고를 불러오는 중입니다. 궁합 분석을 위해 잠시 후 다시 시도해주세요.';
+
+  @override
+  String get biorhythmAllHigh =>
+      '모든 리듬이 최고조에 달했습니다! 중요한 결정을 내리거나 새로운 도전을 시작하기에 완벽한 시기입니다.';
+
+  @override
+  String get biorhythmAllLow =>
+      '모든 리듬이 저조한 상태입니다. 오늘은 휴식을 취하고 에너지를 충전하는데 집중하세요.';
+
+  @override
+  String get biorhythmPhysicalHigh =>
+      '신체 리듬이 활발합니다. 운동이나 활동적인 일을 하기에 좋은 시기입니다.';
+
+  @override
+  String get biorhythmEmotionalHigh => '감정 리듬이 좋습니다. 창작 활동이나 사람들과의 소통에 집중해보세요.';
+
+  @override
+  String get biorhythmIntellectualHigh =>
+      '지적 리듬이 뛰어납니다. 학습이나 복잡한 문제 해결에 몰두하기 좋은 날입니다.';
+
+  @override
+  String get biorhythmStable => '오늘은 평온한 상태입니다. 일상적인 활동을 유지하며 균형을 잡아보세요.';
+
+  @override
+  String profileInfoTitle(String name) {
+    return '$name님의 정보';
+  }
+
+  @override
+  String get sajuAnalysisTitle => '사주팔자 운세 분석';
+
+  @override
+  String get sajuAnalysisDescription =>
+      'AI가 생년월일, 출생시간을 기반으로\n사주팔자와 운세를 상세히 분석해드립니다.\n한자 이름을 입력하시면 오행 분석도 포함됩니다.';
+
+  @override
+  String get sajuProfileRequiredMessage =>
+      '사주 운세를 보려면 프로필에서\n이름, 생년월일, 출생시간, 성별을\n먼저 입력해주세요.';
+
+  @override
+  String get viewSajuFortune => '사주 운세 보기';
+
+  @override
+  String get analyzingSaju => '사주를 분석하는 중...';
+
+  @override
+  String get sajuResultTitle => '사주 운세 분석 결과';
+
+  @override
+  String get adSkippedSajuMessage =>
+      '광고를 시청하지 않았습니다. 사주 분석을 보려면 광고를 끝까지 시청해주세요.';
+
+  @override
+  String fortuneGenerationError(String error) {
+    return '운세 생성 중 오류가 발생했습니다: $error';
+  }
+
+  @override
+  String get shareSajuTitle => '내 사주 운세';
+
+  @override
+  String get shareAppFooter => '- Fortella AI 운세 앱에서 생성됨';
+
+  @override
+  String shareTodayFortuneTitle(String name, String date) {
+    return '$name님의 오늘의 운세 ($date)';
+  }
+
+  @override
+  String shareMonthlyFortuneTitle(String name, String month) {
+    return '$name님의 $month 운세';
+  }
+
+  @override
+  String get myProfile => '내 프로필';
+
+  @override
+  String get profileRequiredTitle => '프로필 정보가 필요합니다';
 }

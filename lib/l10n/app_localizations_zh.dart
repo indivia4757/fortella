@@ -601,4 +601,109 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get chineseZodiacLabel => '生肖';
+
+  @override
+  String get dailyFortune => '每日运势';
+
+  @override
+  String get analysisInterrupted => '分析中断';
+
+  @override
+  String get analysisInterruptedMessage => '正在分析手相。\n您确定要停止并退出吗？';
+
+  @override
+  String get continueAnalysis => '继续分析';
+
+  @override
+  String get stopAndExit => '停止并退出';
+
+  @override
+  String estimatedTime(String seconds) {
+    return '预计时间：约 $seconds 秒';
+  }
+
+  @override
+  String get almostDone => '即将完成...';
+
+  @override
+  String get couplePalmCompatibilityAnalysis => '情侣手相配对分析';
+
+  @override
+  String get adSkippedCompatibilityMessage => '需要观看广告才能进行配对分析。请再次点击按钮。';
+
+  @override
+  String get adLoadingCompatibilityMessage => '正在加载广告。请稍后再试配对分析。';
+
+  @override
+  String get biorhythmAllHigh => '所有节奏都达到顶峰！是做出重要决定或开始新挑战的完美时机。';
+
+  @override
+  String get biorhythmAllLow => '所有节奏都很低。今天专注于休息和充电。';
+
+  @override
+  String get biorhythmPhysicalHigh => '身体节奏活跃。适合运动或积极活动。';
+
+  @override
+  String get biorhythmEmotionalHigh => '情绪节奏良好。专注于创造性活动或沟通。';
+
+  @override
+  String get biorhythmIntellectualHigh => '智力节奏极佳。适合学习或解决复杂问题。';
+
+  @override
+  String get biorhythmStable => '今天状态平稳。保持日常活动并寻找平衡。';
+
+  @override
+  String profileInfoTitle(String name) {
+    return '$name的信息';
+  }
+
+  @override
+  String get sajuAnalysisTitle => '八字运势分析';
+
+  @override
+  String get sajuAnalysisDescription =>
+      'AI根据您的出生日期和时间详细分析您的八字和运势。\n输入中文名字包含五行分析。';
+
+  @override
+  String get sajuProfileRequiredMessage =>
+      '要查看八字运势，请先在个人资料中输入您的姓名、出生日期、出生时间和性别。';
+
+  @override
+  String get viewSajuFortune => '查看八字运势';
+
+  @override
+  String get analyzingSaju => '正在分析八字...';
+
+  @override
+  String get sajuResultTitle => '八字运势分析结果';
+
+  @override
+  String get adSkippedSajuMessage => '您没有观看广告。请观看完广告以查看八字分析。';
+
+  @override
+  String fortuneGenerationError(String error) {
+    return '生成运势时出错：$error';
+  }
+
+  @override
+  String get shareSajuTitle => '我的八字运势';
+
+  @override
+  String get shareAppFooter => '- 由 Fortella AI 运势应用生成';
+
+  @override
+  String shareTodayFortuneTitle(String name, String date) {
+    return '$name的今日运势 ($date)';
+  }
+
+  @override
+  String shareMonthlyFortuneTitle(String name, String month) {
+    return '$name的$month运势';
+  }
+
+  @override
+  String get myProfile => '我的资料';
+
+  @override
+  String get profileRequiredTitle => '需要个人资料信息';
 }

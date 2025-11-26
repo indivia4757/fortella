@@ -112,7 +112,8 @@ class _TodayFortuneScreenState extends State<TodayFortuneScreen> {
     });
 
     try {
-      final fortune = await ChatGPTService.generateTodayFortune(profile);
+      final languageService = Provider.of<LanguageService>(context, listen: false);
+      final fortune = await ChatGPTService.generateTodayFortune(profile, languageService.currentLocale.languageCode);
       setState(() {
         _fortuneResult = fortune;
         _isLoading = false;
@@ -125,7 +126,7 @@ class _TodayFortuneScreenState extends State<TodayFortuneScreen> {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text('운세 생성 중 오류가 발생했습니다: $e'),
+            content: Text(AppLocalizations.of(context)!.fortuneGenerationError(e.toString())),
             backgroundColor: Colors.red,
           ),
         );
@@ -361,7 +362,7 @@ class _TodayFortuneScreenState extends State<TodayFortuneScreen> {
               ),
               const SizedBox(width: 10),
               Text(
-                '${profile.name}님의 정보',
+                AppLocalizations.of(context)!.profileInfoTitle(profile.name ?? ''),
                 style: const TextStyle(
                   color: AppColors.textPrimary,
                   fontSize: 16,
@@ -374,10 +375,10 @@ class _TodayFortuneScreenState extends State<TodayFortuneScreen> {
           Row(
             children: [
               Expanded(
-                child: _buildInfoItem('나이', '${profile.age}세'),
+                child: _buildInfoItem(AppLocalizations.of(context)!.ageLabel, AppLocalizations.of(context)!.ageYears(profile.age ?? 0)),
               ),
               Expanded(
-                child: _buildInfoItem('성별', profile.gender ?? ''),
+                child: _buildInfoItem(AppLocalizations.of(context)!.genderLabel, profile.gender ?? ''),
               ),
             ],
           ),
@@ -385,10 +386,10 @@ class _TodayFortuneScreenState extends State<TodayFortuneScreen> {
           Row(
             children: [
               Expanded(
-                child: _buildInfoItem('별자리', profile.zodiacSign ?? ''),
+                child: _buildInfoItem(AppLocalizations.of(context)!.zodiacSignLabel, profile.zodiacSign ?? ''),
               ),
               Expanded(
-                child: _buildInfoItem('띠', profile.chineseZodiac ?? ''),
+                child: _buildInfoItem(AppLocalizations.of(context)!.chineseZodiacLabel, profile.chineseZodiac ?? ''),
               ),
             ],
           ),
@@ -409,7 +410,7 @@ class _TodayFortuneScreenState extends State<TodayFortuneScreen> {
                   ),
                   const SizedBox(width: 8),
                   Text(
-                    '사주: ${profile.fourPillars['year']} ${profile.fourPillars['month']} ${profile.fourPillars['day']} ${profile.fourPillars['hour']}',
+                    '${AppLocalizations.of(context)!.fourPillars}: ${profile.fourPillars['year']} ${profile.fourPillars['month']} ${profile.fourPillars['day']} ${profile.fourPillars['hour']}',
                     style: const TextStyle(
                       color: AppColors.textPrimary,
                       fontSize: 12,
@@ -611,12 +612,13 @@ class _TodayFortuneScreenState extends State<TodayFortuneScreen> {
     if (_fortuneResult != null) {
       final now = DateTime.now();
       final profile = _profileService.currentProfile!;
+      final localizations = AppLocalizations.of(context)!;
       final shareText = '''
-${profile.name}님의 오늘의 운세 (${now.year}.${now.month}.${now.day})
+${localizations.shareTodayFortuneTitle(profile.name ?? '', '${now.year}.${now.month}.${now.day}')}
 
 $_fortuneResult
 
-- Fortella AI 운세 앱에서 생성됨
+${localizations.shareAppFooter}
       ''';
       
       // Share 기능 구현 (share_plus 패키지 사용)

@@ -116,6 +116,7 @@ class _FortuneScreenState extends State<FortuneScreen> {
     if (!_isLoading) {
       return true; // 분석 중이 아니면 바로 뒤로가기
     }
+    final localizations = AppLocalizations.of(context)!;
 
     // 분석 중이면 확인 팝업 표시
     final result = await showDialog<bool>(
@@ -126,17 +127,17 @@ class _FortuneScreenState extends State<FortuneScreen> {
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(20),
         ),
-        title: const Text(
-          '분석 중단',
-          style: TextStyle(
+        title: Text(
+          localizations.analysisInterrupted,
+          style: const TextStyle(
             color: AppColors.textPrimary,
             fontSize: 16,
             fontWeight: FontWeight.bold,
           ),
         ),
-        content: const Text(
-          '현재 손금을 분석하고 있습니다.\n분석을 중단하고 나가시겠습니까?',
-          style: TextStyle(
+        content: Text(
+          localizations.analysisInterruptedMessage,
+          style: const TextStyle(
             color: AppColors.textSecondary,
             fontSize: 15,
           ),
@@ -147,9 +148,9 @@ class _FortuneScreenState extends State<FortuneScreen> {
             style: TextButton.styleFrom(
               padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
             ),
-            child: const Text(
-              '계속 분석',
-              style: TextStyle(
+            child: Text(
+              localizations.continueAnalysis,
+              style: const TextStyle(
                 color: AppColors.textSecondary,
                 fontSize: 15,
               ),
@@ -165,9 +166,9 @@ class _FortuneScreenState extends State<FortuneScreen> {
                 borderRadius: BorderRadius.circular(10),
               ),
             ),
-            child: const Text(
-              '중단하고 나가기',
-              style: TextStyle(
+            child: Text(
+              localizations.stopAndExit,
+              style: const TextStyle(
                 color: AppColors.accent,
                 fontSize: 15,
                 fontWeight: FontWeight.bold,
@@ -602,7 +603,7 @@ class _FortuneScreenState extends State<FortuneScreen> {
               ),
               const SizedBox(height: 8),
               Text(
-                '예상 시간: 약 $_estimatedSeconds초',
+                localizations.estimatedTime(_estimatedSeconds.toString()),
                 style: const TextStyle(
                   color: AppColors.textSecondary,
                   fontSize: 13,
@@ -610,9 +611,9 @@ class _FortuneScreenState extends State<FortuneScreen> {
               ),
               if (elapsed > _estimatedSeconds) ...[
                 const SizedBox(height: 8),
-                const Text(
-                  '곧 완료됩니다...',
-                  style: TextStyle(
+                Text(
+                  localizations.almostDone,
+                  style: const TextStyle(
                     color: AppColors.accent,
                     fontSize: 13,
                     fontStyle: FontStyle.italic,

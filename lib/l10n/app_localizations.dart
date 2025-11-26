@@ -64,7 +64,7 @@ import 'app_localizations_zh.dart';
 /// property.
 abstract class AppLocalizations {
   AppLocalizations(String locale)
-    : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+      : localeName = intl.Intl.canonicalizedLocale(locale.toString());
 
   final String localeName;
 
@@ -87,17 +87,17 @@ abstract class AppLocalizations {
   /// of delegates is preferred or required.
   static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
       <LocalizationsDelegate<dynamic>>[
-        delegate,
-        GlobalMaterialLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
-      ];
+    delegate,
+    GlobalMaterialLocalizations.delegate,
+    GlobalCupertinoLocalizations.delegate,
+    GlobalWidgetsLocalizations.delegate,
+  ];
 
   /// A list of this localizations delegate's supported locales.
   static const List<Locale> supportedLocales = <Locale>[
     Locale('en'),
     Locale('ko'),
-    Locale('zh'),
+    Locale('zh')
   ];
 
   /// The title of the application
@@ -1239,6 +1239,192 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Chinese Zodiac'**
   String get chineseZodiacLabel;
+
+  /// Daily fortune section title
+  ///
+  /// In en, this message translates to:
+  /// **'Daily Fortune'**
+  String get dailyFortune;
+
+  /// Analysis interrupted dialog title
+  ///
+  /// In en, this message translates to:
+  /// **'Analysis Interrupted'**
+  String get analysisInterrupted;
+
+  /// Analysis interrupted dialog message
+  ///
+  /// In en, this message translates to:
+  /// **'Currently analyzing palm reading.\nDo you want to stop and exit?'**
+  String get analysisInterruptedMessage;
+
+  /// Continue analysis button
+  ///
+  /// In en, this message translates to:
+  /// **'Continue Analysis'**
+  String get continueAnalysis;
+
+  /// Stop and exit button
+  ///
+  /// In en, this message translates to:
+  /// **'Stop and Exit'**
+  String get stopAndExit;
+
+  /// Estimated time message
+  ///
+  /// In en, this message translates to:
+  /// **'Estimated time: about {seconds} seconds'**
+  String estimatedTime(String seconds);
+
+  /// Almost done message
+  ///
+  /// In en, this message translates to:
+  /// **'Almost done...'**
+  String get almostDone;
+
+  /// Couple palm compatibility analysis title
+  ///
+  /// In en, this message translates to:
+  /// **'Couple Palm Compatibility Analysis'**
+  String get couplePalmCompatibilityAnalysis;
+
+  /// Message when ad is skipped for compatibility analysis
+  ///
+  /// In en, this message translates to:
+  /// **'You need to watch the ad to analyze compatibility. Please press the button again.'**
+  String get adSkippedCompatibilityMessage;
+
+  /// Message when ad is loading for compatibility analysis
+  ///
+  /// In en, this message translates to:
+  /// **'Loading ad. Please try compatibility analysis again in a moment.'**
+  String get adLoadingCompatibilityMessage;
+
+  /// Biorhythm advice when all rhythms are high
+  ///
+  /// In en, this message translates to:
+  /// **'All rhythms are at their peak! Perfect time for important decisions or new challenges.'**
+  String get biorhythmAllHigh;
+
+  /// Biorhythm advice when all rhythms are low
+  ///
+  /// In en, this message translates to:
+  /// **'All rhythms are low. Focus on rest and recharging today.'**
+  String get biorhythmAllLow;
+
+  /// Biorhythm advice when physical rhythm is high
+  ///
+  /// In en, this message translates to:
+  /// **'Physical rhythm is active. Good time for exercise or active tasks.'**
+  String get biorhythmPhysicalHigh;
+
+  /// Biorhythm advice when emotional rhythm is high
+  ///
+  /// In en, this message translates to:
+  /// **'Emotional rhythm is good. Focus on creative activities or communication.'**
+  String get biorhythmEmotionalHigh;
+
+  /// Biorhythm advice when intellectual rhythm is high
+  ///
+  /// In en, this message translates to:
+  /// **'Intellectual rhythm is excellent. Great day for learning or solving complex problems.'**
+  String get biorhythmIntellectualHigh;
+
+  /// Biorhythm advice when rhythms are stable
+  ///
+  /// In en, this message translates to:
+  /// **'Today is stable. Maintain routine activities and find balance.'**
+  String get biorhythmStable;
+
+  /// Profile information title with name
+  ///
+  /// In en, this message translates to:
+  /// **'{name}\'s Information'**
+  String profileInfoTitle(String name);
+
+  /// Saju analysis title
+  ///
+  /// In en, this message translates to:
+  /// **'Saju Fortune Analysis'**
+  String get sajuAnalysisTitle;
+
+  /// Saju analysis description
+  ///
+  /// In en, this message translates to:
+  /// **'AI analyzes your Saju and fortune in detail based on your birth date and time.\nEntering your Chinese name includes Five Elements analysis.'**
+  String get sajuAnalysisDescription;
+
+  /// Message when profile is incomplete for Saju
+  ///
+  /// In en, this message translates to:
+  /// **'To view Saju fortune, please enter your name, birth date, birth time, and gender in your profile first.'**
+  String get sajuProfileRequiredMessage;
+
+  /// Button to view Saju fortune
+  ///
+  /// In en, this message translates to:
+  /// **'View Saju Fortune'**
+  String get viewSajuFortune;
+
+  /// Loading message for Saju analysis
+  ///
+  /// In en, this message translates to:
+  /// **'Analyzing Saju...'**
+  String get analyzingSaju;
+
+  /// Title for Saju analysis result
+  ///
+  /// In en, this message translates to:
+  /// **'Saju Fortune Analysis Result'**
+  String get sajuResultTitle;
+
+  /// Message when ad is skipped for Saju
+  ///
+  /// In en, this message translates to:
+  /// **'You didn\'t watch the ad. Please watch the ad to the end to view Saju analysis.'**
+  String get adSkippedSajuMessage;
+
+  /// Error message for fortune generation
+  ///
+  /// In en, this message translates to:
+  /// **'Error generating fortune: {error}'**
+  String fortuneGenerationError(String error);
+
+  /// Title for sharing Saju fortune
+  ///
+  /// In en, this message translates to:
+  /// **'My Saju Fortune'**
+  String get shareSajuTitle;
+
+  /// Footer text for shared content
+  ///
+  /// In en, this message translates to:
+  /// **'- Generated by Fortella AI Fortune App'**
+  String get shareAppFooter;
+
+  /// Title for sharing today's fortune
+  ///
+  /// In en, this message translates to:
+  /// **'{name}\'s Today\'s Fortune ({date})'**
+  String shareTodayFortuneTitle(String name, String date);
+
+  /// Title for sharing monthly fortune
+  ///
+  /// In en, this message translates to:
+  /// **'{name}\'s {month} Fortune'**
+  String shareMonthlyFortuneTitle(String name, String month);
+
+  /// My profile title
+  ///
+  /// In en, this message translates to:
+  /// **'My Profile'**
+  String get myProfile;
+
+  /// Title for profile required dialog
+  ///
+  /// In en, this message translates to:
+  /// **'Profile Information Required'**
+  String get profileRequiredTitle;
 }
 
 class _AppLocalizationsDelegate
@@ -1270,9 +1456,8 @@ AppLocalizations lookupAppLocalizations(Locale locale) {
   }
 
   throw FlutterError(
-    'AppLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
-    'an issue with the localizations generation tool. Please file an issue '
-    'on GitHub with a reproducible sample app and the gen-l10n configuration '
-    'that was used.',
-  );
+      'AppLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
+      'an issue with the localizations generation tool. Please file an issue '
+      'on GitHub with a reproducible sample app and the gen-l10n configuration '
+      'that was used.');
 }

@@ -303,6 +303,7 @@ class _CoupleCompatibilityScreenState extends State<CoupleCompatibilityScreen> {
   }
 
   Future<void> _pickHandFromGallery(int person, bool isLeftHand) async {
+    final localizations = AppLocalizations.of(context)!;
     try {
       File? image = await ImageService.pickImageFromGallery();
 
@@ -325,7 +326,7 @@ class _CoupleCompatibilityScreenState extends State<CoupleCompatibilityScreen> {
         });
       }
     } catch (e) {
-      _showErrorDialog('이미지 선택 오류: $e');
+      _showErrorDialog(localizations.imageSelectionError(e.toString()));
     }
   }
 
@@ -337,23 +338,24 @@ class _CoupleCompatibilityScreenState extends State<CoupleCompatibilityScreen> {
   }
 
   Future<void> _showAdAndAnalyze(Function analysisFunction) async {
+    final localizations = AppLocalizations.of(context)!;
     _adService.resetAdWatchedStatus();
     
     if (_adService.isInterstitialAdReady) {
       await _adService.showInterstitialAd(
         onAdWatched: () async {
-          print('광고 시청 완료 - 자동으로 궁합 분석을 시작합니다.');
+          print(localizations.adWatchedAutoAnalysis);
           await analysisFunction();
         },
         onAdClosed: () {
           if (!_adService.wasAdWatched) {
-            print('광고를 시청하지 않았습니다. 분석 버튼을 다시 누르거나 광고를 시청해주세요.');
+            print(localizations.adNotWatchedMessage);
             _showAdSkippedMessage();
           }
         },
       );
     } else {
-      print('광고를 불러오는 중입니다. 잠시 후 다시 시도해주세요.');
+      print(localizations.adLoadingWaitMessage);
       _showAdLoadingMessage();
       // 광고 다시 로드 시도
       _adService.loadInterstitialAd();
@@ -362,30 +364,32 @@ class _CoupleCompatibilityScreenState extends State<CoupleCompatibilityScreen> {
 
   void _showAdSkippedMessage() {
     if (!mounted) return;
+    final localizations = AppLocalizations.of(context)!;
     
     ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(
+      SnackBar(
         content: Text(
-          '광고를 시청해야 궁합 분석을 할 수 있습니다. 분석하려면 버튼을 다시 눌러주세요.',
-          style: TextStyle(color: AppColors.textPrimary),
+          localizations.adSkippedCompatibilityMessage,
+          style: const TextStyle(color: AppColors.textPrimary),
         ),
         backgroundColor: AppColors.surfaceLight,
-        duration: Duration(seconds: 4),
+        duration: const Duration(seconds: 4),
       ),
     );
   }
 
   void _showAdLoadingMessage() {
     if (!mounted) return;
+    final localizations = AppLocalizations.of(context)!;
     
     ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(
+      SnackBar(
         content: Text(
-          '광고를 불러오는 중입니다. 궁합 분석을 위해 잠시 후 다시 시도해주세요.',
-          style: TextStyle(color: AppColors.textPrimary),
+          localizations.adLoadingCompatibilityMessage,
+          style: const TextStyle(color: AppColors.textPrimary),
         ),
         backgroundColor: AppColors.surfaceLight,
-        duration: Duration(seconds: 3),
+        duration: const Duration(seconds: 3),
       ),
     );
   }
@@ -442,6 +446,7 @@ class _CoupleCompatibilityScreenState extends State<CoupleCompatibilityScreen> {
   }
 
   void _showErrorDialog(String message) {
+    final localizations = AppLocalizations.of(context)!;
     showDialog(
       context: context,
       barrierDismissible: true,
@@ -450,9 +455,9 @@ class _CoupleCompatibilityScreenState extends State<CoupleCompatibilityScreen> {
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(20),
         ),
-        title: const Text(
-          '오류',
-          style: TextStyle(
+        title: Text(
+          localizations.error,
+          style: const TextStyle(
             color: AppColors.textPrimary,
             fontSize: 16,
             fontWeight: FontWeight.bold,
@@ -476,9 +481,9 @@ class _CoupleCompatibilityScreenState extends State<CoupleCompatibilityScreen> {
                 borderRadius: BorderRadius.circular(10),
               ),
             ),
-            child: const Text(
-              '확인',
-              style: TextStyle(
+            child: Text(
+              localizations.ok,
+              style: const TextStyle(
                 color: AppColors.accent,
                 fontSize: 15,
                 fontWeight: FontWeight.bold,
@@ -495,9 +500,9 @@ class _CoupleCompatibilityScreenState extends State<CoupleCompatibilityScreen> {
     return Scaffold(
       backgroundColor: AppColors.background,
       appBar: AppBar(
-        title: const Text(
-          '커플 궁합 분석',
-          style: TextStyle(
+        title: Text(
+          AppLocalizations.of(context)!.coupleCompatibilityAnalysis,
+          style: const TextStyle(
             color: AppColors.textPrimary,
             fontWeight: FontWeight.bold,
           ),
@@ -541,6 +546,7 @@ class _CoupleCompatibilityScreenState extends State<CoupleCompatibilityScreen> {
   }
 
   Widget _buildInstructionCard() {
+    final localizations = AppLocalizations.of(context)!;
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.all(20),
@@ -557,9 +563,9 @@ class _CoupleCompatibilityScreenState extends State<CoupleCompatibilityScreen> {
             color: AppColors.accent,
           ),
           const SizedBox(height: 15),
-          const Text(
-            '커플 손금 궁합 분석',
-            style: TextStyle(
+          Text(
+            localizations.couplePalmCompatibilityAnalysis,
+            style: const TextStyle(
               color: AppColors.textPrimary,
               fontSize: 22,
               fontWeight: FontWeight.bold,

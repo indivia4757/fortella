@@ -531,7 +531,7 @@ class _BiorhythmScreenState extends State<BiorhythmScreen> {
     final emotional = ((math.sin(biorhythm['emotional'] ?? 0) + 1) / 2 * 100).round();
     final intellectual = ((math.sin(biorhythm['intellectual'] ?? 0) + 1) / 2 * 100).round();
 
-    String advice = _getBiorhythmAdvice(physical, emotional, intellectual);
+    String advice = _getBiorhythmAdvice(physical, emotional, intellectual, localizations);
 
     return Container(
       padding: const EdgeInsets.all(20),
@@ -573,19 +573,19 @@ class _BiorhythmScreenState extends State<BiorhythmScreen> {
     );
   }
 
-  String _getBiorhythmAdvice(int physical, int emotional, int intellectual) {
+  String _getBiorhythmAdvice(int physical, int emotional, int intellectual, AppLocalizations localizations) {
     if (physical >= 70 && emotional >= 70 && intellectual >= 70) {
-      return '모든 리듬이 최고조에 달했습니다! 중요한 결정을 내리거나 새로운 도전을 시작하기에 완벽한 시기입니다.';
+      return localizations.biorhythmAllHigh;
     } else if (physical <= 30 && emotional <= 30 && intellectual <= 30) {
-      return '모든 리듬이 저조한 상태입니다. 오늘은 휴식을 취하고 에너지를 충전하는데 집중하세요.';
+      return localizations.biorhythmAllLow;
     } else if (physical >= 70) {
-      return '신체 리듬이 활발합니다. 운동이나 활동적인 일을 하기에 좋은 시기입니다.';
+      return localizations.biorhythmPhysicalHigh;
     } else if (emotional >= 70) {
-      return '감정 리듬이 좋습니다. 창작 활동이나 사람들과의 소통에 집중해보세요.';
+      return localizations.biorhythmEmotionalHigh;
     } else if (intellectual >= 70) {
-      return '지적 리듬이 뛰어납니다. 학습이나 복잡한 문제 해결에 몰두하기 좋은 날입니다.';
+      return localizations.biorhythmIntellectualHigh;
     } else {
-      return '오늘은 평온한 상태입니다. 일상적인 활동을 유지하며 균형을 잡아보세요.';
+      return localizations.biorhythmStable;
     }
   }
 

@@ -1,5 +1,6 @@
 import 'package:shared_preferences/shared_preferences.dart';
 import 'dart:convert';
+import 'supabase_service.dart';
 import 'dart:io';
 import 'package:path_provider/path_provider.dart';
 
@@ -44,6 +45,7 @@ class UserProfile {
   final DateTime? birthDate;
   final TimeOfDay? birthTime;
   final String? gender;
+  final String? country; // 국가
   final File? leftHandImage;
   final File? rightHandImage;
 
@@ -53,6 +55,7 @@ class UserProfile {
     this.birthDate,
     this.birthTime,
     this.gender,
+    this.country,
     this.leftHandImage,
     this.rightHandImage,
   });
@@ -65,6 +68,7 @@ class UserProfile {
       'birthHour': birthTime?.hour,
       'birthMinute': birthTime?.minute,
       'gender': gender,
+      'country': country,
       'leftHandImagePath': leftHandImage?.path,
       'rightHandImagePath': rightHandImage?.path,
     };
@@ -81,6 +85,7 @@ class UserProfile {
           ? TimeOfDay(hour: json['birthHour'], minute: json['birthMinute'])
           : null,
       gender: json['gender'],
+      country: json['country'],
       leftHandImage: json['leftHandImagePath'] != null
           ? File(json['leftHandImagePath'])
           : null,
@@ -285,9 +290,11 @@ class UserProfileService {
       // 프로필 업데이트
       final updatedProfile = UserProfile(
         name: _currentProfile?.name,
+        chineseName: _currentProfile?.chineseName,
         birthDate: _currentProfile?.birthDate,
         birthTime: _currentProfile?.birthTime,
         gender: _currentProfile?.gender,
+        country: _currentProfile?.country,
         leftHandImage: isLeftHand ? savedImage : _currentProfile?.leftHandImage,
         rightHandImage: !isLeftHand ? savedImage : _currentProfile?.rightHandImage,
       );
@@ -311,9 +318,11 @@ class UserProfileService {
       
       final updatedProfile = UserProfile(
         name: _currentProfile?.name,
+        chineseName: _currentProfile?.chineseName,
         birthDate: _currentProfile?.birthDate,
         birthTime: _currentProfile?.birthTime,
         gender: _currentProfile?.gender,
+        country: _currentProfile?.country,
         leftHandImage: isLeftHand ? null : _currentProfile?.leftHandImage,
         rightHandImage: !isLeftHand ? null : _currentProfile?.rightHandImage,
       );
