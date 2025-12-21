@@ -31,8 +31,11 @@ void main() async {
   await userProfileService.initialize();
   
   runApp(
-    ChangeNotifierProvider.value(
-      value: languageService,
+    MultiProvider(
+      providers: [
+        ChangeNotifierProvider.value(value: languageService),
+        ChangeNotifierProvider.value(value: userProfileService),
+      ],
       child: const MyApp(),
     ),
   );

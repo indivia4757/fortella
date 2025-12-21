@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'dart:convert';
 import 'supabase_service.dart';
@@ -164,35 +165,69 @@ class UserProfile {
 
   // 사주 팔자 계산 (간단한 버전)
   Map<String, String> get fourPillars {
+    return getFourPillarsByLocale('ko');
+  }
+
+  // 로케일에 따른 사주 팔자 반환
+  Map<String, String> getFourPillarsByLocale(String locale) {
     if (birthDate == null) return {};
-    
-    // 천간 (10개)
-    final heavenlyStems = ['갑', '을', '병', '정', '무', '기', '경', '신', '임', '계'];
-    final earthlyBranches = ['자', '축', '인', '묘', '진', '사', '오', '미', '신', '유', '술', '해'];
-    
+
+    // 천간 (10개) - 한국어, 영어(Pinyin), 중국어
+    final heavenlyStemsKo = ['갑', '을', '병', '정', '무', '기', '경', '신', '임', '계'];
+    final heavenlyStemsEn = ['Jia', 'Yi', 'Bing', 'Ding', 'Wu', 'Ji', 'Geng', 'Xin', 'Ren', 'Gui'];
+    final heavenlyStemsZh = ['甲', '乙', '丙', '丁', '戊', '己', '庚', '辛', '壬', '癸'];
+
+    // 지지 (12개) - 한국어, 영어(Pinyin), 중국어
+    final earthlyBranchesKo = ['자', '축', '인', '묘', '진', '사', '오', '미', '신', '유', '술', '해'];
+    final earthlyBranchesEn = ['Zi', 'Chou', 'Yin', 'Mao', 'Chen', 'Si', 'Wu', 'Wei', 'Shen', 'You', 'Xu', 'Hai'];
+    final earthlyBranchesZh = ['子', '丑', '寅', '卯', '辰', '巳', '午', '未', '申', '酉', '戌', '亥'];
+
+    // 로케일에 따라 사용할 배열 선택
+    List<String> heavenlyStems;
+    List<String> earthlyBranches;
+
+    switch (locale) {
+      case 'en':
+        heavenlyStems = heavenlyStemsEn;
+        earthlyBranches = earthlyBranchesEn;
+        break;
+      case 'zh':
+        heavenlyStems = heavenlyStemsZh;
+        earthlyBranches = earthlyBranchesZh;
+        break;
+      case 'ko':
+      default:
+        heavenlyStems = heavenlyStemsKo;
+        earthlyBranches = earthlyBranchesKo;
+        break;
+    }
+
     final year = birthDate!.year;
     final month = birthDate!.month;
     final day = birthDate!.day;
     final hour = birthTime?.hour ?? 12;
-    
+
     // 간단한 계산 (실제 사주는 더 복잡한 계산이 필요)
     final yearStem = heavenlyStems[(year - 4) % 10];
     final yearBranch = earthlyBranches[(year - 4) % 12];
-    
+
     final monthStem = heavenlyStems[(year * 12 + month - 1) % 10];
     final monthBranch = earthlyBranches[(month - 1) % 12];
-    
+
     final dayStem = heavenlyStems[(year * 365 + month * 30 + day) % 10];
     final dayBranch = earthlyBranches[(day - 1) % 12];
-    
+
     final hourStem = heavenlyStems[(hour) % 10];
     final hourBranch = earthlyBranches[(((hour + 1) ~/ 2) % 12)];
-    
+
+    // 영어는 하이픈으로 연결
+    final separator = locale == 'en' ? '-' : '';
+
     return {
-      'year': '$yearStem$yearBranch',
-      'month': '$monthStem$monthBranch',
-      'day': '$dayStem$dayBranch',
-      'hour': '$hourStem$hourBranch',
+      'year': '$yearStem$separator$yearBranch',
+      'month': '$monthStem$separator$monthBranch',
+      'day': '$dayStem$separator$dayBranch',
+      'hour': '$hourStem$separator$hourBranch',
     };
   }
 
@@ -230,7 +265,7 @@ class UserProfile {
   }
 }
 
-class UserProfileService {
+class UserProfileService extends ChangeNotifier {
   static final UserProfileService _instance = UserProfileService._internal();
   factory UserProfileService() => _instance;
   UserProfileService._internal();
@@ -247,21 +282,23 @@ class UserProfileService {
   Future<void> saveProfile(UserProfile profile) async {
     final prefs = await SharedPreferences.getInstance();
     final profileJson = jsonEncode(profile.toJson());
-    
+
     await prefs.setString(_profileKey, profileJson);
     _currentProfile = profile;
+    notifyListeners();
   }
 
   Future<void> loadProfile() async {
     final prefs = await SharedPreferences.getInstance();
     final profileString = prefs.getString(_profileKey);
-    
+
     if (profileString != null) {
       try {
         final data = jsonDecode(profileString);
         _currentProfile = UserProfile.fromJson(data);
+        notifyListeners();
       } catch (e) {
-        print('프로필 로드 실패: $e');
+        debugPrint('프로필 로드 실패: $e');
         _currentProfile = null;
       }
     }
@@ -271,6 +308,7 @@ class UserProfileService {
     final prefs = await SharedPreferences.getInstance();
     await prefs.remove(_profileKey);
     _currentProfile = null;
+    notifyListeners();
   }
 
   Future<File?> savePalmImage(File sourceImage, bool isLeftHand) async {

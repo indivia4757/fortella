@@ -351,7 +351,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get birthTimeLabel => 'Birth Time';
 
   @override
-  String get fortuneInfo => 'Fortune Information';
+  String get fortuneInfo => 'Fortune Info';
 
   @override
   String get zodiacSign => 'Zodiac Sign';
@@ -463,7 +463,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Please watch the ad to view monthly fortune.';
 
   @override
-  String get analyzing => 'Analyzing...';
+  String get analyzing => 'Analyzing';
 
   @override
   String get calculatingBiorhythm => 'Calculating biorhythm...';
@@ -744,4 +744,553 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get profileRequiredTitle => 'Profile Information Required';
+
+  @override
+  String get destinyMatch => 'Destiny Match';
+
+  @override
+  String get findDestinyMatch => 'Find Destiny Match';
+
+  @override
+  String get chatList => 'Chat List';
+
+  @override
+  String get searchingDestiny => 'Searching for your destiny...';
+
+  @override
+  String get noMatchesFound => 'No matches found';
+
+  @override
+  String get tryAgainLater => 'Please try again later';
+
+  @override
+  String get completeProfileFirst => 'Please complete your profile first';
+
+  @override
+  String get profileRequiredInfoMatching =>
+      'Name, birth date, birth time, and gender\nare required.';
+
+  @override
+  String get goBack => 'Go Back';
+
+  @override
+  String get compatibilityAnalysis => 'Analysis';
+
+  @override
+  String get matchRequest => 'Match Request';
+
+  @override
+  String matchRequestSent(Object name) {
+    return 'Match request sent to $name!';
+  }
+
+  @override
+  String get matchRequestFailed => 'Match request failed. Please try again.';
+
+  @override
+  String get errorOccurred => 'An error occurred';
+
+  @override
+  String get retry => 'Retry';
+
+  @override
+  String get zodiacCompatibility => 'Zodiac';
+
+  @override
+  String get chineseZodiacCompatibility => 'Chinese Zodiac';
+
+  @override
+  String get sajuCompatibility => 'Saju';
+
+  @override
+  String get ageCompatibility => 'Age';
+
+  @override
+  String compatibilityAnalysisFor(Object name) {
+    return 'Compatibility with $name';
+  }
+
+  @override
+  String get sajuBasedCompatibility => 'Saju-based compatibility details';
+
+  @override
+  String get totalAdvice => 'Overall Advice';
+
+  @override
+  String get perfectMatch => 'Perfect Match';
+
+  @override
+  String get goodMatch => 'Good Match';
+
+  @override
+  String get averageMatch => 'Average';
+
+  @override
+  String get needsEffort => 'Needs Effort';
+
+  @override
+  String get notCompatible => 'Not Compatible';
+
+  @override
+  String bornInYear(Object year) {
+    return 'Born in $year';
+  }
+
+  @override
+  String points(Object score) {
+    return '$score pts';
+  }
+
+  @override
+  String scoreOutOf(Object max, Object score) {
+    return '$score/$max pts';
+  }
+
+  @override
+  String get me => 'Me';
+
+  @override
+  String get partner => 'Partner';
+
+  @override
+  String get cannotAnalyze => 'Cannot analyze';
+
+  @override
+  String get sajuFourPillars => 'Saju (Four Pillars)';
+
+  @override
+  String get dayPillar => 'Day Pillar';
+
+  @override
+  String get yearPillar => 'Year Pillar';
+
+  @override
+  String get monthPillar => 'Month Pillar';
+
+  @override
+  String get hourPillar => 'Hour Pillar';
+
+  @override
+  String get spouseDestiny => 'Spouse destiny';
+
+  @override
+  String get ancestorDestiny => 'Ancestor destiny';
+
+  @override
+  String get parentDestiny => 'Parent destiny';
+
+  @override
+  String get childDestiny => 'Child destiny';
+
+  @override
+  String get zodiacCompatibilityTitle => 'Zodiac Compatibility';
+
+  @override
+  String get chineseZodiacCompatibilityTitle => 'Chinese Zodiac Compatibility';
+
+  @override
+  String get ageCompatibilityTitle => 'Age Compatibility';
+
+  @override
+  String get heavenlyStem => 'Heavenly Stem';
+
+  @override
+  String get earthlyBranch => 'Earthly Branch';
+
+  @override
+  String get analyzingSajuInfo => 'Analyzing Saju information...';
+
+  @override
+  String get loadingDetailInfo => 'Loading detailed information...';
+
+  @override
+  String get gradeDescriptionPerfect =>
+      'A destined encounter! You complement each other perfectly.';
+
+  @override
+  String get gradeDescriptionGood =>
+      'Good compatibility. You have many matching aspects.';
+
+  @override
+  String get gradeDescriptionAverage =>
+      'Average compatibility. With effort, you can build a good relationship.';
+
+  @override
+  String get gradeDescriptionChallenge =>
+      'A challenging combination. Understanding each other requires effort.';
+
+  @override
+  String get gradeDescriptionDifficult =>
+      'Opposing relationship. But love can overcome it.';
+
+  @override
+  String get advicePerfect =>
+      'A match made in heaven! You complement each other like puzzle pieces. With many naturally connecting aspects, you can maintain a comfortable relationship. Cherish this connection!';
+
+  @override
+  String get adviceGood =>
+      'You have good compatibility. You can highlight each other\'s strengths and compensate for weaknesses. Open communication can deepen your relationship.';
+
+  @override
+  String get adviceAverage =>
+      'While average compatibility, relationships are built through effort. Recognizing and respecting differences can create a great relationship. Communication and consideration are key.';
+
+  @override
+  String get adviceChallenge =>
+      'A challenging combination, but not impossible. Understanding and accepting differences is needed. Resolve conflicts through dialogue and appreciate the small things.';
+
+  @override
+  String get adviceDifficult =>
+      'Astrologically challenging, but love transcends destiny. Deep understanding and patience are required. Overcoming difficulties together will strengthen your bond.';
+
+  @override
+  String get bornYear => 'born';
+
+  @override
+  String get findDestinyMatchDescription => 'Find someone who matches you well';
+
+  @override
+  String get chatListDescription => 'Chat with your matched partners';
+
+  @override
+  String get chineseZodiacSuffix => '';
+
+  @override
+  String get genderMale => 'Male';
+
+  @override
+  String get genderFemale => 'Female';
+
+  @override
+  String get countryLabel => 'Country';
+
+  @override
+  String get selectCountry => 'Select a country';
+
+  @override
+  String get countrySouthKorea => 'South Korea';
+
+  @override
+  String get countryUSA => 'USA';
+
+  @override
+  String get countryChina => 'China';
+
+  @override
+  String get countryJapan => 'Japan';
+
+  @override
+  String get countryUK => 'UK';
+
+  @override
+  String get countryFrance => 'France';
+
+  @override
+  String get countryGermany => 'Germany';
+
+  @override
+  String get countryCanada => 'Canada';
+
+  @override
+  String get countryAustralia => 'Australia';
+
+  @override
+  String get countryTaiwan => 'Taiwan';
+
+  @override
+  String get countryHongKong => 'Hong Kong';
+
+  @override
+  String get countrySingapore => 'Singapore';
+
+  @override
+  String get countryThailand => 'Thailand';
+
+  @override
+  String get countryVietnam => 'Vietnam';
+
+  @override
+  String get countryOther => 'Other';
+
+  @override
+  String get elementFire => 'Fire';
+
+  @override
+  String get elementEarth => 'Earth';
+
+  @override
+  String get elementAir => 'Air';
+
+  @override
+  String get elementWater => 'Water';
+
+  @override
+  String get elementUnknown => 'Unknown';
+
+  @override
+  String get relationSameElement => 'Same Element (Best Match)';
+
+  @override
+  String get relationCompatible => 'Compatible';
+
+  @override
+  String get relationConflicting => 'Conflicting';
+
+  @override
+  String get relationNeutral => 'Neutral';
+
+  @override
+  String get relationCannotAnalyze => 'Cannot Analyze';
+
+  @override
+  String zodiacDescSameElement(Object element) {
+    return 'Both of you share the $element element, meaning your personalities and values align well. You can form deep bonds and understand each other intuitively.';
+  }
+
+  @override
+  String zodiacDescCompatible(Object elementA, Object elementB) {
+    return '$elementA and $elementB complement each other. You can bring out each other\'s strengths and fill in the gaps.';
+  }
+
+  @override
+  String zodiacDescConflicting(Object elementA, Object elementB) {
+    return '$elementA and $elementB may clash. Different tendencies can cause conflicts, but with effort, you can find balance.';
+  }
+
+  @override
+  String zodiacDescNeutral(Object elementA, Object elementB) {
+    return '$elementA and $elementB have a neutral relationship. Neither particularly good nor bad, your relationship can grow with mutual effort.';
+  }
+
+  @override
+  String get zodiacDescNoInfo =>
+      'Zodiac information is insufficient for accurate analysis.';
+
+  @override
+  String get noInfo => 'No Info';
+
+  @override
+  String get chineseZodiacRelationSamhap => 'Samhap (三合) - Best Match';
+
+  @override
+  String get chineseZodiacRelationYukhap => 'Yukhap (六合) - Good Match';
+
+  @override
+  String get chineseZodiacRelationSangchung =>
+      'Sangchung (相沖) - Caution Needed';
+
+  @override
+  String get chineseZodiacRelationNormal => 'Normal Relationship';
+
+  @override
+  String chineseZodiacDescSamhap(Object zodiacA, Object zodiacB) {
+    return '$zodiacA and $zodiacB are in a Samhap relationship - the best compatibility! Your energies harmonize perfectly, creating great synergy. Together, you can succeed in anything.';
+  }
+
+  @override
+  String chineseZodiacDescYukhap(Object zodiacA, Object zodiacB) {
+    return '$zodiacA and $zodiacB are in a Yukhap relationship - very good compatibility. You are naturally drawn to each other and become close easily.';
+  }
+
+  @override
+  String chineseZodiacDescSangchung(Object zodiacA, Object zodiacB) {
+    return '$zodiacA and $zodiacB are in a Sangchung relationship, which may cause conflicts. Different temperaments can lead to disagreements, but understanding and consideration can overcome this.';
+  }
+
+  @override
+  String chineseZodiacDescNormal(Object zodiacA, Object zodiacB) {
+    return '$zodiacA and $zodiacB have neither particularly good nor bad relationship. With mutual effort, you can build a good relationship.';
+  }
+
+  @override
+  String get chineseZodiacDescNoInfo =>
+      'Chinese zodiac information is insufficient for accurate analysis.';
+
+  @override
+  String get ageRelationPeers => 'Peers (Optimal)';
+
+  @override
+  String get ageRelationModerate => 'Moderate Difference';
+
+  @override
+  String get ageRelationSomeDiff => 'Some Difference';
+
+  @override
+  String get ageRelationLargeDiff => 'Large Difference';
+
+  @override
+  String ageDescPeers(Object diff) {
+    return '$diff year difference - you\'re similar in age. As the same generation, you can easily share culture and values, forming an equal relationship.';
+  }
+
+  @override
+  String ageDescModerate(Object diff) {
+    return '$diff year difference is an appropriate age gap. You can share different experiences while not having a significant generation gap.';
+  }
+
+  @override
+  String ageDescSomeDiff(Object diff) {
+    return '$diff year difference. You may feel a generation gap, but different perspectives can bring freshness to the relationship.';
+  }
+
+  @override
+  String ageDescLargeDiff(Object diff) {
+    return '$diff year difference is significant. There may be generational value differences, but mutual respect and understanding can overcome this.';
+  }
+
+  @override
+  String get ageDescNoInfo =>
+      'Age information is insufficient for accurate analysis.';
+
+  @override
+  String ageYearsOld(Object age) {
+    return '$age years old';
+  }
+
+  @override
+  String get sajuDescExcellent =>
+      'Excellent Saju compatibility! Especially with matching Day Pillars, you are destined partners. Your energies harmonize to create a happy family.';
+
+  @override
+  String get sajuDescGood =>
+      'Good Saju compatibility. Many aspects match well, and with effort, you can maintain a good relationship.';
+
+  @override
+  String get sajuDescAverage =>
+      'Average Saju compatibility. There are both matching and non-matching aspects, so acknowledging differences and being considerate is important.';
+
+  @override
+  String get sajuDescChallenging =>
+      'A challenging Saju combination. However, Saju is just a reference - love and effort can overcome anything.';
+
+  @override
+  String get sajuDescNoInfo =>
+      'Saju information is insufficient for accurate analysis.';
+
+  @override
+  String get pillarDayImportance =>
+      'The Day Pillar represents your essence and spouse destiny - the most important pillar.';
+
+  @override
+  String get pillarYearImportance =>
+      'The Year Pillar represents ancestral fortune and childhood environment.';
+
+  @override
+  String get pillarMonthImportance =>
+      'The Month Pillar represents parental fortune and young adult destiny.';
+
+  @override
+  String get pillarHourImportance =>
+      'The Hour Pillar represents children\'s fortune and later life destiny.';
+
+  @override
+  String pillarDescExcellent(Object importance, Object pillar) {
+    return '$pillar matches excellently! Both Heavenly Stem and Earthly Branch are harmonious. $importance';
+  }
+
+  @override
+  String pillarDescGood(Object importance, Object pillar) {
+    return '$pillar is reasonably good. $importance';
+  }
+
+  @override
+  String pillarDescSomeConflict(Object importance, Object pillar) {
+    return '$pillar has some conflicts. $importance';
+  }
+
+  @override
+  String pillarDescConflict(Object importance, Object pillar) {
+    return '$pillar has conflicts requiring attention. But this can be overcome with effort. $importance';
+  }
+
+  @override
+  String pillarDescNoInfo(Object importance, Object pillar) {
+    return '$pillar information is insufficient. $importance';
+  }
+
+  @override
+  String get stemRelationHap =>
+      'Heavenly Stem Harmony - Attracted to each other';
+
+  @override
+  String get stemRelationChung => 'Heavenly Stem Clash - Conflicting';
+
+  @override
+  String get stemRelationNormal => 'Normal Relationship';
+
+  @override
+  String get branchRelationHap => 'Earthly Branch Harmony - Harmonious';
+
+  @override
+  String get branchRelationChung => 'Earthly Branch Clash - Conflicting';
+
+  @override
+  String get branchRelationNormal => 'Normal Relationship';
+
+  @override
+  String get matchRequests => 'Match Requests';
+
+  @override
+  String get matchRequestsDescription => 'Check incoming match requests';
+
+  @override
+  String get noMatchRequests => 'No match requests received';
+
+  @override
+  String matchRequestFrom(Object name) {
+    return '$name sent you a match request';
+  }
+
+  @override
+  String get viewProfile => 'View Profile';
+
+  @override
+  String get acceptMatch => 'Accept';
+
+  @override
+  String get rejectMatch => 'Reject';
+
+  @override
+  String get matchAccepted => 'Match request accepted';
+
+  @override
+  String get matchRejected => 'Match request rejected';
+
+  @override
+  String get matchActionFailed => 'Action failed. Please try again';
+
+  @override
+  String get userProfile => 'Profile';
+
+  @override
+  String get basicInfo => 'Basic Info';
+
+  @override
+  String get requestedAt => 'Requested at';
+
+  @override
+  String get noProfileData => 'No profile data available';
+
+  @override
+  String get acceptedMatches => 'Accepted Matches';
+
+  @override
+  String get acceptedMatchesDescription => 'People who accepted your requests';
+
+  @override
+  String get noAcceptedMatches => 'No accepted matches yet';
+
+  @override
+  String matchAcceptedBy(Object name) {
+    return '$name accepted your match request';
+  }
+
+  @override
+  String get acceptedAt => 'Accepted at';
+
+  @override
+  String get incomingRequests => 'Incoming';
+
+  @override
+  String get acceptedNotifications => 'Accepted';
 }

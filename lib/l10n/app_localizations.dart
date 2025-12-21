@@ -727,7 +727,7 @@ abstract class AppLocalizations {
   /// No description provided for @fortuneInfo.
   ///
   /// In en, this message translates to:
-  /// **'Fortune Information'**
+  /// **'Fortune Info'**
   String get fortuneInfo;
 
   /// No description provided for @zodiacSign.
@@ -931,7 +931,7 @@ abstract class AppLocalizations {
   /// No description provided for @analyzing.
   ///
   /// In en, this message translates to:
-  /// **'Analyzing...'**
+  /// **'Analyzing'**
   String get analyzing;
 
   /// No description provided for @calculatingBiorhythm.
@@ -1425,6 +1425,954 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Profile Information Required'**
   String get profileRequiredTitle;
+
+  /// No description provided for @destinyMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Destiny Match'**
+  String get destinyMatch;
+
+  /// No description provided for @findDestinyMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Find Destiny Match'**
+  String get findDestinyMatch;
+
+  /// No description provided for @chatList.
+  ///
+  /// In en, this message translates to:
+  /// **'Chat List'**
+  String get chatList;
+
+  /// No description provided for @searchingDestiny.
+  ///
+  /// In en, this message translates to:
+  /// **'Searching for your destiny...'**
+  String get searchingDestiny;
+
+  /// No description provided for @noMatchesFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No matches found'**
+  String get noMatchesFound;
+
+  /// No description provided for @tryAgainLater.
+  ///
+  /// In en, this message translates to:
+  /// **'Please try again later'**
+  String get tryAgainLater;
+
+  /// No description provided for @completeProfileFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Please complete your profile first'**
+  String get completeProfileFirst;
+
+  /// No description provided for @profileRequiredInfoMatching.
+  ///
+  /// In en, this message translates to:
+  /// **'Name, birth date, birth time, and gender\nare required.'**
+  String get profileRequiredInfoMatching;
+
+  /// No description provided for @goBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Go Back'**
+  String get goBack;
+
+  /// No description provided for @compatibilityAnalysis.
+  ///
+  /// In en, this message translates to:
+  /// **'Analysis'**
+  String get compatibilityAnalysis;
+
+  /// No description provided for @matchRequest.
+  ///
+  /// In en, this message translates to:
+  /// **'Match Request'**
+  String get matchRequest;
+
+  /// No description provided for @matchRequestSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Match request sent to {name}!'**
+  String matchRequestSent(Object name);
+
+  /// No description provided for @matchRequestFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Match request failed. Please try again.'**
+  String get matchRequestFailed;
+
+  /// No description provided for @errorOccurred.
+  ///
+  /// In en, this message translates to:
+  /// **'An error occurred'**
+  String get errorOccurred;
+
+  /// No description provided for @retry.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get retry;
+
+  /// No description provided for @zodiacCompatibility.
+  ///
+  /// In en, this message translates to:
+  /// **'Zodiac'**
+  String get zodiacCompatibility;
+
+  /// No description provided for @chineseZodiacCompatibility.
+  ///
+  /// In en, this message translates to:
+  /// **'Chinese Zodiac'**
+  String get chineseZodiacCompatibility;
+
+  /// No description provided for @sajuCompatibility.
+  ///
+  /// In en, this message translates to:
+  /// **'Saju'**
+  String get sajuCompatibility;
+
+  /// No description provided for @ageCompatibility.
+  ///
+  /// In en, this message translates to:
+  /// **'Age'**
+  String get ageCompatibility;
+
+  /// No description provided for @compatibilityAnalysisFor.
+  ///
+  /// In en, this message translates to:
+  /// **'Compatibility with {name}'**
+  String compatibilityAnalysisFor(Object name);
+
+  /// No description provided for @sajuBasedCompatibility.
+  ///
+  /// In en, this message translates to:
+  /// **'Saju-based compatibility details'**
+  String get sajuBasedCompatibility;
+
+  /// No description provided for @totalAdvice.
+  ///
+  /// In en, this message translates to:
+  /// **'Overall Advice'**
+  String get totalAdvice;
+
+  /// No description provided for @perfectMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Perfect Match'**
+  String get perfectMatch;
+
+  /// No description provided for @goodMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Good Match'**
+  String get goodMatch;
+
+  /// No description provided for @averageMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Average'**
+  String get averageMatch;
+
+  /// No description provided for @needsEffort.
+  ///
+  /// In en, this message translates to:
+  /// **'Needs Effort'**
+  String get needsEffort;
+
+  /// No description provided for @notCompatible.
+  ///
+  /// In en, this message translates to:
+  /// **'Not Compatible'**
+  String get notCompatible;
+
+  /// No description provided for @bornInYear.
+  ///
+  /// In en, this message translates to:
+  /// **'Born in {year}'**
+  String bornInYear(Object year);
+
+  /// No description provided for @points.
+  ///
+  /// In en, this message translates to:
+  /// **'{score} pts'**
+  String points(Object score);
+
+  /// No description provided for @scoreOutOf.
+  ///
+  /// In en, this message translates to:
+  /// **'{score}/{max} pts'**
+  String scoreOutOf(Object max, Object score);
+
+  /// No description provided for @me.
+  ///
+  /// In en, this message translates to:
+  /// **'Me'**
+  String get me;
+
+  /// No description provided for @partner.
+  ///
+  /// In en, this message translates to:
+  /// **'Partner'**
+  String get partner;
+
+  /// No description provided for @cannotAnalyze.
+  ///
+  /// In en, this message translates to:
+  /// **'Cannot analyze'**
+  String get cannotAnalyze;
+
+  /// No description provided for @sajuFourPillars.
+  ///
+  /// In en, this message translates to:
+  /// **'Saju (Four Pillars)'**
+  String get sajuFourPillars;
+
+  /// No description provided for @dayPillar.
+  ///
+  /// In en, this message translates to:
+  /// **'Day Pillar'**
+  String get dayPillar;
+
+  /// No description provided for @yearPillar.
+  ///
+  /// In en, this message translates to:
+  /// **'Year Pillar'**
+  String get yearPillar;
+
+  /// No description provided for @monthPillar.
+  ///
+  /// In en, this message translates to:
+  /// **'Month Pillar'**
+  String get monthPillar;
+
+  /// No description provided for @hourPillar.
+  ///
+  /// In en, this message translates to:
+  /// **'Hour Pillar'**
+  String get hourPillar;
+
+  /// No description provided for @spouseDestiny.
+  ///
+  /// In en, this message translates to:
+  /// **'Spouse destiny'**
+  String get spouseDestiny;
+
+  /// No description provided for @ancestorDestiny.
+  ///
+  /// In en, this message translates to:
+  /// **'Ancestor destiny'**
+  String get ancestorDestiny;
+
+  /// No description provided for @parentDestiny.
+  ///
+  /// In en, this message translates to:
+  /// **'Parent destiny'**
+  String get parentDestiny;
+
+  /// No description provided for @childDestiny.
+  ///
+  /// In en, this message translates to:
+  /// **'Child destiny'**
+  String get childDestiny;
+
+  /// No description provided for @zodiacCompatibilityTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Zodiac Compatibility'**
+  String get zodiacCompatibilityTitle;
+
+  /// No description provided for @chineseZodiacCompatibilityTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Chinese Zodiac Compatibility'**
+  String get chineseZodiacCompatibilityTitle;
+
+  /// No description provided for @ageCompatibilityTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Age Compatibility'**
+  String get ageCompatibilityTitle;
+
+  /// No description provided for @heavenlyStem.
+  ///
+  /// In en, this message translates to:
+  /// **'Heavenly Stem'**
+  String get heavenlyStem;
+
+  /// No description provided for @earthlyBranch.
+  ///
+  /// In en, this message translates to:
+  /// **'Earthly Branch'**
+  String get earthlyBranch;
+
+  /// No description provided for @analyzingSajuInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Analyzing Saju information...'**
+  String get analyzingSajuInfo;
+
+  /// No description provided for @loadingDetailInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading detailed information...'**
+  String get loadingDetailInfo;
+
+  /// No description provided for @gradeDescriptionPerfect.
+  ///
+  /// In en, this message translates to:
+  /// **'A destined encounter! You complement each other perfectly.'**
+  String get gradeDescriptionPerfect;
+
+  /// No description provided for @gradeDescriptionGood.
+  ///
+  /// In en, this message translates to:
+  /// **'Good compatibility. You have many matching aspects.'**
+  String get gradeDescriptionGood;
+
+  /// No description provided for @gradeDescriptionAverage.
+  ///
+  /// In en, this message translates to:
+  /// **'Average compatibility. With effort, you can build a good relationship.'**
+  String get gradeDescriptionAverage;
+
+  /// No description provided for @gradeDescriptionChallenge.
+  ///
+  /// In en, this message translates to:
+  /// **'A challenging combination. Understanding each other requires effort.'**
+  String get gradeDescriptionChallenge;
+
+  /// No description provided for @gradeDescriptionDifficult.
+  ///
+  /// In en, this message translates to:
+  /// **'Opposing relationship. But love can overcome it.'**
+  String get gradeDescriptionDifficult;
+
+  /// No description provided for @advicePerfect.
+  ///
+  /// In en, this message translates to:
+  /// **'A match made in heaven! You complement each other like puzzle pieces. With many naturally connecting aspects, you can maintain a comfortable relationship. Cherish this connection!'**
+  String get advicePerfect;
+
+  /// No description provided for @adviceGood.
+  ///
+  /// In en, this message translates to:
+  /// **'You have good compatibility. You can highlight each other\'s strengths and compensate for weaknesses. Open communication can deepen your relationship.'**
+  String get adviceGood;
+
+  /// No description provided for @adviceAverage.
+  ///
+  /// In en, this message translates to:
+  /// **'While average compatibility, relationships are built through effort. Recognizing and respecting differences can create a great relationship. Communication and consideration are key.'**
+  String get adviceAverage;
+
+  /// No description provided for @adviceChallenge.
+  ///
+  /// In en, this message translates to:
+  /// **'A challenging combination, but not impossible. Understanding and accepting differences is needed. Resolve conflicts through dialogue and appreciate the small things.'**
+  String get adviceChallenge;
+
+  /// No description provided for @adviceDifficult.
+  ///
+  /// In en, this message translates to:
+  /// **'Astrologically challenging, but love transcends destiny. Deep understanding and patience are required. Overcoming difficulties together will strengthen your bond.'**
+  String get adviceDifficult;
+
+  /// No description provided for @bornYear.
+  ///
+  /// In en, this message translates to:
+  /// **'born'**
+  String get bornYear;
+
+  /// No description provided for @findDestinyMatchDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Find someone who matches you well'**
+  String get findDestinyMatchDescription;
+
+  /// No description provided for @chatListDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Chat with your matched partners'**
+  String get chatListDescription;
+
+  /// No description provided for @chineseZodiacSuffix.
+  ///
+  /// In en, this message translates to:
+  /// **''**
+  String get chineseZodiacSuffix;
+
+  /// No description provided for @genderMale.
+  ///
+  /// In en, this message translates to:
+  /// **'Male'**
+  String get genderMale;
+
+  /// No description provided for @genderFemale.
+  ///
+  /// In en, this message translates to:
+  /// **'Female'**
+  String get genderFemale;
+
+  /// No description provided for @countryLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Country'**
+  String get countryLabel;
+
+  /// No description provided for @selectCountry.
+  ///
+  /// In en, this message translates to:
+  /// **'Select a country'**
+  String get selectCountry;
+
+  /// No description provided for @countrySouthKorea.
+  ///
+  /// In en, this message translates to:
+  /// **'South Korea'**
+  String get countrySouthKorea;
+
+  /// No description provided for @countryUSA.
+  ///
+  /// In en, this message translates to:
+  /// **'USA'**
+  String get countryUSA;
+
+  /// No description provided for @countryChina.
+  ///
+  /// In en, this message translates to:
+  /// **'China'**
+  String get countryChina;
+
+  /// No description provided for @countryJapan.
+  ///
+  /// In en, this message translates to:
+  /// **'Japan'**
+  String get countryJapan;
+
+  /// No description provided for @countryUK.
+  ///
+  /// In en, this message translates to:
+  /// **'UK'**
+  String get countryUK;
+
+  /// No description provided for @countryFrance.
+  ///
+  /// In en, this message translates to:
+  /// **'France'**
+  String get countryFrance;
+
+  /// No description provided for @countryGermany.
+  ///
+  /// In en, this message translates to:
+  /// **'Germany'**
+  String get countryGermany;
+
+  /// No description provided for @countryCanada.
+  ///
+  /// In en, this message translates to:
+  /// **'Canada'**
+  String get countryCanada;
+
+  /// No description provided for @countryAustralia.
+  ///
+  /// In en, this message translates to:
+  /// **'Australia'**
+  String get countryAustralia;
+
+  /// No description provided for @countryTaiwan.
+  ///
+  /// In en, this message translates to:
+  /// **'Taiwan'**
+  String get countryTaiwan;
+
+  /// No description provided for @countryHongKong.
+  ///
+  /// In en, this message translates to:
+  /// **'Hong Kong'**
+  String get countryHongKong;
+
+  /// No description provided for @countrySingapore.
+  ///
+  /// In en, this message translates to:
+  /// **'Singapore'**
+  String get countrySingapore;
+
+  /// No description provided for @countryThailand.
+  ///
+  /// In en, this message translates to:
+  /// **'Thailand'**
+  String get countryThailand;
+
+  /// No description provided for @countryVietnam.
+  ///
+  /// In en, this message translates to:
+  /// **'Vietnam'**
+  String get countryVietnam;
+
+  /// No description provided for @countryOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get countryOther;
+
+  /// No description provided for @elementFire.
+  ///
+  /// In en, this message translates to:
+  /// **'Fire'**
+  String get elementFire;
+
+  /// No description provided for @elementEarth.
+  ///
+  /// In en, this message translates to:
+  /// **'Earth'**
+  String get elementEarth;
+
+  /// No description provided for @elementAir.
+  ///
+  /// In en, this message translates to:
+  /// **'Air'**
+  String get elementAir;
+
+  /// No description provided for @elementWater.
+  ///
+  /// In en, this message translates to:
+  /// **'Water'**
+  String get elementWater;
+
+  /// No description provided for @elementUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Unknown'**
+  String get elementUnknown;
+
+  /// No description provided for @relationSameElement.
+  ///
+  /// In en, this message translates to:
+  /// **'Same Element (Best Match)'**
+  String get relationSameElement;
+
+  /// No description provided for @relationCompatible.
+  ///
+  /// In en, this message translates to:
+  /// **'Compatible'**
+  String get relationCompatible;
+
+  /// No description provided for @relationConflicting.
+  ///
+  /// In en, this message translates to:
+  /// **'Conflicting'**
+  String get relationConflicting;
+
+  /// No description provided for @relationNeutral.
+  ///
+  /// In en, this message translates to:
+  /// **'Neutral'**
+  String get relationNeutral;
+
+  /// No description provided for @relationCannotAnalyze.
+  ///
+  /// In en, this message translates to:
+  /// **'Cannot Analyze'**
+  String get relationCannotAnalyze;
+
+  /// No description provided for @zodiacDescSameElement.
+  ///
+  /// In en, this message translates to:
+  /// **'Both of you share the {element} element, meaning your personalities and values align well. You can form deep bonds and understand each other intuitively.'**
+  String zodiacDescSameElement(Object element);
+
+  /// No description provided for @zodiacDescCompatible.
+  ///
+  /// In en, this message translates to:
+  /// **'{elementA} and {elementB} complement each other. You can bring out each other\'s strengths and fill in the gaps.'**
+  String zodiacDescCompatible(Object elementA, Object elementB);
+
+  /// No description provided for @zodiacDescConflicting.
+  ///
+  /// In en, this message translates to:
+  /// **'{elementA} and {elementB} may clash. Different tendencies can cause conflicts, but with effort, you can find balance.'**
+  String zodiacDescConflicting(Object elementA, Object elementB);
+
+  /// No description provided for @zodiacDescNeutral.
+  ///
+  /// In en, this message translates to:
+  /// **'{elementA} and {elementB} have a neutral relationship. Neither particularly good nor bad, your relationship can grow with mutual effort.'**
+  String zodiacDescNeutral(Object elementA, Object elementB);
+
+  /// No description provided for @zodiacDescNoInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Zodiac information is insufficient for accurate analysis.'**
+  String get zodiacDescNoInfo;
+
+  /// No description provided for @noInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'No Info'**
+  String get noInfo;
+
+  /// No description provided for @chineseZodiacRelationSamhap.
+  ///
+  /// In en, this message translates to:
+  /// **'Samhap (三合) - Best Match'**
+  String get chineseZodiacRelationSamhap;
+
+  /// No description provided for @chineseZodiacRelationYukhap.
+  ///
+  /// In en, this message translates to:
+  /// **'Yukhap (六合) - Good Match'**
+  String get chineseZodiacRelationYukhap;
+
+  /// No description provided for @chineseZodiacRelationSangchung.
+  ///
+  /// In en, this message translates to:
+  /// **'Sangchung (相沖) - Caution Needed'**
+  String get chineseZodiacRelationSangchung;
+
+  /// No description provided for @chineseZodiacRelationNormal.
+  ///
+  /// In en, this message translates to:
+  /// **'Normal Relationship'**
+  String get chineseZodiacRelationNormal;
+
+  /// No description provided for @chineseZodiacDescSamhap.
+  ///
+  /// In en, this message translates to:
+  /// **'{zodiacA} and {zodiacB} are in a Samhap relationship - the best compatibility! Your energies harmonize perfectly, creating great synergy. Together, you can succeed in anything.'**
+  String chineseZodiacDescSamhap(Object zodiacA, Object zodiacB);
+
+  /// No description provided for @chineseZodiacDescYukhap.
+  ///
+  /// In en, this message translates to:
+  /// **'{zodiacA} and {zodiacB} are in a Yukhap relationship - very good compatibility. You are naturally drawn to each other and become close easily.'**
+  String chineseZodiacDescYukhap(Object zodiacA, Object zodiacB);
+
+  /// No description provided for @chineseZodiacDescSangchung.
+  ///
+  /// In en, this message translates to:
+  /// **'{zodiacA} and {zodiacB} are in a Sangchung relationship, which may cause conflicts. Different temperaments can lead to disagreements, but understanding and consideration can overcome this.'**
+  String chineseZodiacDescSangchung(Object zodiacA, Object zodiacB);
+
+  /// No description provided for @chineseZodiacDescNormal.
+  ///
+  /// In en, this message translates to:
+  /// **'{zodiacA} and {zodiacB} have neither particularly good nor bad relationship. With mutual effort, you can build a good relationship.'**
+  String chineseZodiacDescNormal(Object zodiacA, Object zodiacB);
+
+  /// No description provided for @chineseZodiacDescNoInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Chinese zodiac information is insufficient for accurate analysis.'**
+  String get chineseZodiacDescNoInfo;
+
+  /// No description provided for @ageRelationPeers.
+  ///
+  /// In en, this message translates to:
+  /// **'Peers (Optimal)'**
+  String get ageRelationPeers;
+
+  /// No description provided for @ageRelationModerate.
+  ///
+  /// In en, this message translates to:
+  /// **'Moderate Difference'**
+  String get ageRelationModerate;
+
+  /// No description provided for @ageRelationSomeDiff.
+  ///
+  /// In en, this message translates to:
+  /// **'Some Difference'**
+  String get ageRelationSomeDiff;
+
+  /// No description provided for @ageRelationLargeDiff.
+  ///
+  /// In en, this message translates to:
+  /// **'Large Difference'**
+  String get ageRelationLargeDiff;
+
+  /// No description provided for @ageDescPeers.
+  ///
+  /// In en, this message translates to:
+  /// **'{diff} year difference - you\'re similar in age. As the same generation, you can easily share culture and values, forming an equal relationship.'**
+  String ageDescPeers(Object diff);
+
+  /// No description provided for @ageDescModerate.
+  ///
+  /// In en, this message translates to:
+  /// **'{diff} year difference is an appropriate age gap. You can share different experiences while not having a significant generation gap.'**
+  String ageDescModerate(Object diff);
+
+  /// No description provided for @ageDescSomeDiff.
+  ///
+  /// In en, this message translates to:
+  /// **'{diff} year difference. You may feel a generation gap, but different perspectives can bring freshness to the relationship.'**
+  String ageDescSomeDiff(Object diff);
+
+  /// No description provided for @ageDescLargeDiff.
+  ///
+  /// In en, this message translates to:
+  /// **'{diff} year difference is significant. There may be generational value differences, but mutual respect and understanding can overcome this.'**
+  String ageDescLargeDiff(Object diff);
+
+  /// No description provided for @ageDescNoInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Age information is insufficient for accurate analysis.'**
+  String get ageDescNoInfo;
+
+  /// No description provided for @ageYearsOld.
+  ///
+  /// In en, this message translates to:
+  /// **'{age} years old'**
+  String ageYearsOld(Object age);
+
+  /// No description provided for @sajuDescExcellent.
+  ///
+  /// In en, this message translates to:
+  /// **'Excellent Saju compatibility! Especially with matching Day Pillars, you are destined partners. Your energies harmonize to create a happy family.'**
+  String get sajuDescExcellent;
+
+  /// No description provided for @sajuDescGood.
+  ///
+  /// In en, this message translates to:
+  /// **'Good Saju compatibility. Many aspects match well, and with effort, you can maintain a good relationship.'**
+  String get sajuDescGood;
+
+  /// No description provided for @sajuDescAverage.
+  ///
+  /// In en, this message translates to:
+  /// **'Average Saju compatibility. There are both matching and non-matching aspects, so acknowledging differences and being considerate is important.'**
+  String get sajuDescAverage;
+
+  /// No description provided for @sajuDescChallenging.
+  ///
+  /// In en, this message translates to:
+  /// **'A challenging Saju combination. However, Saju is just a reference - love and effort can overcome anything.'**
+  String get sajuDescChallenging;
+
+  /// No description provided for @sajuDescNoInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Saju information is insufficient for accurate analysis.'**
+  String get sajuDescNoInfo;
+
+  /// No description provided for @pillarDayImportance.
+  ///
+  /// In en, this message translates to:
+  /// **'The Day Pillar represents your essence and spouse destiny - the most important pillar.'**
+  String get pillarDayImportance;
+
+  /// No description provided for @pillarYearImportance.
+  ///
+  /// In en, this message translates to:
+  /// **'The Year Pillar represents ancestral fortune and childhood environment.'**
+  String get pillarYearImportance;
+
+  /// No description provided for @pillarMonthImportance.
+  ///
+  /// In en, this message translates to:
+  /// **'The Month Pillar represents parental fortune and young adult destiny.'**
+  String get pillarMonthImportance;
+
+  /// No description provided for @pillarHourImportance.
+  ///
+  /// In en, this message translates to:
+  /// **'The Hour Pillar represents children\'s fortune and later life destiny.'**
+  String get pillarHourImportance;
+
+  /// No description provided for @pillarDescExcellent.
+  ///
+  /// In en, this message translates to:
+  /// **'{pillar} matches excellently! Both Heavenly Stem and Earthly Branch are harmonious. {importance}'**
+  String pillarDescExcellent(Object importance, Object pillar);
+
+  /// No description provided for @pillarDescGood.
+  ///
+  /// In en, this message translates to:
+  /// **'{pillar} is reasonably good. {importance}'**
+  String pillarDescGood(Object importance, Object pillar);
+
+  /// No description provided for @pillarDescSomeConflict.
+  ///
+  /// In en, this message translates to:
+  /// **'{pillar} has some conflicts. {importance}'**
+  String pillarDescSomeConflict(Object importance, Object pillar);
+
+  /// No description provided for @pillarDescConflict.
+  ///
+  /// In en, this message translates to:
+  /// **'{pillar} has conflicts requiring attention. But this can be overcome with effort. {importance}'**
+  String pillarDescConflict(Object importance, Object pillar);
+
+  /// No description provided for @pillarDescNoInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'{pillar} information is insufficient. {importance}'**
+  String pillarDescNoInfo(Object importance, Object pillar);
+
+  /// No description provided for @stemRelationHap.
+  ///
+  /// In en, this message translates to:
+  /// **'Heavenly Stem Harmony - Attracted to each other'**
+  String get stemRelationHap;
+
+  /// No description provided for @stemRelationChung.
+  ///
+  /// In en, this message translates to:
+  /// **'Heavenly Stem Clash - Conflicting'**
+  String get stemRelationChung;
+
+  /// No description provided for @stemRelationNormal.
+  ///
+  /// In en, this message translates to:
+  /// **'Normal Relationship'**
+  String get stemRelationNormal;
+
+  /// No description provided for @branchRelationHap.
+  ///
+  /// In en, this message translates to:
+  /// **'Earthly Branch Harmony - Harmonious'**
+  String get branchRelationHap;
+
+  /// No description provided for @branchRelationChung.
+  ///
+  /// In en, this message translates to:
+  /// **'Earthly Branch Clash - Conflicting'**
+  String get branchRelationChung;
+
+  /// No description provided for @branchRelationNormal.
+  ///
+  /// In en, this message translates to:
+  /// **'Normal Relationship'**
+  String get branchRelationNormal;
+
+  /// No description provided for @matchRequests.
+  ///
+  /// In en, this message translates to:
+  /// **'Match Requests'**
+  String get matchRequests;
+
+  /// No description provided for @matchRequestsDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Check incoming match requests'**
+  String get matchRequestsDescription;
+
+  /// No description provided for @noMatchRequests.
+  ///
+  /// In en, this message translates to:
+  /// **'No match requests received'**
+  String get noMatchRequests;
+
+  /// No description provided for @matchRequestFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} sent you a match request'**
+  String matchRequestFrom(Object name);
+
+  /// No description provided for @viewProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'View Profile'**
+  String get viewProfile;
+
+  /// No description provided for @acceptMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Accept'**
+  String get acceptMatch;
+
+  /// No description provided for @rejectMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Reject'**
+  String get rejectMatch;
+
+  /// No description provided for @matchAccepted.
+  ///
+  /// In en, this message translates to:
+  /// **'Match request accepted'**
+  String get matchAccepted;
+
+  /// No description provided for @matchRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'Match request rejected'**
+  String get matchRejected;
+
+  /// No description provided for @matchActionFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Action failed. Please try again'**
+  String get matchActionFailed;
+
+  /// No description provided for @userProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile'**
+  String get userProfile;
+
+  /// No description provided for @basicInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Basic Info'**
+  String get basicInfo;
+
+  /// No description provided for @requestedAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Requested at'**
+  String get requestedAt;
+
+  /// No description provided for @noProfileData.
+  ///
+  /// In en, this message translates to:
+  /// **'No profile data available'**
+  String get noProfileData;
+
+  /// No description provided for @acceptedMatches.
+  ///
+  /// In en, this message translates to:
+  /// **'Accepted Matches'**
+  String get acceptedMatches;
+
+  /// No description provided for @acceptedMatchesDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'People who accepted your requests'**
+  String get acceptedMatchesDescription;
+
+  /// No description provided for @noAcceptedMatches.
+  ///
+  /// In en, this message translates to:
+  /// **'No accepted matches yet'**
+  String get noAcceptedMatches;
+
+  /// No description provided for @matchAcceptedBy.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} accepted your match request'**
+  String matchAcceptedBy(Object name);
+
+  /// No description provided for @acceptedAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Accepted at'**
+  String get acceptedAt;
+
+  /// No description provided for @incomingRequests.
+  ///
+  /// In en, this message translates to:
+  /// **'Incoming'**
+  String get incomingRequests;
+
+  /// No description provided for @acceptedNotifications.
+  ///
+  /// In en, this message translates to:
+  /// **'Accepted'**
+  String get acceptedNotifications;
 }
 
 class _AppLocalizationsDelegate

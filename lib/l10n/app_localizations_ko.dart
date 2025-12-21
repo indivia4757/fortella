@@ -449,7 +449,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get monthlyFortuneAdRequired => '이달의 운세를 확인하려면 광고를 시청해야 합니다.';
 
   @override
-  String get analyzing => '분석 중...';
+  String get analyzing => '분석 중';
 
   @override
   String get calculatingBiorhythm => '바이오리듬을 계산하고 있습니다...';
@@ -726,4 +726,537 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get profileRequiredTitle => '프로필 정보가 필요합니다';
+
+  @override
+  String get destinyMatch => '운명의 상대';
+
+  @override
+  String get findDestinyMatch => '운명의 상대 찾기';
+
+  @override
+  String get chatList => '채팅 목록';
+
+  @override
+  String get searchingDestiny => '운명의 상대를 찾고 있습니다...';
+
+  @override
+  String get noMatchesFound => '추천할 상대를 찾지 못했습니다';
+
+  @override
+  String get tryAgainLater => '나중에 다시 시도해주세요';
+
+  @override
+  String get completeProfileFirst => '프로필을 먼저 완성해주세요';
+
+  @override
+  String get profileRequiredInfoMatching => '이름, 생년월일, 출생시간, 성별 정보가\n필요합니다.';
+
+  @override
+  String get goBack => '돌아가기';
+
+  @override
+  String get compatibilityAnalysis => '궁합 분석';
+
+  @override
+  String get matchRequest => '매칭 요청';
+
+  @override
+  String matchRequestSent(Object name) {
+    return '$name님께 매칭 요청을 보냈습니다!';
+  }
+
+  @override
+  String get matchRequestFailed => '매칭 요청에 실패했습니다. 다시 시도해주세요.';
+
+  @override
+  String get errorOccurred => '오류가 발생했습니다';
+
+  @override
+  String get retry => '다시 시도';
+
+  @override
+  String get zodiacCompatibility => '별자리';
+
+  @override
+  String get chineseZodiacCompatibility => '띠';
+
+  @override
+  String get sajuCompatibility => '사주';
+
+  @override
+  String get ageCompatibility => '나이';
+
+  @override
+  String compatibilityAnalysisFor(Object name) {
+    return '$name님과의 궁합 분석';
+  }
+
+  @override
+  String get sajuBasedCompatibility => '사주 기반 상세 궁합 정보';
+
+  @override
+  String get totalAdvice => '종합 조언';
+
+  @override
+  String get perfectMatch => '천생연분';
+
+  @override
+  String get goodMatch => '좋은 궁합';
+
+  @override
+  String get averageMatch => '보통';
+
+  @override
+  String get needsEffort => '노력 필요';
+
+  @override
+  String get notCompatible => '상극';
+
+  @override
+  String bornInYear(Object year) {
+    return '$year년생';
+  }
+
+  @override
+  String points(Object score) {
+    return '$score점';
+  }
+
+  @override
+  String scoreOutOf(Object max, Object score) {
+    return '$score/$max점';
+  }
+
+  @override
+  String get me => '나';
+
+  @override
+  String get partner => '상대';
+
+  @override
+  String get cannotAnalyze => '분석 불가';
+
+  @override
+  String get sajuFourPillars => '사주 (四柱) 궁합';
+
+  @override
+  String get dayPillar => '일주 (日柱)';
+
+  @override
+  String get yearPillar => '년주 (年柱)';
+
+  @override
+  String get monthPillar => '월주 (月柱)';
+
+  @override
+  String get hourPillar => '시주 (時柱)';
+
+  @override
+  String get spouseDestiny => '배우자 운, 본질';
+
+  @override
+  String get ancestorDestiny => '조상 운';
+
+  @override
+  String get parentDestiny => '부모 운';
+
+  @override
+  String get childDestiny => '자녀 운';
+
+  @override
+  String get zodiacCompatibilityTitle => '별자리 궁합';
+
+  @override
+  String get chineseZodiacCompatibilityTitle => '띠 궁합';
+
+  @override
+  String get ageCompatibilityTitle => '나이 궁합';
+
+  @override
+  String get heavenlyStem => '천간';
+
+  @override
+  String get earthlyBranch => '지지';
+
+  @override
+  String get analyzingSajuInfo => '사주 정보를 분석 중입니다.';
+
+  @override
+  String get loadingDetailInfo => '상세 정보를 불러오는 중입니다.';
+
+  @override
+  String get gradeDescriptionPerfect => '운명적인 만남! 서로를 완벽하게 보완하는 관계입니다.';
+
+  @override
+  String get gradeDescriptionGood => '좋은 궁합입니다. 서로 잘 맞는 부분이 많습니다.';
+
+  @override
+  String get gradeDescriptionAverage => '무난한 궁합입니다. 노력하면 좋은 관계를 만들 수 있습니다.';
+
+  @override
+  String get gradeDescriptionChallenge => '도전적인 조합입니다. 서로 이해하려는 노력이 필요합니다.';
+
+  @override
+  String get gradeDescriptionDifficult => '상극 관계입니다. 하지만 사랑으로 극복할 수 있습니다.';
+
+  @override
+  String get advicePerfect =>
+      '천생연분의 궁합입니다! 두 분은 마치 퍼즐 조각처럼 서로를 완벽하게 보완합니다. 자연스럽게 통하는 부분이 많아 편안한 관계를 유지할 수 있습니다. 이런 인연을 소중히 여기세요!';
+
+  @override
+  String get adviceGood =>
+      '좋은 궁합을 가지고 계십니다. 서로의 장점을 살려주고 단점을 보완해줄 수 있는 관계입니다. 열린 마음으로 소통하면 더욱 깊은 관계로 발전할 수 있습니다.';
+
+  @override
+  String get adviceAverage =>
+      '보통의 궁합이지만, 관계는 노력으로 만들어가는 것입니다. 서로의 다른 점을 인정하고 존중하면 충분히 좋은 관계를 만들 수 있습니다. 소통과 배려가 핵심입니다.';
+
+  @override
+  String get adviceChallenge =>
+      '도전적인 조합이지만, 불가능한 것은 아닙니다. 서로의 차이를 이해하고 받아들이려는 노력이 필요합니다. 갈등이 생기면 대화로 해결하고, 작은 것에 감사하는 마음을 가지세요.';
+
+  @override
+  String get adviceDifficult =>
+      '사주적으로는 어려운 조합이지만, 사랑은 운명을 넘어섭니다. 서로에 대한 깊은 이해와 인내가 필요합니다. 어려움을 함께 극복하면 더 단단한 관계가 될 수 있습니다.';
+
+  @override
+  String get bornYear => '년생';
+
+  @override
+  String get findDestinyMatchDescription => '나와 잘 맞는 상대를 찾아보세요';
+
+  @override
+  String get chatListDescription => '매칭된 상대와 대화를 나눠보세요';
+
+  @override
+  String get chineseZodiacSuffix => '띠';
+
+  @override
+  String get genderMale => '남성';
+
+  @override
+  String get genderFemale => '여성';
+
+  @override
+  String get countryLabel => '국가';
+
+  @override
+  String get selectCountry => '국가를 선택하세요';
+
+  @override
+  String get countrySouthKorea => '대한민국';
+
+  @override
+  String get countryUSA => '미국';
+
+  @override
+  String get countryChina => '중국';
+
+  @override
+  String get countryJapan => '일본';
+
+  @override
+  String get countryUK => '영국';
+
+  @override
+  String get countryFrance => '프랑스';
+
+  @override
+  String get countryGermany => '독일';
+
+  @override
+  String get countryCanada => '캐나다';
+
+  @override
+  String get countryAustralia => '호주';
+
+  @override
+  String get countryTaiwan => '대만';
+
+  @override
+  String get countryHongKong => '홍콩';
+
+  @override
+  String get countrySingapore => '싱가포르';
+
+  @override
+  String get countryThailand => '태국';
+
+  @override
+  String get countryVietnam => '베트남';
+
+  @override
+  String get countryOther => '기타';
+
+  @override
+  String get elementFire => '불';
+
+  @override
+  String get elementEarth => '흙';
+
+  @override
+  String get elementAir => '바람';
+
+  @override
+  String get elementWater => '물';
+
+  @override
+  String get elementUnknown => '알 수 없음';
+
+  @override
+  String get relationSameElement => '같은 원소 (최고 궁합)';
+
+  @override
+  String get relationCompatible => '상생 관계';
+
+  @override
+  String get relationConflicting => '상극 관계';
+
+  @override
+  String get relationNeutral => '중립 관계';
+
+  @override
+  String get relationCannotAnalyze => '분석 불가';
+
+  @override
+  String zodiacDescSameElement(Object element) {
+    return '두 분 모두 $element 원소로, 서로의 성격과 가치관이 잘 맞습니다. 깊은 유대감을 형성하고 서로를 본능적으로 이해할 수 있습니다.';
+  }
+
+  @override
+  String zodiacDescCompatible(Object elementA, Object elementB) {
+    return '$elementA와(과) $elementB는 서로를 보완하는 관계입니다. 서로의 장점을 살려주고 부족한 부분을 채워줄 수 있습니다.';
+  }
+
+  @override
+  String zodiacDescConflicting(Object elementA, Object elementB) {
+    return '$elementA와(과) $elementB는 충돌할 수 있는 관계입니다. 서로 다른 성향으로 갈등이 생길 수 있지만, 노력하면 균형을 찾을 수 있습니다.';
+  }
+
+  @override
+  String zodiacDescNeutral(Object elementA, Object elementB) {
+    return '$elementA와(과) $elementB는 무난한 관계입니다. 특별히 좋거나 나쁘지 않으며, 서로의 노력에 따라 관계가 발전할 수 있습니다.';
+  }
+
+  @override
+  String get zodiacDescNoInfo => '별자리 정보가 부족하여 정확한 분석이 어렵습니다.';
+
+  @override
+  String get noInfo => '정보 없음';
+
+  @override
+  String get chineseZodiacRelationSamhap => '삼합 (三合) - 최고 궁합';
+
+  @override
+  String get chineseZodiacRelationYukhap => '육합 (六合) - 좋은 궁합';
+
+  @override
+  String get chineseZodiacRelationSangchung => '상충 (相沖) - 주의 필요';
+
+  @override
+  String get chineseZodiacRelationNormal => '일반 관계';
+
+  @override
+  String chineseZodiacDescSamhap(Object zodiacA, Object zodiacB) {
+    return '$zodiacA띠와 $zodiacB띠는 삼합 관계로 최고의 궁합입니다! 서로의 기운이 조화롭게 어우러져 큰 시너지를 발휘합니다. 함께하면 어떤 일이든 성공할 수 있는 황금 조합입니다.';
+  }
+
+  @override
+  String chineseZodiacDescYukhap(Object zodiacA, Object zodiacB) {
+    return '$zodiacA띠와 $zodiacB띠는 육합 관계로 매우 좋은 궁합입니다. 서로 끌리는 인연이며, 만나면 자연스럽게 가까워지는 관계입니다.';
+  }
+
+  @override
+  String chineseZodiacDescSangchung(Object zodiacA, Object zodiacB) {
+    return '$zodiacA띠와 $zodiacB띠는 상충 관계로 충돌이 있을 수 있습니다. 서로 다른 기질로 갈등이 생길 수 있지만, 서로를 이해하고 배려하면 극복 가능합니다.';
+  }
+
+  @override
+  String chineseZodiacDescNormal(Object zodiacA, Object zodiacB) {
+    return '$zodiacA띠와 $zodiacB띠는 특별히 좋거나 나쁜 관계는 아닙니다. 서로의 노력에 따라 좋은 관계를 만들어갈 수 있습니다.';
+  }
+
+  @override
+  String get chineseZodiacDescNoInfo => '띠 정보가 부족하여 정확한 분석이 어렵습니다.';
+
+  @override
+  String get ageRelationPeers => '또래 (최적)';
+
+  @override
+  String get ageRelationModerate => '적당한 차이';
+
+  @override
+  String get ageRelationSomeDiff => '다소 차이 있음';
+
+  @override
+  String get ageRelationLargeDiff => '많은 차이';
+
+  @override
+  String ageDescPeers(Object diff) {
+    return '$diff살 차이로 비슷한 또래입니다. 같은 세대로서 문화와 가치관을 공유하기 쉽고, 대등한 관계를 형성할 수 있습니다.';
+  }
+
+  @override
+  String ageDescModerate(Object diff) {
+    return '$diff살 차이는 적당한 나이 차이입니다. 서로 다른 경험을 나눌 수 있으면서도 세대 차이가 크지 않습니다.';
+  }
+
+  @override
+  String ageDescSomeDiff(Object diff) {
+    return '$diff살 차이가 있습니다. 세대 차이가 느껴질 수 있지만, 서로의 다른 시각이 관계에 새로움을 줄 수 있습니다.';
+  }
+
+  @override
+  String ageDescLargeDiff(Object diff) {
+    return '$diff살의 큰 나이 차이가 있습니다. 세대 간 가치관 차이가 있을 수 있지만, 서로 존중하고 이해하면 극복할 수 있습니다.';
+  }
+
+  @override
+  String get ageDescNoInfo => '나이 정보가 부족하여 정확한 분석이 어렵습니다.';
+
+  @override
+  String ageYearsOld(Object age) {
+    return '$age세';
+  }
+
+  @override
+  String get sajuDescExcellent =>
+      '사주 궁합이 매우 좋습니다! 특히 일주가 잘 맞아 배우자로서 천생연분입니다. 서로의 기운이 조화롭게 어우러져 행복한 가정을 이룰 수 있습니다.';
+
+  @override
+  String get sajuDescGood =>
+      '사주 궁합이 좋은 편입니다. 대체로 잘 맞는 부분이 많아 서로 노력하면 좋은 관계를 유지할 수 있습니다.';
+
+  @override
+  String get sajuDescAverage =>
+      '사주 궁합이 보통입니다. 잘 맞는 부분과 그렇지 않은 부분이 있어 서로의 차이를 인정하고 배려하는 것이 중요합니다.';
+
+  @override
+  String get sajuDescChallenging =>
+      '사주적으로 도전적인 조합입니다. 하지만 사주는 참고일 뿐, 서로에 대한 사랑과 노력으로 충분히 극복할 수 있습니다.';
+
+  @override
+  String get sajuDescNoInfo => '사주 정보가 부족하여 정확한 분석이 어렵습니다.';
+
+  @override
+  String get pillarDayImportance => '일주는 자신의 본질과 배우자 운을 나타내는 가장 중요한 기둥입니다.';
+
+  @override
+  String get pillarYearImportance => '년주는 조상운과 어린 시절의 환경을 나타냅니다.';
+
+  @override
+  String get pillarMonthImportance => '월주는 부모운과 청년기의 운세를 나타냅니다.';
+
+  @override
+  String get pillarHourImportance => '시주는 자녀운과 말년의 운세를 나타냅니다.';
+
+  @override
+  String pillarDescExcellent(Object importance, Object pillar) {
+    return '$pillar가 매우 잘 맞습니다! 천간과 지지 모두 조화롭습니다. $importance';
+  }
+
+  @override
+  String pillarDescGood(Object importance, Object pillar) {
+    return '$pillar가 괜찮은 편입니다. $importance';
+  }
+
+  @override
+  String pillarDescSomeConflict(Object importance, Object pillar) {
+    return '$pillar에서 일부 충돌이 있습니다. $importance';
+  }
+
+  @override
+  String pillarDescConflict(Object importance, Object pillar) {
+    return '$pillar에서 충돌이 있어 주의가 필요합니다. 하지만 노력으로 극복 가능합니다. $importance';
+  }
+
+  @override
+  String pillarDescNoInfo(Object importance, Object pillar) {
+    return '$pillar 정보가 부족합니다. $importance';
+  }
+
+  @override
+  String get stemRelationHap => '천간합 (天干合) - 서로 끌리는 관계';
+
+  @override
+  String get stemRelationChung => '천간충 (天干沖) - 충돌 관계';
+
+  @override
+  String get stemRelationNormal => '일반 관계';
+
+  @override
+  String get branchRelationHap => '지지합 (地支合) - 조화로운 관계';
+
+  @override
+  String get branchRelationChung => '지지충 (地支沖) - 충돌 관계';
+
+  @override
+  String get branchRelationNormal => '일반 관계';
+
+  @override
+  String get matchRequests => '매칭 요청';
+
+  @override
+  String get matchRequestsDescription => '나에게 온 매칭 요청을 확인하세요';
+
+  @override
+  String get noMatchRequests => '받은 매칭 요청이 없습니다';
+
+  @override
+  String matchRequestFrom(Object name) {
+    return '$name님이 매칭을 요청했습니다';
+  }
+
+  @override
+  String get viewProfile => '프로필 보기';
+
+  @override
+  String get acceptMatch => '수락';
+
+  @override
+  String get rejectMatch => '거절';
+
+  @override
+  String get matchAccepted => '매칭 요청을 수락했습니다';
+
+  @override
+  String get matchRejected => '매칭 요청을 거절했습니다';
+
+  @override
+  String get matchActionFailed => '처리에 실패했습니다. 다시 시도해주세요';
+
+  @override
+  String get userProfile => '프로필';
+
+  @override
+  String get basicInfo => '기본 정보';
+
+  @override
+  String get requestedAt => '요청일시';
+
+  @override
+  String get noProfileData => '프로필 정보가 없습니다';
+
+  @override
+  String get acceptedMatches => '수락된 매칭';
+
+  @override
+  String get acceptedMatchesDescription => '내 요청을 수락한 사람들';
+
+  @override
+  String get noAcceptedMatches => '수락된 매칭이 없습니다';
+
+  @override
+  String matchAcceptedBy(Object name) {
+    return '$name님이 매칭을 수락했습니다';
+  }
+
+  @override
+  String get acceptedAt => '수락일시';
+
+  @override
+  String get incomingRequests => '받은 요청';
+
+  @override
+  String get acceptedNotifications => '수락 알림';
 }

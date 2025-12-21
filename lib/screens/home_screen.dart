@@ -12,7 +12,8 @@ import 'saju_fortune_screen.dart';
 import 'today_fortune_screen.dart';
 import 'monthly_fortune_screen.dart';
 import 'matching/matching_screen.dart';
-import 'chat/chat_list_screen.dart';
+import 'matching/match_requests_screen.dart';
+// import 'chat/chat_list_screen.dart'; // 추후 구현 예정
 import 'biorhythm_screen.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -255,8 +256,8 @@ class _HomeScreenState extends State<HomeScreen> {
         // 매칭 찾기 버튼
         _buildDailyFortuneButton(
           context,
-          '운명의 상대 찾기', // Localization needed
-          '나와 잘 맞는 상대를 찾아보세요', // Localization needed
+          localizations.findDestinyMatch,
+          localizations.findDestinyMatchDescription,
           Icons.favorite,
           Colors.pink,
           () {
@@ -271,22 +272,40 @@ class _HomeScreenState extends State<HomeScreen> {
 
         const SizedBox(height: 15),
 
-        // 채팅 목록 버튼
+        // 매칭 요청 목록 버튼
         _buildDailyFortuneButton(
           context,
-          '채팅 목록', // Localization needed
-          '매칭된 상대와 대화를 나눠보세요', // Localization needed
-          Icons.chat,
-          Colors.blue,
+          localizations.matchRequests,
+          localizations.matchRequestsDescription,
+          Icons.notifications,
+          Colors.deepOrange,
           () {
             Navigator.push(
               context,
               MaterialPageRoute(
-                builder: (context) => const ChatListScreen(),
+                builder: (context) => const MatchRequestsScreen(),
               ),
             );
           },
         ),
+
+        // 채팅 목록 버튼 - 추후 구현 예정으로 임시 비활성화
+        // const SizedBox(height: 15),
+        // _buildDailyFortuneButton(
+        //   context,
+        //   localizations.chatList,
+        //   localizations.chatListDescription,
+        //   Icons.chat,
+        //   Colors.blue,
+        //   () {
+        //     Navigator.push(
+        //       context,
+        //       MaterialPageRoute(
+        //         builder: (context) => const ChatListScreen(),
+        //       ),
+        //     );
+        //   },
+        // ),
       ],
     );
   }

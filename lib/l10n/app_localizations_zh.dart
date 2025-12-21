@@ -443,7 +443,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get monthlyFortuneAdRequired => '请观看广告以查看本月运势。';
 
   @override
-  String get analyzing => '分析中...';
+  String get analyzing => '分析中';
 
   @override
   String get calculatingBiorhythm => '正在计算生物节律...';
@@ -706,4 +706,528 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get profileRequiredTitle => '需要个人资料信息';
+
+  @override
+  String get destinyMatch => '命中注定';
+
+  @override
+  String get findDestinyMatch => '寻找命中注定的人';
+
+  @override
+  String get chatList => '聊天列表';
+
+  @override
+  String get searchingDestiny => '正在寻找您的命中注定...';
+
+  @override
+  String get noMatchesFound => '未找到匹配';
+
+  @override
+  String get tryAgainLater => '请稍后再试';
+
+  @override
+  String get completeProfileFirst => '请先完善您的个人资料';
+
+  @override
+  String get profileRequiredInfoMatching => '需要姓名、出生日期、出生时间和性别。';
+
+  @override
+  String get goBack => '返回';
+
+  @override
+  String get compatibilityAnalysis => '配对分析';
+
+  @override
+  String get matchRequest => '配对请求';
+
+  @override
+  String matchRequestSent(Object name) {
+    return '已向$name发送配对请求！';
+  }
+
+  @override
+  String get matchRequestFailed => '配对请求失败。请重试。';
+
+  @override
+  String get errorOccurred => '发生错误';
+
+  @override
+  String get retry => '重试';
+
+  @override
+  String get zodiacCompatibility => '星座';
+
+  @override
+  String get chineseZodiacCompatibility => '生肖';
+
+  @override
+  String get sajuCompatibility => '八字';
+
+  @override
+  String get ageCompatibility => '年龄';
+
+  @override
+  String compatibilityAnalysisFor(Object name) {
+    return '与$name的配对分析';
+  }
+
+  @override
+  String get sajuBasedCompatibility => '基于八字的详细配对信息';
+
+  @override
+  String get totalAdvice => '综合建议';
+
+  @override
+  String get perfectMatch => '天作之合';
+
+  @override
+  String get goodMatch => '良好姻缘';
+
+  @override
+  String get averageMatch => '普通';
+
+  @override
+  String get needsEffort => '需要努力';
+
+  @override
+  String get notCompatible => '相克';
+
+  @override
+  String bornInYear(Object year) {
+    return '$year年出生';
+  }
+
+  @override
+  String points(Object score) {
+    return '$score分';
+  }
+
+  @override
+  String scoreOutOf(Object max, Object score) {
+    return '$score/$max分';
+  }
+
+  @override
+  String get me => '我';
+
+  @override
+  String get partner => '对方';
+
+  @override
+  String get cannotAnalyze => '无法分析';
+
+  @override
+  String get sajuFourPillars => '八字（四柱）';
+
+  @override
+  String get dayPillar => '日柱';
+
+  @override
+  String get yearPillar => '年柱';
+
+  @override
+  String get monthPillar => '月柱';
+
+  @override
+  String get hourPillar => '时柱';
+
+  @override
+  String get spouseDestiny => '配偶运';
+
+  @override
+  String get ancestorDestiny => '祖先运';
+
+  @override
+  String get parentDestiny => '父母运';
+
+  @override
+  String get childDestiny => '子女运';
+
+  @override
+  String get zodiacCompatibilityTitle => '星座配对';
+
+  @override
+  String get chineseZodiacCompatibilityTitle => '生肖配对';
+
+  @override
+  String get ageCompatibilityTitle => '年龄配对';
+
+  @override
+  String get heavenlyStem => '天干';
+
+  @override
+  String get earthlyBranch => '地支';
+
+  @override
+  String get analyzingSajuInfo => '正在分析八字信息...';
+
+  @override
+  String get loadingDetailInfo => '正在加载详细信息...';
+
+  @override
+  String get gradeDescriptionPerfect => '命中注定的相遇！你们完美互补。';
+
+  @override
+  String get gradeDescriptionGood => '良好的配对。你们有很多契合之处。';
+
+  @override
+  String get gradeDescriptionAverage => '普通配对。通过努力可以建立良好关系。';
+
+  @override
+  String get gradeDescriptionChallenge => '有挑战的组合。需要努力互相理解。';
+
+  @override
+  String get gradeDescriptionDifficult => '相克关系。但爱可以克服一切。';
+
+  @override
+  String get advicePerfect => '天作之合！你们像拼图一样完美互补。有很多自然契合的地方，可以保持舒适的关系。请珍惜这段缘分！';
+
+  @override
+  String get adviceGood => '你们的配对很好。可以发挥彼此的优点，弥补缺点。敞开心扉沟通可以加深关系。';
+
+  @override
+  String get adviceAverage => '虽然是普通配对，但关系是通过努力建立的。认可和尊重差异可以创造美好的关系。沟通和体贴是关键。';
+
+  @override
+  String get adviceChallenge => '有挑战的组合，但并非不可能。需要理解和接受差异。通过对话解决冲突，感恩小事。';
+
+  @override
+  String get adviceDifficult => '从命理上来说比较困难，但爱超越命运。需要深刻的理解和耐心。一起克服困难会让关系更加牢固。';
+
+  @override
+  String get bornYear => '年出生';
+
+  @override
+  String get findDestinyMatchDescription => '寻找与您契合的对象';
+
+  @override
+  String get chatListDescription => '与匹配的对象聊天';
+
+  @override
+  String get chineseZodiacSuffix => '';
+
+  @override
+  String get genderMale => '男';
+
+  @override
+  String get genderFemale => '女';
+
+  @override
+  String get countryLabel => '国家';
+
+  @override
+  String get selectCountry => '请选择国家';
+
+  @override
+  String get countrySouthKorea => '韩国';
+
+  @override
+  String get countryUSA => '美国';
+
+  @override
+  String get countryChina => '中国';
+
+  @override
+  String get countryJapan => '日本';
+
+  @override
+  String get countryUK => '英国';
+
+  @override
+  String get countryFrance => '法国';
+
+  @override
+  String get countryGermany => '德国';
+
+  @override
+  String get countryCanada => '加拿大';
+
+  @override
+  String get countryAustralia => '澳大利亚';
+
+  @override
+  String get countryTaiwan => '台湾';
+
+  @override
+  String get countryHongKong => '香港';
+
+  @override
+  String get countrySingapore => '新加坡';
+
+  @override
+  String get countryThailand => '泰国';
+
+  @override
+  String get countryVietnam => '越南';
+
+  @override
+  String get countryOther => '其他';
+
+  @override
+  String get elementFire => '火';
+
+  @override
+  String get elementEarth => '土';
+
+  @override
+  String get elementAir => '风';
+
+  @override
+  String get elementWater => '水';
+
+  @override
+  String get elementUnknown => '未知';
+
+  @override
+  String get relationSameElement => '相同元素 (最佳配对)';
+
+  @override
+  String get relationCompatible => '相生关系';
+
+  @override
+  String get relationConflicting => '相克关系';
+
+  @override
+  String get relationNeutral => '中性关系';
+
+  @override
+  String get relationCannotAnalyze => '无法分析';
+
+  @override
+  String zodiacDescSameElement(Object element) {
+    return '两位都是$element元素，性格和价值观非常契合。可以建立深厚的情感联系，本能地理解对方。';
+  }
+
+  @override
+  String zodiacDescCompatible(Object elementA, Object elementB) {
+    return '$elementA和$elementB是互补关系。可以发挥彼此的优点，弥补不足之处。';
+  }
+
+  @override
+  String zodiacDescConflicting(Object elementA, Object elementB) {
+    return '$elementA和$elementB可能会有冲突。不同的性格倾向可能导致分歧，但努力可以找到平衡。';
+  }
+
+  @override
+  String zodiacDescNeutral(Object elementA, Object elementB) {
+    return '$elementA和$elementB是普通关系。既不特别好也不特别差，通过共同努力关系可以发展。';
+  }
+
+  @override
+  String get zodiacDescNoInfo => '星座信息不足，无法进行准确分析。';
+
+  @override
+  String get noInfo => '无信息';
+
+  @override
+  String get chineseZodiacRelationSamhap => '三合 - 最佳配对';
+
+  @override
+  String get chineseZodiacRelationYukhap => '六合 - 良好配对';
+
+  @override
+  String get chineseZodiacRelationSangchung => '相冲 - 需要注意';
+
+  @override
+  String get chineseZodiacRelationNormal => '普通关系';
+
+  @override
+  String chineseZodiacDescSamhap(Object zodiacA, Object zodiacB) {
+    return '$zodiacA和$zodiacB是三合关系 - 最佳配对！你们的气场完美融合，产生巨大协同效应。在一起可以成就任何事情。';
+  }
+
+  @override
+  String chineseZodiacDescYukhap(Object zodiacA, Object zodiacB) {
+    return '$zodiacA和$zodiacB是六合关系 - 非常好的配对。你们天生相互吸引，很容易亲近。';
+  }
+
+  @override
+  String chineseZodiacDescSangchung(Object zodiacA, Object zodiacB) {
+    return '$zodiacA和$zodiacB是相冲关系，可能会有冲突。不同的气质可能导致分歧，但理解和体谅可以克服。';
+  }
+
+  @override
+  String chineseZodiacDescNormal(Object zodiacA, Object zodiacB) {
+    return '$zodiacA和$zodiacB既不特别好也不特别差。通过共同努力，可以建立良好的关系。';
+  }
+
+  @override
+  String get chineseZodiacDescNoInfo => '生肖信息不足，无法进行准确分析。';
+
+  @override
+  String get ageRelationPeers => '同龄 (最佳)';
+
+  @override
+  String get ageRelationModerate => '适当差距';
+
+  @override
+  String get ageRelationSomeDiff => '有些差距';
+
+  @override
+  String get ageRelationLargeDiff => '较大差距';
+
+  @override
+  String ageDescPeers(Object diff) {
+    return '$diff岁差距 - 年龄相近。作为同代人，容易分享文化和价值观，形成平等关系。';
+  }
+
+  @override
+  String ageDescModerate(Object diff) {
+    return '$diff岁差距是适当的年龄差。可以分享不同的经验，同时代沟不大。';
+  }
+
+  @override
+  String ageDescSomeDiff(Object diff) {
+    return '$diff岁差距。可能感受到代沟，但不同的视角可以为关系带来新鲜感。';
+  }
+
+  @override
+  String ageDescLargeDiff(Object diff) {
+    return '$diff岁的较大年龄差。可能存在代际价值观差异，但相互尊重和理解可以克服。';
+  }
+
+  @override
+  String get ageDescNoInfo => '年龄信息不足，无法进行准确分析。';
+
+  @override
+  String ageYearsOld(Object age) {
+    return '$age岁';
+  }
+
+  @override
+  String get sajuDescExcellent => '八字配对非常好！特别是日柱相合，是天生一对。你们的气场和谐，能建立幸福的家庭。';
+
+  @override
+  String get sajuDescGood => '八字配对较好。很多方面都很契合，努力可以维持良好关系。';
+
+  @override
+  String get sajuDescAverage => '八字配对一般。有契合也有不合的地方，认可差异和体谅对方很重要。';
+
+  @override
+  String get sajuDescChallenging => '八字组合有挑战性。但八字只是参考，爱和努力可以克服一切。';
+
+  @override
+  String get sajuDescNoInfo => '八字信息不足，无法进行准确分析。';
+
+  @override
+  String get pillarDayImportance => '日柱代表本质和配偶运 - 最重要的柱。';
+
+  @override
+  String get pillarYearImportance => '年柱代表祖先运和童年环境。';
+
+  @override
+  String get pillarMonthImportance => '月柱代表父母运和青年运势。';
+
+  @override
+  String get pillarHourImportance => '时柱代表子女运和晚年运势。';
+
+  @override
+  String pillarDescExcellent(Object importance, Object pillar) {
+    return '$pillar非常契合！天干地支都很和谐。$importance';
+  }
+
+  @override
+  String pillarDescGood(Object importance, Object pillar) {
+    return '$pillar还不错。$importance';
+  }
+
+  @override
+  String pillarDescSomeConflict(Object importance, Object pillar) {
+    return '$pillar有些冲突。$importance';
+  }
+
+  @override
+  String pillarDescConflict(Object importance, Object pillar) {
+    return '$pillar有冲突需要注意。但可以通过努力克服。$importance';
+  }
+
+  @override
+  String pillarDescNoInfo(Object importance, Object pillar) {
+    return '$pillar信息不足。$importance';
+  }
+
+  @override
+  String get stemRelationHap => '天干合 - 相互吸引';
+
+  @override
+  String get stemRelationChung => '天干冲 - 冲突关系';
+
+  @override
+  String get stemRelationNormal => '普通关系';
+
+  @override
+  String get branchRelationHap => '地支合 - 和谐关系';
+
+  @override
+  String get branchRelationChung => '地支冲 - 冲突关系';
+
+  @override
+  String get branchRelationNormal => '普通关系';
+
+  @override
+  String get matchRequests => '配对请求';
+
+  @override
+  String get matchRequestsDescription => '查看收到的配对请求';
+
+  @override
+  String get noMatchRequests => '没有收到配对请求';
+
+  @override
+  String matchRequestFrom(Object name) {
+    return '$name向您发送了配对请求';
+  }
+
+  @override
+  String get viewProfile => '查看资料';
+
+  @override
+  String get acceptMatch => '接受';
+
+  @override
+  String get rejectMatch => '拒绝';
+
+  @override
+  String get matchAccepted => '已接受配对请求';
+
+  @override
+  String get matchRejected => '已拒绝配对请求';
+
+  @override
+  String get matchActionFailed => '操作失败，请重试';
+
+  @override
+  String get userProfile => '个人资料';
+
+  @override
+  String get basicInfo => '基本信息';
+
+  @override
+  String get requestedAt => '请求时间';
+
+  @override
+  String get noProfileData => '没有可用的资料';
+
+  @override
+  String get acceptedMatches => '已接受的配对';
+
+  @override
+  String get acceptedMatchesDescription => '接受您请求的人';
+
+  @override
+  String get noAcceptedMatches => '暂无已接受的配对';
+
+  @override
+  String matchAcceptedBy(Object name) {
+    return '$name接受了您的配对请求';
+  }
+
+  @override
+  String get acceptedAt => '接受时间';
+
+  @override
+  String get incomingRequests => '收到的请求';
+
+  @override
+  String get acceptedNotifications => '接受通知';
 }
