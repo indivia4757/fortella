@@ -4,13 +4,14 @@ import 'package:provider/provider.dart';
 import 'package:share_plus/share_plus.dart';
 import '../services/chatgpt_service.dart';
 import '../services/language_service.dart';
-import '../services/ad_service.dart';
+import '../services/credit_service.dart';
 import '../services/report_service.dart';
 import '../services/user_profile_service.dart';
 import '../config/app_colors.dart';
 import '../config/app_theme.dart';
 import '../l10n/app_localizations.dart';
 import '../widgets/common_states.dart';
+import '../widgets/credit_purchase_sheet.dart';
 import '../models/fortune_result.dart';
 import '../widgets/fortune_result_view.dart';
 import '../models/report_history.dart';
@@ -29,14 +30,8 @@ class SajuFortuneScreen extends StatefulWidget {
 class _SajuFortuneScreenState extends State<SajuFortuneScreen> {
   FortuneResult? _fortuneResult;
   bool _isLoading = false;
+  bool _includePalm = false;
   final ScrollController _scrollController = ScrollController();
-  final AdService _adService = AdService();
-
-  @override
-  void initState() {
-    super.initState();
-    _adService.loadRewardedAd();
-  }
 
   @override
   void dispose() {
@@ -56,26 +51,19 @@ class _SajuFortuneScreenState extends State<SajuFortuneScreen> {
     });
   }
 
-  Future<void> _showAdAndAnalyze() async {
-    _adService.resetAdWatchedStatus();
-
-    if (_adService.isRewardedAdReady) {
-      await _adService.showRewardedAd(
-        onAdWatched: () async {
-          await _performSajuAnalysis();
-        },
-        onAdClosed: () {
-          if (!_adService.wasAdWatched) {
-            _showAdSkippedMessage();
-          }
-        },
-      );
+  Future<void> _checkCreditsAndAnalyze() async {
+    final creditService = context.read<CreditService>();
+    if (creditService.hasCredits) {
+      await creditService.useCredit();
+      _performSajuAnalysis();
     } else {
-      await _adService.loadRewardedAd();
-      if (_adService.isRewardedAdReady) {
-        _showAdAndAnalyze();
-      } else {
-        _showAdLoadingMessage();
+      final purchased = await showCreditPurchaseSheet(context);
+      if (purchased && mounted) {
+        final cs = context.read<CreditService>();
+        if (cs.hasCredits) {
+          await cs.useCredit();
+          _performSajuAnalysis();
+        }
       }
     }
   }
@@ -102,6 +90,7 @@ class _SajuFortuneScreenState extends State<SajuFortuneScreen> {
       final result = await ChatGPTService.analyzeSajuFortune(
         profile: profile,
         language: currentLanguage,
+        includePalmImages: _includePalm,
       );
 
       setState(() {
@@ -109,14 +98,11 @@ class _SajuFortuneScreenState extends State<SajuFortuneScreen> {
         _isLoading = false;
       });
       _saveReport(result);
-      _adService.loadRewardedAd();
     } catch (e) {
       setState(() {
         _isLoading = false;
       });
       _showErrorDialog('${AppLocalizations.of(context)!.error}: $e');
-
-      _adService.loadRewardedAd();
     }
   }
 
@@ -131,52 +117,6 @@ class _SajuFortuneScreenState extends State<SajuFortuneScreen> {
   void _showErrorDialog(String message) {
     final l10n = AppLocalizations.of(context)!;
     showAppErrorDialog(context, title: l10n.error, message: message, buttonText: l10n.ok);
-  }
-
-  void _showAdSkippedMessage() {
-    if (!mounted) return;
-
-    final localizations = AppLocalizations.of(context)!;
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text(
-          localizations.adSkippedSajuMessage,
-          style: const TextStyle(color: Colors.white),
-        ),
-        backgroundColor: AppColors.surfaceLight,
-        duration: const Duration(seconds: 4),
-        action: SnackBarAction(
-          label: localizations.ok,
-          textColor: AppColors.accent,
-          onPressed: () {
-            ScaffoldMessenger.of(context).hideCurrentSnackBar();
-          },
-        ),
-      ),
-    );
-  }
-
-  void _showAdLoadingMessage() {
-    if (!mounted) return;
-
-    final localizations = AppLocalizations.of(context)!;
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text(
-          localizations.adLoadingWaitMessage,
-          style: const TextStyle(color: Colors.white),
-        ),
-        backgroundColor: AppColors.surfaceLight,
-        duration: const Duration(seconds: 3),
-        action: SnackBarAction(
-          label: localizations.ok,
-          textColor: AppColors.accent,
-          onPressed: () {
-            ScaffoldMessenger.of(context).hideCurrentSnackBar();
-          },
-        ),
-      ),
-    );
   }
 
   Future<void> _copyResult() async {
@@ -401,7 +341,9 @@ class _SajuFortuneScreenState extends State<SajuFortuneScreen> {
                 const SizedBox(height: 20),
                 if (profile?.hasCompleteProfile == true) ...[
                   _buildProfileSummaryCard(profile!),
-                  const SizedBox(height: 20),
+                  const SizedBox(height: 12),
+                  if (profile.hasPalmImages) _buildPalmToggle(localizations, profile),
+                  const SizedBox(height: 16),
                   _buildAnalyzeButton(),
                 ] else
                   _buildNoProfileCard(),
@@ -602,6 +544,58 @@ class _SajuFortuneScreenState extends State<SajuFortuneScreen> {
     );
   }
 
+  Widget _buildPalmToggle(AppLocalizations l10n, UserProfile profile) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+      decoration: BoxDecoration(
+        color: AppColors.cardBackground,
+        borderRadius: AppRadius.lgAll,
+        border: Border.all(
+          color: _includePalm ? AppColors.accent : AppColors.cardBorder,
+        ),
+      ),
+      child: Row(
+        children: [
+          Icon(
+            Icons.pan_tool,
+            color: _includePalm ? AppColors.accent : AppColors.textTertiary,
+            size: 20,
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  l10n.palmReading,
+                  style: TextStyle(
+                    color: _includePalm ? AppColors.textPrimary : AppColors.textSecondary,
+                    fontSize: 14,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+                Text(
+                  _includePalm
+                      ? '${profile.leftHandImage != null ? "L" : ""}${profile.rightHandImage != null ? " R" : ""} ${l10n.palmInstruction}'
+                      : l10n.palmInstruction,
+                  style: TextStyle(
+                    color: AppColors.textTertiary,
+                    fontSize: 11,
+                  ),
+                ),
+              ],
+            ),
+          ),
+          Switch(
+            value: _includePalm,
+            onChanged: (v) => setState(() => _includePalm = v),
+            activeColor: AppColors.accent,
+          ),
+        ],
+      ),
+    );
+  }
+
   Widget _buildAnalyzeButton() {
     return Container(
       width: double.infinity,
@@ -623,7 +617,7 @@ class _SajuFortuneScreenState extends State<SajuFortuneScreen> {
         color: Colors.transparent,
         child: InkWell(
           borderRadius: AppRadius.lgAll,
-          onTap: _showAdAndAnalyze,
+          onTap: _checkCreditsAndAnalyze,
           child: Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [

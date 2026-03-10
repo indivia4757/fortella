@@ -1,13 +1,14 @@
 import 'package:flutter/material.dart';
 import 'dart:math' as math;
 import '../services/user_profile_service.dart';
-import '../services/ad_service.dart';
+import '../services/credit_service.dart';
 import '../config/app_colors.dart';
 import '../config/app_theme.dart';
 import '../l10n/app_localizations.dart';
 import '../utils/date_formatter.dart';
 import '../services/language_service.dart';
 import '../widgets/common_states.dart';
+import '../widgets/credit_purchase_sheet.dart';
 import '../models/fortune_result.dart';
 import '../models/report_history.dart';
 import '../services/report_history_service.dart';
@@ -23,42 +24,26 @@ class BiorhythmScreen extends StatefulWidget {
 
 class _BiorhythmScreenState extends State<BiorhythmScreen> {
   final _profileService = UserProfileService();
-  final _adService = AdService();
   DateTime _selectedDate = DateTime.now();
   bool _isLoading = false;
   Map<String, double>? _biorhythmResult;
 
-  @override
-  void initState() {
-    super.initState();
-    _adService.loadRewardedAd();
-  }
-
-  Future<void> _showAdAndGenerate() async {
+  Future<void> _checkCreditsAndGenerate() async {
     final profile = _profileService.currentProfile;
-    if (profile?.birthDate == null) {
-      return;
-    }
+    if (profile?.hasCompleteProfile != true) return;
 
-    _adService.resetAdWatchedStatus();
-
-    if (_adService.isRewardedAdReady) {
-      await _adService.showRewardedAd(
-        onAdWatched: () async {
-          _generateBiorhythm();
-        },
-        onAdClosed: () {
-          if (!_adService.wasAdWatched && mounted) {
-            _showAdRequiredDialog();
-          }
-        },
-      );
+    final creditService = context.read<CreditService>();
+    if (creditService.hasCredits) {
+      await creditService.useCredit();
+      _generateBiorhythm();
     } else {
-      await _adService.loadRewardedAd();
-      if (_adService.isRewardedAdReady) {
-        _showAdAndGenerate();
-      } else if (mounted) {
-        _showAdRequiredDialog();
+      final purchased = await showCreditPurchaseSheet(context);
+      if (purchased && mounted) {
+        final cs = context.read<CreditService>();
+        if (cs.hasCredits) {
+          await cs.useCredit();
+          _generateBiorhythm();
+        }
       }
     }
   }
@@ -102,51 +87,6 @@ class _BiorhythmScreenState extends State<BiorhythmScreen> {
     context.read<FeatureUsageService>().recordUsage(ReportType.biorhythm);
   }
 
-  void _showAdRequiredDialog() {
-    final localizations = AppLocalizations.of(context)!;
-    showDialog(
-      context: context,
-      barrierDismissible: false,
-      builder: (context) => AlertDialog(
-        backgroundColor: AppColors.surface,
-        title: Row(
-          children: [
-            Icon(Icons.warning_amber_rounded, color: AppColors.accent, size: 28),
-            const SizedBox(width: 10),
-            Text(
-              localizations.adRequired,
-              style: const TextStyle(
-                color: AppColors.textPrimary,
-                fontWeight: FontWeight.bold,
-              ),
-            ),
-          ],
-        ),
-        content: Text(
-          localizations.biorhythmAdRequired,
-          style: const TextStyle(color: AppColors.textSecondary),
-        ),
-        actions: [
-          TextButton(
-            onPressed: () {
-              Navigator.of(context).pop();
-              Navigator.of(context).pop(); // 화면 닫기
-            },
-            child: Text(
-              localizations.ok,
-              style: const TextStyle(color: AppColors.accent),
-            ),
-          ),
-        ],
-      ),
-    );
-
-    // 다이얼로그 표시 후 화면 닫기 (광고 미시청 시)
-    setState(() {
-      _isLoading = false;
-    });
-  }
-
   @override
   Widget build(BuildContext context) {
     final localizations = AppLocalizations.of(context)!;
@@ -181,7 +121,7 @@ class _BiorhythmScreenState extends State<BiorhythmScreen> {
                 IconButton(
                   icon: const Icon(Icons.refresh),
                   tooltip: localizations.refresh,
-                  onPressed: _showAdAndGenerate,
+                  onPressed: _checkCreditsAndGenerate,
                 ),
               ]
             : null,
@@ -579,7 +519,7 @@ class _BiorhythmScreenState extends State<BiorhythmScreen> {
           SizedBox(
             width: double.infinity,
             child: ElevatedButton(
-              onPressed: _showAdAndGenerate,
+              onPressed: _checkCreditsAndGenerate,
               style: ElevatedButton.styleFrom(
                 backgroundColor: AppColors.accent,
                 foregroundColor: Colors.white,

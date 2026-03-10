@@ -4,7 +4,7 @@ import 'package:share_plus/share_plus.dart';
 import 'package:provider/provider.dart';
 import '../services/user_profile_service.dart';
 import '../services/chatgpt_service.dart';
-import '../services/ad_service.dart';
+import '../services/credit_service.dart';
 import '../services/language_service.dart';
 import '../services/report_history_service.dart';
 import '../services/feature_usage_service.dart';
@@ -15,9 +15,13 @@ import '../models/fortune_result.dart';
 import '../models/report_history.dart';
 import '../widgets/fortune_result_view.dart';
 import '../widgets/common_states.dart';
+import '../widgets/credit_purchase_sheet.dart';
+import '../utils/page_transitions.dart';
+import 'profile_screen.dart';
 
 class TarotScreen extends StatefulWidget {
-  const TarotScreen({super.key});
+  final bool isTab;
+  const TarotScreen({super.key, this.isTab = false});
 
   @override
   State<TarotScreen> createState() => _TarotScreenState();
@@ -25,7 +29,6 @@ class TarotScreen extends StatefulWidget {
 
 class _TarotScreenState extends State<TarotScreen> {
   final _profileService = UserProfileService();
-  final _adService = AdService();
   final _questionController = TextEditingController();
 
   String _selectedSpread = 'three_card';
@@ -33,84 +36,29 @@ class _TarotScreenState extends State<TarotScreen> {
   bool _isLoading = false;
 
   @override
-  void initState() {
-    super.initState();
-    _adService.loadRewardedAd();
-  }
-
-  @override
   void dispose() {
     _questionController.dispose();
     super.dispose();
   }
 
-  Future<void> _showAdAndGenerate() async {
+  Future<void> _checkCreditsAndGenerate() async {
     final profile = _profileService.currentProfile;
     if (profile?.hasCompleteProfile != true) return;
 
-    _adService.resetAdWatchedStatus();
-
-    if (_adService.isRewardedAdReady) {
-      await _adService.showRewardedAd(
-        onAdWatched: () async {
-          _generateTarotReading();
-        },
-        onAdClosed: () {
-          if (!_adService.wasAdWatched && mounted) {
-            _showAdRequiredDialog();
-          }
-        },
-      );
+    final creditService = context.read<CreditService>();
+    if (creditService.hasCredits) {
+      await creditService.useCredit();
+      _generateTarotReading();
     } else {
-      await _adService.loadRewardedAd();
-      if (_adService.isRewardedAdReady) {
-        _showAdAndGenerate();
-      } else if (mounted) {
-        _showAdRequiredDialog();
+      final purchased = await showCreditPurchaseSheet(context);
+      if (purchased && mounted) {
+        final cs = context.read<CreditService>();
+        if (cs.hasCredits) {
+          await cs.useCredit();
+          _generateTarotReading();
+        }
       }
     }
-  }
-
-  void _showAdRequiredDialog() {
-    final l10n = AppLocalizations.of(context)!;
-    showDialog(
-      context: context,
-      barrierDismissible: false,
-      builder: (context) => AlertDialog(
-        backgroundColor: AppColors.surface,
-        title: Row(
-          children: [
-            Icon(Icons.warning_amber_rounded,
-                color: AppColors.accent, size: 28),
-            const SizedBox(width: 10),
-            Text(
-              l10n.adRequired,
-              style: const TextStyle(
-                color: AppColors.textPrimary,
-                fontWeight: FontWeight.bold,
-              ),
-            ),
-          ],
-        ),
-        content: Text(
-          l10n.tarotAdRequired,
-          style: const TextStyle(color: AppColors.textSecondary),
-        ),
-        actions: [
-          TextButton(
-            onPressed: () {
-              Navigator.of(context).pop();
-              Navigator.of(context).pop();
-            },
-            child: Text(
-              l10n.ok,
-              style: const TextStyle(color: AppColors.accent),
-            ),
-          ),
-        ],
-      ),
-    );
-    setState(() => _isLoading = false);
   }
 
   Future<void> _generateTarotReading() async {
@@ -164,6 +112,9 @@ class _TarotScreenState extends State<TarotScreen> {
     final profile = _profileService.currentProfile;
 
     if (profile?.hasCompleteProfile != true) {
+      if (widget.isTab) {
+        return _buildTabProfileRequired(l10n);
+      }
       return AppProfileRequiredScreen(
         appBarTitle: l10n.tarotReading,
         title: l10n.profileRequired,
@@ -191,7 +142,7 @@ class _TarotScreenState extends State<TarotScreen> {
             IconButton(
               icon: const Icon(Icons.refresh),
               tooltip: l10n.refresh,
-              onPressed: _showAdAndGenerate,
+              onPressed: _checkCreditsAndGenerate,
             ),
         ],
       ),
@@ -230,6 +181,62 @@ class _TarotScreenState extends State<TarotScreen> {
                 ] else
                   _buildInputScreen(),
               ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildTabProfileRequired(AppLocalizations l10n) {
+    return Scaffold(
+      backgroundColor: AppColors.background,
+      body: Container(
+        decoration: const BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: AppColors.backgroundGradient,
+          ),
+        ),
+        child: SafeArea(
+          child: Center(
+            child: Padding(
+              padding: const EdgeInsets.all(40),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  const Icon(Icons.style, size: 64, color: AppColors.accent),
+                  const SizedBox(height: 20),
+                  Text(
+                    l10n.tarotReading,
+                    style: AppTypography.headingMedium.copyWith(
+                      color: AppColors.textPrimary,
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+                  Text(
+                    l10n.profileRequiredMessage(l10n.tarotReading),
+                    style: AppTypography.bodyLarge.copyWith(
+                      color: AppColors.textSecondary,
+                    ),
+                    textAlign: TextAlign.center,
+                  ),
+                  const SizedBox(height: 24),
+                  ElevatedButton(
+                    onPressed: () => Navigator.push(
+                      context,
+                      SlideUpRoute(page: const ProfileScreen()),
+                    ),
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: AppColors.accent,
+                      foregroundColor: Colors.white,
+                      padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 14),
+                    ),
+                    child: Text(l10n.goToProfileSettings),
+                  ),
+                ],
+              ),
             ),
           ),
         ),
@@ -357,7 +364,7 @@ class _TarotScreenState extends State<TarotScreen> {
         SizedBox(
           width: double.infinity,
           child: ElevatedButton(
-            onPressed: _showAdAndGenerate,
+            onPressed: _checkCreditsAndGenerate,
             style: ElevatedButton.styleFrom(
               backgroundColor: AppColors.accent,
               foregroundColor: Colors.white,

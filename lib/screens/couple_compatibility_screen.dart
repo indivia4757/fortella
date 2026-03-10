@@ -7,7 +7,7 @@ import 'package:share_plus/share_plus.dart';
 import '../services/image_service.dart';
 import '../services/chatgpt_service.dart';
 import '../services/language_service.dart';
-import '../services/ad_service.dart';
+import '../services/credit_service.dart';
 import '../services/report_service.dart';
 import '../services/user_profile_service.dart';
 import '../config/app_colors.dart';
@@ -19,6 +19,7 @@ import '../models/report_history.dart';
 import '../services/report_history_service.dart';
 import '../services/feature_usage_service.dart';
 import '../widgets/fortune_result_view.dart';
+import '../widgets/credit_purchase_sheet.dart';
 
 class CoupleCompatibilityScreen extends StatefulWidget {
   const CoupleCompatibilityScreen({super.key});
@@ -37,12 +38,10 @@ class _CoupleCompatibilityScreenState extends State<CoupleCompatibilityScreen> {
   FortuneResult? _compatibilityResult;
   bool _isLoading = false;
   final ScrollController _scrollController = ScrollController();
-  final AdService _adService = AdService();
 
   @override
   void initState() {
     super.initState();
-    _adService.loadRewardedAd();
   }
 
   @override
@@ -344,64 +343,24 @@ class _CoupleCompatibilityScreenState extends State<CoupleCompatibilityScreen> {
   Future<void> _analyzeCompatibility() async {
     if (!_canAnalyze()) return;
 
-    await _showAdAndAnalyze(_performCompatibilityAnalysis);
+    await _checkCreditsAndAnalyze(_performCompatibilityAnalysis);
   }
 
-  Future<void> _showAdAndAnalyze(Function analysisFunction) async {
-    final localizations = AppLocalizations.of(context)!;
-    _adService.resetAdWatchedStatus();
-    
-    if (_adService.isRewardedAdReady) {
-      await _adService.showRewardedAd(
-        onAdWatched: () async {
-          print(localizations.adWatchedAutoAnalysis);
-          await analysisFunction();
-        },
-        onAdClosed: () {
-          if (!_adService.wasAdWatched) {
-            print(localizations.adNotWatchedMessage);
-            _showAdSkippedMessage();
-          }
-        },
-      );
+  Future<void> _checkCreditsAndAnalyze(Function analysisFunction) async {
+    final creditService = context.read<CreditService>();
+    if (creditService.hasCredits) {
+      await creditService.useCredit();
+      await analysisFunction();
     } else {
-      print(localizations.adLoadingWaitMessage);
-      _showAdLoadingMessage();
-      // 광고 다시 로드 시도
-      _adService.loadRewardedAd();
+      final purchased = await showCreditPurchaseSheet(context);
+      if (purchased && mounted) {
+        final cs = context.read<CreditService>();
+        if (cs.hasCredits) {
+          await cs.useCredit();
+          await analysisFunction();
+        }
+      }
     }
-  }
-
-  void _showAdSkippedMessage() {
-    if (!mounted) return;
-    final localizations = AppLocalizations.of(context)!;
-    
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text(
-          localizations.adSkippedCompatibilityMessage,
-          style: const TextStyle(color: AppColors.textPrimary),
-        ),
-        backgroundColor: AppColors.surfaceLight,
-        duration: const Duration(seconds: 4),
-      ),
-    );
-  }
-
-  void _showAdLoadingMessage() {
-    if (!mounted) return;
-    final localizations = AppLocalizations.of(context)!;
-    
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text(
-          localizations.adLoadingCompatibilityMessage,
-          style: const TextStyle(color: AppColors.textPrimary),
-        ),
-        backgroundColor: AppColors.surfaceLight,
-        duration: const Duration(seconds: 3),
-      ),
-    );
   }
 
   bool _canAnalyze() {
@@ -441,17 +400,12 @@ class _CoupleCompatibilityScreenState extends State<CoupleCompatibilityScreen> {
         _isLoading = false;
       });
       _saveReport(result);
-      // 분석 완료 후 즉시 새로운 광고 로드
-      _adService.loadRewardedAd();
     } catch (e) {
       setState(() {
         _isLoading = false;
       });
       final localizations = AppLocalizations.of(context)!;
       _showErrorDialog(localizations.compatibilityAnalysisError(e.toString()));
-      
-      // 오류 발생 시에도 새로운 광고 로드
-      _adService.loadRewardedAd();
     }
   }
 

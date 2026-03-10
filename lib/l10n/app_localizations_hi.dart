@@ -1656,7 +1656,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get tabExplore => 'भाग्य';
 
   @override
-  String get tabMyReports => 'इतिहास';
+  String get tabMyReports => 'रिपोर्ट';
 
   @override
   String get exploreTitle => 'भाग्य मेनू';
@@ -1800,5 +1800,95 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String shareTarotTitle(String name, String date) {
     return '$name की टैरो रीडिंग ($date)';
+  }
+
+  @override
+  String get tabTarot => 'टैरो';
+
+  @override
+  String get tabMy => 'मेरा';
+
+  @override
+  String get quickAccess => 'त्वरित पहुँच';
+
+  @override
+  String get reportTypeFace => 'मुख विश्लेषण';
+
+  @override
+  String get faceReadingTitle => 'मुख विश्लेषण';
+
+  @override
+  String get faceReadingDesc =>
+      'AI आपके चेहरे की फोटो से भाग्य का विश्लेषण करता है';
+
+  @override
+  String get analyzingFaceReading => 'मुख विश्लेषण हो रहा है...';
+
+  @override
+  String get faceAdRequired =>
+      'मुख विश्लेषण के लिए विज्ञापन देखें।\nकृपया पुनः प्रयास करें।';
+
+  @override
+  String shareFaceReadingTitle(String name, String date) {
+    return '$name का मुख विश्लेषण ($date)';
+  }
+
+  @override
+  String get analyzeFaceReading => 'मुख विश्लेषण करें';
+
+  @override
+  String get lockedContent => 'यह सामग्री लॉक है';
+
+  @override
+  String get unlockFullReport => 'पूर्ण रिपोर्ट देखें';
+
+  @override
+  String get watchAdForSummary => 'सारांश के लिए विज्ञापन देखें';
+
+  @override
+  String get curiosityHook => 'पूर्ण विश्लेषण देखना चाहते हैं?';
+
+  @override
+  String get settingsTitle => 'सेटिंग्स';
+
+  @override
+  String get clearAllData => 'सभी डेटा मिटाएं';
+
+  @override
+  String get clearAllDataConfirm =>
+      'सभी सहेजे गए डेटा को हटाएं? यह पूर्ववत नहीं किया जा सकता।';
+
+  @override
+  String get dataCleared => 'सभी डेटा मिटा दिया गया';
+
+  @override
+  String get creditBalance => 'क्रेडिट शेष';
+
+  @override
+  String creditCount(int count) {
+    return '$count';
+  }
+
+  @override
+  String get creditNeeded => 'क्रेडिट आवश्यक';
+
+  @override
+  String get creditNeededDesc => 'प्रत्येक विश्लेषण के लिए 1 क्रेडिट';
+
+  @override
+  String get creditPack5 => '5 क्रेडिट';
+
+  @override
+  String get creditPack15 => '15 क्रेडिट';
+
+  @override
+  String get creditPack30 => '30 क्रेडिट';
+
+  @override
+  String get creditWatchAd => 'विज्ञापन देखें, मुफ्त क्रेडिट पाएं';
+
+  @override
+  String creditUsed(int remaining) {
+    return '1 क्रेडिट उपयोग ($remaining शेष)';
   }
 }

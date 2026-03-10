@@ -9,6 +9,7 @@ import 'services/user_profile_service.dart';
 import 'services/supabase_service.dart';
 import 'services/report_history_service.dart';
 import 'services/feature_usage_service.dart';
+import 'services/credit_service.dart';
 import 'config/app_colors.dart';
 import 'config/app_theme.dart';
 
@@ -40,6 +41,8 @@ void main() async {
   await reportHistoryService.load();
   final featureUsageService = FeatureUsageService();
   await featureUsageService.load();
+  final creditService = CreditService();
+  await creditService.load();
 
   runApp(
     MultiProvider(
@@ -48,6 +51,7 @@ void main() async {
         ChangeNotifierProvider.value(value: userProfileService),
         ChangeNotifierProvider.value(value: reportHistoryService),
         ChangeNotifierProvider.value(value: featureUsageService),
+        ChangeNotifierProvider.value(value: creditService),
       ],
       child: const MyApp(),
     ),

@@ -482,7 +482,7 @@
   "scoreNeedsAttention": "注意が必要",
   "viewOtherRecommendations": "他のおすすめを見る",
   "tabExplore": "占い",
-  "tabMyReports": "記録",
+  "tabMyReports": "レポート",
   "exploreTitle": "占いメニュー",
   "exploreAiAnalysis": "AI占い",
   "exploreDailyInsights": "毎日の運勢",
@@ -536,6 +536,49 @@
     "placeholders": {
       "name": {"type": "String"},
       "date": {"type": "String"}
+    }
+  },
+  "tabTarot": "タロット",
+  "tabMy": "マイ",
+  "quickAccess": "クイックアクセス",
+  "reportTypeFace": "人相",
+  "faceReadingTitle": "人相占い",
+  "faceReadingDesc": "AIが顔写真から運勢を分析します",
+  "analyzingFaceReading": "人相を分析中...",
+  "faceAdRequired": "広告を視聴すると人相占いをご利用いただけます。\nもう一度お試しください。",
+  "shareFaceReadingTitle": "{name}さんの人相占い ({date})",
+  "@shareFaceReadingTitle": {
+    "placeholders": {
+      "name": {"type": "String"},
+      "date": {"type": "String"}
+    }
+  },
+  "analyzeFaceReading": "人相を占う",
+  "lockedContent": "このコンテンツはロックされています",
+  "unlockFullReport": "フルレポートを見る",
+  "watchAdForSummary": "広告を見て要約を見る",
+  "curiosityHook": "もっと詳しい分析が気になりますか？",
+  "settingsTitle": "設定",
+  "clearAllData": "すべてのデータを消去",
+  "clearAllDataConfirm": "保存されたデータをすべて削除しますか？元に戻せません。",
+  "dataCleared": "すべてのデータが消去されました",
+  "creditBalance": "クレジット残高",
+  "creditCount": "{count}",
+  "@creditCount": {
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
+  "creditNeeded": "クレジットが必要です",
+  "creditNeededDesc": "分析1回にクレジット1つが必要です",
+  "creditPack5": "クレジット5つ",
+  "creditPack15": "クレジット15つ",
+  "creditPack30": "クレジット30つ",
+  "creditWatchAd": "広告を見て無料クレジットを獲得",
+  "creditUsed": "クレジット1つ使用（残り：{remaining}）",
+  "@creditUsed": {
+    "placeholders": {
+      "remaining": {"type": "int"}
     }
   }
 }

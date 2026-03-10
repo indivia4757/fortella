@@ -482,7 +482,7 @@
   "scoreNeedsAttention": "ध्यान आवश्यक",
   "viewOtherRecommendations": "अन्य सुझाव देखें",
   "tabExplore": "भाग्य",
-  "tabMyReports": "इतिहास",
+  "tabMyReports": "रिपोर्ट",
   "exploreTitle": "भाग्य मेनू",
   "exploreAiAnalysis": "AI भाग्य",
   "exploreDailyInsights": "दैनिक भाग्य",
@@ -533,6 +533,49 @@
     "placeholders": {
       "name": {"type": "String"},
       "date": {"type": "String"}
+    }
+  },
+  "tabTarot": "टैरो",
+  "tabMy": "मेरा",
+  "quickAccess": "त्वरित पहुँच",
+  "reportTypeFace": "मुख विश्लेषण",
+  "faceReadingTitle": "मुख विश्लेषण",
+  "faceReadingDesc": "AI आपके चेहरे की फोटो से भाग्य का विश्लेषण करता है",
+  "analyzingFaceReading": "मुख विश्लेषण हो रहा है...",
+  "faceAdRequired": "मुख विश्लेषण के लिए विज्ञापन देखें।\nकृपया पुनः प्रयास करें।",
+  "shareFaceReadingTitle": "{name} का मुख विश्लेषण ({date})",
+  "@shareFaceReadingTitle": {
+    "placeholders": {
+      "name": {"type": "String"},
+      "date": {"type": "String"}
+    }
+  },
+  "analyzeFaceReading": "मुख विश्लेषण करें",
+  "lockedContent": "यह सामग्री लॉक है",
+  "unlockFullReport": "पूर्ण रिपोर्ट देखें",
+  "watchAdForSummary": "सारांश के लिए विज्ञापन देखें",
+  "curiosityHook": "पूर्ण विश्लेषण देखना चाहते हैं?",
+  "settingsTitle": "सेटिंग्स",
+  "clearAllData": "सभी डेटा मिटाएं",
+  "clearAllDataConfirm": "सभी सहेजे गए डेटा को हटाएं? यह पूर्ववत नहीं किया जा सकता।",
+  "dataCleared": "सभी डेटा मिटा दिया गया",
+  "creditBalance": "क्रेडिट शेष",
+  "creditCount": "{count}",
+  "@creditCount": {
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
+  "creditNeeded": "क्रेडिट आवश्यक",
+  "creditNeededDesc": "प्रत्येक विश्लेषण के लिए 1 क्रेडिट",
+  "creditPack5": "5 क्रेडिट",
+  "creditPack15": "15 क्रेडिट",
+  "creditPack30": "30 क्रेडिट",
+  "creditWatchAd": "विज्ञापन देखें, मुफ्त क्रेडिट पाएं",
+  "creditUsed": "1 क्रेडिट उपयोग ({remaining} शेष)",
+  "@creditUsed": {
+    "placeholders": {
+      "remaining": {"type": "int"}
     }
   }
 }

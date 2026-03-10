@@ -4,7 +4,9 @@ import '../config/app_colors.dart';
 import '../config/app_theme.dart';
 import 'home_screen.dart';
 import 'explore_screen.dart';
+import 'tarot_screen.dart';
 import 'my_reports_screen.dart';
+import 'my_tab_screen.dart';
 
 class MainShell extends StatefulWidget {
   const MainShell({super.key});
@@ -19,7 +21,9 @@ class _MainShellState extends State<MainShell> {
   final List<Widget> _pages = const [
     HomeScreen(),
     ExploreScreen(),
+    TarotScreen(isTab: true),
     MyReportsScreen(),
+    MyTabScreen(),
   ];
 
   @override
@@ -55,14 +59,24 @@ class _MainShellState extends State<MainShell> {
               label: l10n.tabHome,
             ),
             BottomNavigationBarItem(
-              icon: const Icon(Icons.explore_outlined),
-              activeIcon: const Icon(Icons.explore),
-              label: l10n.tabExplore,
+              icon: const Icon(Icons.auto_awesome_outlined),
+              activeIcon: const Icon(Icons.auto_awesome),
+              label: l10n.tabReadings,
+            ),
+            BottomNavigationBarItem(
+              icon: const Icon(Icons.style_outlined),
+              activeIcon: const Icon(Icons.style),
+              label: l10n.tabTarot,
             ),
             BottomNavigationBarItem(
               icon: const Icon(Icons.article_outlined),
               activeIcon: const Icon(Icons.article),
               label: l10n.tabMyReports,
+            ),
+            BottomNavigationBarItem(
+              icon: const Icon(Icons.person_outline),
+              activeIcon: const Icon(Icons.person),
+              label: l10n.tabMy,
             ),
           ],
         ),

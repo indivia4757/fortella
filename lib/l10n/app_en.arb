@@ -482,7 +482,7 @@
   "scoreNeedsAttention": "Needs Attention",
   "viewOtherRecommendations": "View other recommendations",
   "tabExplore": "Fortune",
-  "tabMyReports": "History",
+  "tabMyReports": "Reports",
   "exploreTitle": "Fortune Menu",
   "exploreAiAnalysis": "AI Fortune",
   "exploreDailyInsights": "Daily Fortune",
@@ -534,6 +534,51 @@
     "placeholders": {
       "name": {"type": "String"},
       "date": {"type": "String"}
+    }
+  },
+
+  "tabTarot": "Tarot",
+  "tabMy": "MY",
+  "quickAccess": "Quick Access",
+  "reportTypeFace": "Face Reading",
+  "faceReadingTitle": "Face Reading",
+  "faceReadingDesc": "AI reads your face for fortune insights",
+  "analyzingFaceReading": "Analyzing face reading...",
+  "faceAdRequired": "Watch the ad to access face reading.\nPlease try again.",
+  "shareFaceReadingTitle": "{name}'s Face Reading ({date})",
+  "@shareFaceReadingTitle": {
+    "placeholders": {
+      "name": {"type": "String"},
+      "date": {"type": "String"}
+    }
+  },
+  "analyzeFaceReading": "Analyze Face",
+  "lockedContent": "This content is locked",
+  "unlockFullReport": "Unlock Full Report",
+  "watchAdForSummary": "Watch Ad for Summary",
+  "curiosityHook": "Want to see the full analysis?",
+  "settingsTitle": "Settings",
+  "clearAllData": "Clear All Data",
+  "clearAllDataConfirm": "Delete all saved data? This cannot be undone.",
+  "dataCleared": "All data cleared",
+
+  "creditBalance": "Credit Balance",
+  "creditCount": "{count}",
+  "@creditCount": {
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
+  "creditNeeded": "Credits Required",
+  "creditNeededDesc": "Each analysis costs 1 credit",
+  "creditPack5": "5 Credits",
+  "creditPack15": "15 Credits",
+  "creditPack30": "30 Credits",
+  "creditWatchAd": "Watch Ad for Free Credit",
+  "creditUsed": "1 credit used ({remaining} remaining)",
+  "@creditUsed": {
+    "placeholders": {
+      "remaining": {"type": "int"}
     }
   }
 }

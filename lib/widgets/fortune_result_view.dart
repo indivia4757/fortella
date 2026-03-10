@@ -9,11 +9,17 @@ import '../models/fortune_result.dart';
 class FortuneResultView extends StatefulWidget {
   final FortuneResult result;
   final VoidCallback? onShare;
+  /// Number of sections visible for free (0 = all visible, >0 = rest locked)
+  final int freeSectionCount;
+  /// Callback when user taps "unlock" on locked content
+  final VoidCallback? onUnlock;
 
   const FortuneResultView({
     super.key,
     required this.result,
     this.onShare,
+    this.freeSectionCount = 0,
+    this.onUnlock,
   });
 
   @override
@@ -57,6 +63,9 @@ class _FortuneResultViewState extends State<FortuneResultView>
       return _buildRawTextFallback(result.overallSummary);
     }
 
+    final hasLock = widget.freeSectionCount > 0;
+    final freeCount = hasLock ? widget.freeSectionCount : result.sections.length;
+
     return Column(
       children: [
         if (result.overallScore > 0) _buildOverallScoreCard(result),
@@ -67,13 +76,17 @@ class _FortuneResultViewState extends State<FortuneResultView>
           _buildKeywordsChips(result.keywords),
           const SizedBox(height: 16),
         ],
-        ...List.generate(result.sections.length, (index) {
+        ...List.generate(freeCount.clamp(0, result.sections.length), (index) {
           return Padding(
             padding: const EdgeInsets.only(bottom: 12),
             child: _buildSectionCard(result.sections[index], index),
           );
         }),
-        if (result.actionItem != null) ...[
+        if (hasLock && freeCount < result.sections.length) ...[
+          _buildLockedOverlay(context),
+          const SizedBox(height: 12),
+        ],
+        if (!hasLock && result.actionItem != null) ...[
           const SizedBox(height: 4),
           _buildActionItemCard(result.actionItem!),
         ],
@@ -520,6 +533,72 @@ class _FortuneResultViewState extends State<FortuneResultView>
                 : CrossFadeState.showFirst,
             duration: const Duration(milliseconds: 250),
           ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildLockedOverlay(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.symmetric(vertical: 32, horizontal: 24),
+      decoration: BoxDecoration(
+        gradient: LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: [
+            AppColors.primary.withValues(alpha: 0.08),
+            AppColors.accent.withValues(alpha: 0.12),
+          ],
+        ),
+        borderRadius: AppRadius.lgAll,
+        border: Border.all(
+          color: AppColors.accent.withValues(alpha: 0.3),
+        ),
+      ),
+      child: Column(
+        children: [
+          Icon(
+            Icons.lock_outline,
+            color: AppColors.accent,
+            size: 40,
+          ),
+          const SizedBox(height: 12),
+          Text(
+            l10n?.curiosityHook ?? 'Want to see the full analysis?',
+            style: const TextStyle(
+              color: AppColors.textPrimary,
+              fontSize: 16,
+              fontWeight: FontWeight.bold,
+            ),
+            textAlign: TextAlign.center,
+          ),
+          const SizedBox(height: 8),
+          Text(
+            l10n?.lockedContent ?? 'This content is locked',
+            style: const TextStyle(
+              color: AppColors.textSecondary,
+              fontSize: 13,
+            ),
+            textAlign: TextAlign.center,
+          ),
+          const SizedBox(height: 20),
+          if (widget.onUnlock != null)
+            SizedBox(
+              width: double.infinity,
+              child: ElevatedButton.icon(
+                onPressed: widget.onUnlock,
+                icon: const Icon(Icons.lock_open, size: 18),
+                label: Text(l10n?.unlockFullReport ?? 'Unlock Full Report'),
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: AppColors.accent,
+                  foregroundColor: Colors.white,
+                  padding: const EdgeInsets.symmetric(vertical: 14),
+                  shape: RoundedRectangleBorder(borderRadius: AppRadius.mdAll),
+                ),
+              ),
+            ),
         ],
       ),
     );

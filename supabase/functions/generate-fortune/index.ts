@@ -80,7 +80,7 @@ serve(async (req: Request) => {
         body: JSON.stringify({
           model: effectiveModel,
           messages,
-          max_tokens: effectiveMaxTokens,
+          max_completion_tokens: effectiveMaxTokens,
           temperature: effectiveTemperature,
           response_format: { type: "json_object" },
         }),

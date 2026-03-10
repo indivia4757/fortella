@@ -5,17 +5,20 @@ import '../config/app_colors.dart';
 import '../config/app_theme.dart';
 import '../l10n/app_localizations.dart';
 import '../models/report_history.dart';
-import '../services/feature_usage_service.dart';
+import '../services/credit_service.dart';
 import '../services/language_service.dart';
 import '../services/report_history_service.dart';
 import '../services/user_profile_service.dart';
 import 'hand_insight_screen.dart';
+import 'face_reading_screen.dart';
 import 'couple_compatibility_screen.dart';
-import 'fortune_screen.dart';
-import 'profile_screen.dart';
+import 'tarot_screen.dart';
 import 'today_fortune_screen.dart';
-import 'biorhythm_screen.dart';
+import 'monthly_fortune_screen.dart';
+import 'saju_fortune_screen.dart';
+import 'profile_screen.dart';
 import '../utils/page_transitions.dart';
+import 'report_detail_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -69,17 +72,20 @@ class _HomeScreenState extends State<HomeScreen> {
                   children: [
                     _buildHeader(l10n),
                     const SizedBox(height: 18),
-                    _buildHeroCard(l10n),
-                    if (!_hasProfile) ...[
-                      const SizedBox(height: 16),
-                      _buildProfileBanner(l10n),
-                    ],
+                    if (!_hasProfile)
+                      _buildProfileBanner(l10n)
+                    else
+                      _buildTodayFortuneCard(l10n),
                     if (_hasProfile) ...[
-                      const SizedBox(height: 20),
-                      _buildSectionTitle(l10n.dailyInsightsTitle),
-                      const SizedBox(height: 12),
-                      _buildDailyInsightCards(context, l10n),
+                      const SizedBox(height: 16),
+                      _buildBiorhythmWidget(l10n),
                     ],
+                    const SizedBox(height: 20),
+                    _buildSectionTitle(l10n.quickAccess),
+                    const SizedBox(height: 12),
+                    _buildQuickAccessGrid(l10n),
+                    const SizedBox(height: 20),
+                    _buildMonthlyFortuneCard(l10n),
                     const SizedBox(height: 20),
                     _buildRecentReports(context, l10n),
                   ],
@@ -115,152 +121,266 @@ class _HomeScreenState extends State<HomeScreen> {
             ],
           ),
         ),
+        _buildCreditBadge(),
+        const SizedBox(width: 4),
         _buildLanguageSelector(),
       ],
     );
   }
 
-  _HeroCardData _getHeroCard(AppLocalizations l10n) {
-    final profile = UserProfileService().currentProfile;
-    final featureUsage = context.read<FeatureUsageService>();
-    final now = DateTime.now();
-
-    // 1. 프로필 없음 → 프로필 설정 유도
-    if (profile == null || !profile.hasCompleteProfile) {
-      return _HeroCardData(
-        icon: Icons.person_add,
-        title: l10n.profileRequired,
-        description: l10n.onboardingDesc2,
-        buttonText: l10n.onboardingSetupProfile,
-        onTap: () async {
-          await Navigator.push(context, SlideUpRoute(page: const ProfileScreen()));
-          _checkProfile();
-        },
-      );
-    }
-
-    // 2. 손금 이미지 없음 → 손금 분석 유도
-    if (!profile.hasPalmImages) {
-      return _HeroCardData(
-        icon: Icons.pan_tool,
-        title: l10n.palmReading,
-        description: l10n.palmInstruction,
-        buttonText: l10n.startInsight,
-        onTap: () => Navigator.push(context, SlideUpRoute(page: const FortuneScreen(type: FortuneType.palm))),
-      );
-    }
-
-    // 3. 오늘 운세 미사용 → 오늘 운세 유도
-    if (!featureUsage.hasUsed(ReportType.todayFortune)) {
-      return _HeroCardData(
-        icon: Icons.wb_sunny_outlined,
-        title: l10n.todayFortune,
-        description: l10n.todayFortuneDescription,
-        buttonText: l10n.exploreStartAnalysis,
-        onTap: () => Navigator.push(context, SlideUpRoute(page: const TodayFortuneScreen())),
-      );
-    }
-
-    // 4. 월초 (1~3일) → 월간 운세
-    if (now.day <= 3 && !featureUsage.hasUsed(ReportType.monthlyFortune)) {
-      return _HeroCardData(
-        icon: Icons.calendar_month,
-        title: l10n.monthlyFortune,
-        description: l10n.monthlyFortuneDescription,
-        buttonText: l10n.exploreStartAnalysis,
-        onTap: () => Navigator.push(context, SlideUpRoute(page: const HandInsightScreen())),
-      );
-    }
-
-    // 5. 궁합 미사용 → 궁합 유도
-    if (!featureUsage.hasUsed(ReportType.coupleCompatibility)) {
-      return _HeroCardData(
-        icon: Icons.favorite,
-        title: l10n.coupleCompatibility,
-        description: l10n.coupleCompatibilityDescription,
-        buttonText: l10n.exploreStartAnalysis,
-        onTap: () => Navigator.push(context, SlideUpRoute(page: const CoupleCompatibilityScreen())),
-      );
-    }
-
-    // 6. 기본 → 손금 분석
-    return _HeroCardData(
-      icon: Icons.auto_awesome,
-      title: l10n.insightHeroTitle,
-      description: l10n.insightHeroDescription,
-      buttonText: l10n.startInsight,
-      onTap: () => Navigator.push(context, SlideUpRoute(page: const HandInsightScreen())),
+  Widget _buildCreditBadge() {
+    return Consumer<CreditService>(
+      builder: (context, creditService, child) {
+        return Container(
+          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+          decoration: BoxDecoration(
+            color: AppColors.accent.withValues(alpha: 0.15),
+            borderRadius: AppRadius.xlAll,
+            border: Border.all(color: AppColors.accent.withValues(alpha: 0.3)),
+          ),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const Icon(Icons.toll, color: AppColors.accent, size: 16),
+              const SizedBox(width: 4),
+              Text(
+                '${creditService.credits}',
+                style: const TextStyle(
+                  color: AppColors.accent,
+                  fontWeight: FontWeight.bold,
+                  fontSize: 14,
+                ),
+              ),
+            ],
+          ),
+        );
+      },
     );
   }
 
-  Widget _buildHeroCard(AppLocalizations l10n) {
-    final hero = _getHeroCard(l10n);
+  /// Today's fortune hero card — shows cached score or CTA
+  Widget _buildTodayFortuneCard(AppLocalizations l10n) {
+    return Consumer<ReportHistoryService>(
+      builder: (context, reportHistory, child) {
+        final todayReports = reportHistory.getByType(ReportType.todayFortune);
+        final now = DateTime.now();
+        final todayReport = todayReports.isNotEmpty &&
+                todayReports.first.createdAt.day == now.day &&
+                todayReports.first.createdAt.month == now.month &&
+                todayReports.first.createdAt.year == now.year
+            ? todayReports.first
+            : null;
 
-    return Container(
-      padding: const EdgeInsets.all(18),
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(20),
-        gradient: const LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: AppColors.buttonGradient,
-        ),
-        boxShadow: [
-          BoxShadow(
-            color: AppColors.shadowLight,
-            blurRadius: 18,
-            offset: const Offset(0, 10),
-          ),
-        ],
+        if (todayReport != null) {
+          return _buildFortuneScoreCard(l10n, todayReport);
+        }
+        return _buildFortuneCTACard(l10n);
+      },
+    );
+  }
+
+  /// Shows today's fortune score with section breakdown
+  Widget _buildFortuneScoreCard(AppLocalizations l10n, ReportHistory report) {
+    final score = report.result.overallScore;
+    final sections = report.result.sections;
+
+    return InkWell(
+      onTap: () => Navigator.push(
+        context,
+        SlideUpRoute(page: const TodayFortuneScreen()),
       ),
-      child: Row(
-        children: [
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+      borderRadius: BorderRadius.circular(20),
+      child: Ink(
+        padding: const EdgeInsets.all(20),
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(20),
+          gradient: const LinearGradient(
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+            colors: AppColors.buttonGradient,
+          ),
+          boxShadow: [
+            BoxShadow(
+              color: AppColors.shadowLight,
+              blurRadius: 18,
+              offset: const Offset(0, 10),
+            ),
+          ],
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
               children: [
-                Text(
-                  hero.title,
-                  style: AppTypography.headingMedium.copyWith(
-                    color: AppColors.textOnPrimary,
+                Container(
+                  padding: const EdgeInsets.all(10),
+                  decoration: BoxDecoration(
+                    color: Colors.white.withValues(alpha: 0.2),
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  child: const Icon(Icons.wb_sunny, color: Colors.white, size: 24),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        l10n.todayFortune,
+                        style: AppTypography.labelLarge.copyWith(
+                          color: Colors.white,
+                        ),
+                      ),
+                      const SizedBox(height: 2),
+                      Text(
+                        report.result.title,
+                        style: AppTypography.caption.copyWith(
+                          color: Colors.white.withValues(alpha: 0.8),
+                        ),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ],
                   ),
                 ),
-                const SizedBox(height: AppSpacing.sm),
                 Text(
-                  hero.description,
-                  style: AppTypography.bodySmall.copyWith(
-                    color: AppColors.textOnPrimary,
+                  '$score',
+                  style: const TextStyle(
+                    color: Colors.white,
+                    fontSize: 32,
+                    fontWeight: FontWeight.bold,
                   ),
                 ),
-                const SizedBox(height: 14),
-                ElevatedButton(
-                  onPressed: hero.onTap,
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: Colors.white.withValues(alpha: 0.2),
-                    foregroundColor: Colors.white,
-                    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(12),
-                      side: BorderSide(color: Colors.white.withValues(alpha: 0.4)),
-                    ),
+                Text(
+                  '/100',
+                  style: TextStyle(
+                    color: Colors.white.withValues(alpha: 0.6),
+                    fontSize: 14,
                   ),
-                  child: Text(hero.buttonText),
                 ),
               ],
             ),
+            if (sections.isNotEmpty) ...[
+              const SizedBox(height: 16),
+              Row(
+                children: sections.take(3).map((section) {
+                  return Expanded(
+                    child: _buildMiniScore(
+                      section.title,
+                      section.score ?? 0,
+                    ),
+                  );
+                }).toList(),
+              ),
+            ],
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildMiniScore(String label, int score) {
+    return Column(
+      children: [
+        Text(
+          '$score',
+          style: const TextStyle(
+            color: Colors.white,
+            fontSize: 18,
+            fontWeight: FontWeight.bold,
           ),
-          const SizedBox(width: 12),
-          Container(
-            width: 54,
-            height: 54,
-            decoration: BoxDecoration(
-              color: Colors.white.withValues(alpha: 0.2),
-              borderRadius: BorderRadius.circular(16),
-              border: Border.all(color: Colors.white.withValues(alpha: 0.4)),
+        ),
+        const SizedBox(height: 2),
+        Text(
+          label,
+          style: TextStyle(
+            color: Colors.white.withValues(alpha: 0.7),
+            fontSize: 11,
+          ),
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+        ),
+      ],
+    );
+  }
+
+  /// CTA to generate today's fortune
+  Widget _buildFortuneCTACard(AppLocalizations l10n) {
+    return InkWell(
+      onTap: () => Navigator.push(
+        context,
+        SlideUpRoute(page: const TodayFortuneScreen()),
+      ),
+      borderRadius: BorderRadius.circular(20),
+      child: Ink(
+        padding: const EdgeInsets.all(20),
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(20),
+          gradient: const LinearGradient(
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+            colors: AppColors.buttonGradient,
+          ),
+          boxShadow: [
+            BoxShadow(
+              color: AppColors.shadowLight,
+              blurRadius: 18,
+              offset: const Offset(0, 10),
             ),
-            child: Icon(hero.icon, color: Colors.white, semanticLabel: hero.title),
-          ),
-        ],
+          ],
+        ),
+        child: Row(
+          children: [
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    l10n.todayFortune,
+                    style: AppTypography.headingMedium.copyWith(
+                      color: Colors.white,
+                    ),
+                  ),
+                  const SizedBox(height: AppSpacing.sm),
+                  Text(
+                    l10n.todayFortuneDescription,
+                    style: AppTypography.bodySmall.copyWith(
+                      color: Colors.white.withValues(alpha: 0.8),
+                    ),
+                  ),
+                  const SizedBox(height: 14),
+                  Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+                    decoration: BoxDecoration(
+                      color: Colors.white.withValues(alpha: 0.2),
+                      borderRadius: BorderRadius.circular(12),
+                      border: Border.all(color: Colors.white.withValues(alpha: 0.4)),
+                    ),
+                    child: Text(
+                      l10n.exploreStartAnalysis,
+                      style: const TextStyle(
+                        color: Colors.white,
+                        fontWeight: FontWeight.w600,
+                        fontSize: 14,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(width: 12),
+            Container(
+              width: 54,
+              height: 54,
+              decoration: BoxDecoration(
+                color: Colors.white.withValues(alpha: 0.2),
+                borderRadius: BorderRadius.circular(16),
+                border: Border.all(color: Colors.white.withValues(alpha: 0.4)),
+              ),
+              child: const Icon(Icons.wb_sunny, color: Colors.white),
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -269,37 +389,208 @@ class _HomeScreenState extends State<HomeScreen> {
     return InkWell(
       onTap: () async {
         HapticFeedback.lightImpact();
-        await Navigator.push(
-          context,
-          SlideUpRoute(page: const ProfileScreen()),
-        );
+        await Navigator.push(context, SlideUpRoute(page: const ProfileScreen()));
         _checkProfile();
       },
-      borderRadius: AppRadius.lgAll,
+      borderRadius: BorderRadius.circular(20),
       child: Ink(
-        padding: const EdgeInsets.all(AppSpacing.lg),
+        padding: const EdgeInsets.all(20),
         decoration: BoxDecoration(
-          color: AppColors.accent.withValues(alpha: 0.1),
-          borderRadius: AppRadius.lgAll,
-          border: Border.all(color: AppColors.accent.withValues(alpha: 0.3)),
+          borderRadius: BorderRadius.circular(20),
+          gradient: const LinearGradient(
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+            colors: AppColors.buttonGradient,
+          ),
+          boxShadow: [
+            BoxShadow(
+              color: AppColors.shadowLight,
+              blurRadius: 18,
+              offset: const Offset(0, 10),
+            ),
+          ],
         ),
         child: Row(
           children: [
-            Icon(Icons.person_add, color: AppColors.accent, size: 28),
-            const SizedBox(width: 14),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
                     l10n.profileRequired,
+                    style: AppTypography.headingMedium.copyWith(
+                      color: Colors.white,
+                    ),
+                  ),
+                  const SizedBox(height: AppSpacing.sm),
+                  Text(
+                    l10n.onboardingDesc2,
+                    style: AppTypography.bodySmall.copyWith(
+                      color: Colors.white.withValues(alpha: 0.8),
+                    ),
+                  ),
+                  const SizedBox(height: 14),
+                  Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+                    decoration: BoxDecoration(
+                      color: Colors.white.withValues(alpha: 0.2),
+                      borderRadius: BorderRadius.circular(12),
+                      border: Border.all(color: Colors.white.withValues(alpha: 0.4)),
+                    ),
+                    child: Text(
+                      l10n.onboardingSetupProfile,
+                      style: const TextStyle(
+                        color: Colors.white,
+                        fontWeight: FontWeight.w600,
+                        fontSize: 14,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(width: 12),
+            Container(
+              width: 54,
+              height: 54,
+              decoration: BoxDecoration(
+                color: Colors.white.withValues(alpha: 0.2),
+                borderRadius: BorderRadius.circular(16),
+                border: Border.all(color: Colors.white.withValues(alpha: 0.4)),
+              ),
+              child: const Icon(Icons.person_add, color: Colors.white),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  /// Biorhythm mini widget — "Today Energy"
+  Widget _buildBiorhythmWidget(AppLocalizations l10n) {
+    final profile = UserProfileService().currentProfile;
+    if (profile?.birthDate == null) return const SizedBox.shrink();
+
+    final bio = profile!.getBiorhythm(DateTime.now());
+    if (bio.isEmpty) return const SizedBox.shrink();
+
+    final physical = bio['physical'] ?? 0;
+    final emotional = bio['emotional'] ?? 0;
+    final intellectual = bio['intellectual'] ?? 0;
+
+    return Container(
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: AppColors.cardBackground,
+        borderRadius: AppRadius.lgAll,
+        border: Border.all(color: AppColors.cardBorder),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              const Icon(Icons.bolt, color: AppColors.accent, size: 18),
+              const SizedBox(width: 6),
+              Text(
+                'Today Energy',
+                style: AppTypography.labelLarge.copyWith(
+                  color: AppColors.textPrimary,
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 14),
+          Row(
+            children: [
+              Expanded(child: _buildBioBar(l10n.physical, physical, const Color(0xFF2DCE89))),
+              const SizedBox(width: 10),
+              Expanded(child: _buildBioBar(l10n.emotional, emotional, const Color(0xFF5B8DFF))),
+              const SizedBox(width: 10),
+              Expanded(child: _buildBioBar(l10n.intellectual, intellectual, const Color(0xFFFB8C4A))),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildBioBar(String label, double value, Color color) {
+    final percent = ((value + 100) / 2).round(); // -100~100 → 0~100
+    return Column(
+      children: [
+        Text(
+          '$percent',
+          style: TextStyle(
+            color: color,
+            fontSize: 22,
+            fontWeight: FontWeight.bold,
+          ),
+        ),
+        const SizedBox(height: 6),
+        ClipRRect(
+          borderRadius: BorderRadius.circular(4),
+          child: LinearProgressIndicator(
+            value: percent / 100,
+            backgroundColor: color.withValues(alpha: 0.15),
+            valueColor: AlwaysStoppedAnimation<Color>(color),
+            minHeight: 6,
+          ),
+        ),
+        const SizedBox(height: 6),
+        Text(
+          label,
+          style: AppTypography.caption.copyWith(
+            color: AppColors.textSecondary,
+            fontSize: 11,
+          ),
+        ),
+      ],
+    );
+  }
+
+  /// Monthly fortune CTA card
+  Widget _buildMonthlyFortuneCard(AppLocalizations l10n) {
+    if (!_hasProfile) return const SizedBox.shrink();
+
+    return InkWell(
+      onTap: () => Navigator.push(
+        context,
+        SlideUpRoute(page: const MonthlyFortuneScreen()),
+      ),
+      borderRadius: AppRadius.lgAll,
+      child: Ink(
+        padding: const EdgeInsets.all(16),
+        decoration: BoxDecoration(
+          color: AppColors.cardBackground,
+          borderRadius: AppRadius.lgAll,
+          border: Border.all(color: AppColors.cardBorder),
+        ),
+        child: Row(
+          children: [
+            Container(
+              width: 44,
+              height: 44,
+              decoration: BoxDecoration(
+                color: const Color(0xFF6D5CFF).withValues(alpha: 0.15),
+                borderRadius: AppRadius.mdAll,
+              ),
+              child: const Icon(Icons.calendar_month, color: Color(0xFF6D5CFF), size: 22),
+            ),
+            const SizedBox(width: 14),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    l10n.monthlyFortune,
                     style: AppTypography.labelLarge.copyWith(
-                      color: AppColors.accent,
+                      color: AppColors.textPrimary,
                     ),
                   ),
                   const SizedBox(height: 2),
                   Text(
-                    l10n.homeGreetingSubtitle,
+                    l10n.monthlyFortuneDescription,
                     style: AppTypography.caption.copyWith(
                       color: AppColors.textSecondary,
                     ),
@@ -307,7 +598,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 ],
               ),
             ),
-            Icon(Icons.chevron_right, color: AppColors.accent.withValues(alpha: 0.7)),
+            const Icon(Icons.chevron_right, color: AppColors.textTertiary),
           ],
         ),
       ),
@@ -324,37 +615,56 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-  Widget _buildDailyInsightCards(BuildContext context, AppLocalizations l10n) {
-    return Row(
-      children: [
-        Expanded(
-          child: _buildMiniCard(
-            title: l10n.todayFortune,
-            icon: Icons.wb_sunny_outlined,
-            onTap: () => Navigator.push(
-              context,
-              SlideUpRoute(page: const TodayFortuneScreen()),
-            ),
-          ),
-        ),
-        const SizedBox(width: 12),
-        Expanded(
-          child: _buildMiniCard(
-            title: l10n.biorhythm,
-            icon: Icons.show_chart,
-            onTap: () => Navigator.push(
-              context,
-              SlideUpRoute(page: const BiorhythmScreen()),
-            ),
-          ),
-        ),
-      ],
+  /// Quick access grid: Palm, Face, Tarot, Compatibility, Saju
+  Widget _buildQuickAccessGrid(AppLocalizations l10n) {
+    final items = [
+      _buildQuickCard(
+        icon: Icons.pan_tool,
+        title: l10n.palmReading,
+        color: const Color(0xFF6D5CFF),
+        onTap: () => Navigator.push(context, SlideUpRoute(page: const HandInsightScreen())),
+      ),
+      _buildQuickCard(
+        icon: Icons.face,
+        title: l10n.faceReadingTitle,
+        color: const Color(0xFF5B8DFF),
+        onTap: () => Navigator.push(context, SlideUpRoute(page: const FaceReadingScreen())),
+      ),
+      _buildQuickCard(
+        icon: Icons.style,
+        title: l10n.tarotReading,
+        color: const Color(0xFF2DCE89),
+        onTap: () => Navigator.push(context, SlideUpRoute(page: const TarotScreen())),
+      ),
+      _buildQuickCard(
+        icon: Icons.favorite,
+        title: l10n.coupleCompatibility,
+        color: const Color(0xFFFB8C4A),
+        onTap: () => Navigator.push(context, SlideUpRoute(page: const CoupleCompatibilityScreen())),
+      ),
+      _buildQuickCard(
+        icon: Icons.auto_graph,
+        title: l10n.sajuFortune,
+        color: const Color(0xFFE84393),
+        onTap: () => Navigator.push(context, SlideUpRoute(page: const SajuFortuneScreen())),
+      ),
+    ];
+
+    return GridView.count(
+      shrinkWrap: true,
+      physics: const NeverScrollableScrollPhysics(),
+      crossAxisCount: 2,
+      mainAxisSpacing: 12,
+      crossAxisSpacing: 12,
+      childAspectRatio: 1.4,
+      children: items,
     );
   }
 
-  Widget _buildMiniCard({
-    required String title,
+  Widget _buildQuickCard({
     required IconData icon,
+    required String title,
+    required Color color,
     required VoidCallback onTap,
   }) {
     return Semantics(
@@ -375,8 +685,17 @@ class _HomeScreenState extends State<HomeScreen> {
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Icon(icon, color: AppColors.accent, size: AppSizes.iconMedium),
+              Container(
+                width: 40,
+                height: 40,
+                decoration: BoxDecoration(
+                  color: color.withValues(alpha: 0.15),
+                  borderRadius: AppRadius.mdAll,
+                ),
+                child: Icon(icon, color: color, size: 22),
+              ),
               const SizedBox(height: 10),
               Text(
                 title,
@@ -384,13 +703,8 @@ class _HomeScreenState extends State<HomeScreen> {
                   color: AppColors.textPrimary,
                   fontWeight: FontWeight.bold,
                 ),
-              ),
-              const SizedBox(height: 4),
-              Text(
-                l10n.exploreStartAnalysis,
-                style: AppTypography.labelSmall.copyWith(
-                  color: AppColors.accent,
-                ),
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
               ),
             ],
           ),
@@ -398,8 +712,6 @@ class _HomeScreenState extends State<HomeScreen> {
       ),
     );
   }
-
-  AppLocalizations get l10n => AppLocalizations.of(context)!;
 
   Widget _buildRecentReports(BuildContext context, AppLocalizations l10n) {
     return Consumer<ReportHistoryService>(
@@ -425,9 +737,10 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget _buildReportPreview(ReportHistory report) {
     final score = report.result.overallScore;
     return InkWell(
-      onTap: () {
-        // TODO: Phase D - navigate to report detail
-      },
+      onTap: () => Navigator.push(
+        context,
+        SlideUpRoute(page: ReportDetailScreen(report: report)),
+      ),
       borderRadius: AppRadius.mdAll,
       child: Ink(
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
@@ -481,23 +794,15 @@ class _HomeScreenState extends State<HomeScreen> {
             ),
           ),
           child: PopupMenuButton<String>(
-            icon: const Icon(
-              Icons.language,
-              color: AppColors.textPrimary,
-            ),
-            onSelected: (String languageCode) {
-              languageService.changeLanguage(languageCode);
-            },
+            icon: const Icon(Icons.language, color: AppColors.textPrimary),
+            onSelected: (String code) => languageService.changeLanguage(code),
             itemBuilder: (BuildContext context) {
               return LanguageService.supportedLanguages.map((language) {
                 return PopupMenuItem<String>(
                   value: language['code'],
                   child: Row(
                     children: [
-                      Text(
-                        language['flag']!,
-                        style: const TextStyle(fontSize: 18),
-                      ),
+                      Text(language['flag']!, style: const TextStyle(fontSize: 18)),
                       const SizedBox(width: 10),
                       Text(
                         language['name']!,
@@ -519,20 +824,4 @@ class _HomeScreenState extends State<HomeScreen> {
       },
     );
   }
-}
-
-class _HeroCardData {
-  final IconData icon;
-  final String title;
-  final String description;
-  final String buttonText;
-  final VoidCallback onTap;
-
-  const _HeroCardData({
-    required this.icon,
-    required this.title,
-    required this.description,
-    required this.buttonText,
-    required this.onTap,
-  });
 }

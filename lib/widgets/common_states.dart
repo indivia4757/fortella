@@ -56,6 +56,161 @@ class AppLoadingWidget extends StatelessWidget {
   }
 }
 
+/// Step-by-step loading animation widget (Phase 4 UX)
+class StepLoadingWidget extends StatefulWidget {
+  final List<String> steps;
+  final String? subMessage;
+
+  const StepLoadingWidget({
+    super.key,
+    required this.steps,
+    this.subMessage,
+  });
+
+  @override
+  State<StepLoadingWidget> createState() => _StepLoadingWidgetState();
+}
+
+class _StepLoadingWidgetState extends State<StepLoadingWidget>
+    with SingleTickerProviderStateMixin {
+  int _currentStep = 0;
+  late final AnimationController _pulseController;
+
+  @override
+  void initState() {
+    super.initState();
+    _pulseController = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 1200),
+    )..repeat(reverse: true);
+    _startStepCycle();
+  }
+
+  void _startStepCycle() {
+    Future.delayed(const Duration(seconds: 3), () {
+      if (mounted && _currentStep < widget.steps.length - 1) {
+        setState(() => _currentStep++);
+        _startStepCycle();
+      }
+    });
+  }
+
+  @override
+  void dispose() {
+    _pulseController.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.all(32),
+      decoration: BoxDecoration(
+        color: AppColors.cardBackground,
+        borderRadius: AppRadius.lgAll,
+        border: Border.all(color: AppColors.cardBorder),
+      ),
+      child: Column(
+        children: [
+          AnimatedBuilder(
+            animation: _pulseController,
+            builder: (context, child) {
+              return Transform.scale(
+                scale: 1.0 + (_pulseController.value * 0.1),
+                child: child,
+              );
+            },
+            child: Container(
+              width: 64,
+              height: 64,
+              decoration: BoxDecoration(
+                gradient: const LinearGradient(colors: AppColors.buttonGradient),
+                borderRadius: BorderRadius.circular(32),
+              ),
+              child: const Icon(Icons.auto_awesome, color: Colors.white, size: 30),
+            ),
+          ),
+          const SizedBox(height: 28),
+          ...List.generate(widget.steps.length, (index) {
+            final isActive = index == _currentStep;
+            final isDone = index < _currentStep;
+            return Padding(
+              padding: const EdgeInsets.only(bottom: 12),
+              child: Row(
+                children: [
+                  AnimatedContainer(
+                    duration: const Duration(milliseconds: 300),
+                    width: 28,
+                    height: 28,
+                    decoration: BoxDecoration(
+                      color: isDone
+                          ? AppColors.success
+                          : isActive
+                              ? AppColors.accent
+                              : AppColors.surface,
+                      shape: BoxShape.circle,
+                      border: Border.all(
+                        color: isDone || isActive
+                            ? Colors.transparent
+                            : AppColors.cardBorder,
+                      ),
+                    ),
+                    child: Center(
+                      child: isDone
+                          ? const Icon(Icons.check, color: Colors.white, size: 16)
+                          : isActive
+                              ? const SizedBox(
+                                  width: 14,
+                                  height: 14,
+                                  child: CircularProgressIndicator(
+                                    strokeWidth: 2,
+                                    valueColor: AlwaysStoppedAnimation<Color>(Colors.white),
+                                  ),
+                                )
+                              : Text(
+                                  '${index + 1}',
+                                  style: const TextStyle(
+                                    color: AppColors.textTertiary,
+                                    fontSize: 12,
+                                  ),
+                                ),
+                    ),
+                  ),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: AnimatedDefaultTextStyle(
+                      duration: const Duration(milliseconds: 300),
+                      style: TextStyle(
+                        color: isDone
+                            ? AppColors.success
+                            : isActive
+                                ? AppColors.textPrimary
+                                : AppColors.textTertiary,
+                        fontSize: 14,
+                        fontWeight: isActive ? FontWeight.w600 : FontWeight.normal,
+                      ),
+                      child: Text(widget.steps[index]),
+                    ),
+                  ),
+                ],
+              ),
+            );
+          }),
+          if (widget.subMessage != null) ...[
+            const SizedBox(height: 8),
+            Text(
+              widget.subMessage!,
+              style: AppTypography.caption.copyWith(
+                color: AppColors.accent.withValues(alpha: 0.7),
+              ),
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+}
+
 /// 프로필 필요 화면 - 여러 화면에서 공통 사용
 class AppProfileRequiredScreen extends StatelessWidget {
   final String appBarTitle;

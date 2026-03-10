@@ -4,11 +4,12 @@ import '../config/app_colors.dart';
 import '../config/app_theme.dart';
 import '../l10n/app_localizations.dart';
 import 'hand_insight_screen.dart';
-import 'today_fortune_screen.dart';
-import 'monthly_fortune_screen.dart';
-import 'biorhythm_screen.dart';
+import 'face_reading_screen.dart';
 import 'couple_compatibility_screen.dart';
 import 'tarot_screen.dart';
+import 'today_fortune_screen.dart';
+import 'saju_fortune_screen.dart';
+import 'monthly_fortune_screen.dart';
 import '../utils/page_transitions.dart';
 
 class ReadingsScreen extends StatelessWidget {
@@ -56,39 +57,14 @@ class ReadingsScreen extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 12),
-            const SizedBox(height: 20),
-            _buildSectionTitle(l10n.dailyInsightsTitle),
-            const SizedBox(height: 12),
             _buildCard(
               context,
-              title: l10n.todayFortune,
-              subtitle: l10n.todayFortuneDescription,
-              icon: Icons.wb_sunny_outlined,
+              title: l10n.faceReadingTitle,
+              subtitle: l10n.faceReadingDesc,
+              icon: Icons.face,
               onTap: () => Navigator.push(
                 context,
-                SlideUpRoute(page: const TodayFortuneScreen()),
-              ),
-            ),
-            const SizedBox(height: 12),
-            _buildCard(
-              context,
-              title: l10n.monthlyFortune,
-              subtitle: l10n.monthlyFortuneDescription,
-              icon: Icons.calendar_month,
-              onTap: () => Navigator.push(
-                context,
-                SlideUpRoute(page: const MonthlyFortuneScreen()),
-              ),
-            ),
-            const SizedBox(height: 12),
-            _buildCard(
-              context,
-              title: l10n.biorhythm,
-              subtitle: l10n.biorhythmDescription,
-              icon: Icons.show_chart,
-              onTap: () => Navigator.push(
-                context,
-                SlideUpRoute(page: const BiorhythmScreen()),
+                SlideUpRoute(page: const FaceReadingScreen()),
               ),
             ),
             const SizedBox(height: 12),
@@ -103,6 +79,19 @@ class ReadingsScreen extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 20),
+            _buildSectionTitle(l10n.dailyInsightsTitle),
+            const SizedBox(height: 12),
+            _buildCard(
+              context,
+              title: l10n.todayFortune,
+              subtitle: l10n.todayFortuneDescription,
+              icon: Icons.wb_sunny_outlined,
+              onTap: () => Navigator.push(
+                context,
+                SlideUpRoute(page: const TodayFortuneScreen()),
+              ),
+            ),
+            const SizedBox(height: 20),
             _buildSectionTitle(l10n.relationshipInsightsTitle),
             const SizedBox(height: 12),
             _buildCard(
@@ -113,6 +102,28 @@ class ReadingsScreen extends StatelessWidget {
               onTap: () => Navigator.push(
                 context,
                 SlideUpRoute(page: const CoupleCompatibilityScreen()),
+              ),
+            ),
+            const SizedBox(height: 12),
+            _buildCard(
+              context,
+              title: l10n.sajuFortune,
+              subtitle: l10n.sajuFortuneDescription,
+              icon: Icons.auto_graph,
+              onTap: () => Navigator.push(
+                context,
+                SlideUpRoute(page: const SajuFortuneScreen()),
+              ),
+            ),
+            const SizedBox(height: 12),
+            _buildCard(
+              context,
+              title: l10n.monthlyFortune,
+              subtitle: l10n.monthlyFortuneDescription,
+              icon: Icons.calendar_month,
+              onTap: () => Navigator.push(
+                context,
+                SlideUpRoute(page: const MonthlyFortuneScreen()),
               ),
             ),
           ],

@@ -7,7 +7,8 @@ import 'package:share_plus/share_plus.dart';
 import '../services/image_service.dart';
 import '../services/chatgpt_service.dart';
 import '../services/language_service.dart';
-import '../services/ad_service.dart';
+import '../services/credit_service.dart';
+import '../widgets/credit_purchase_sheet.dart';
 import '../services/report_service.dart';
 import '../services/user_profile_service.dart';
 import '../config/app_colors.dart';
@@ -39,7 +40,6 @@ class _FortuneScreenState extends State<FortuneScreen> {
   DateTime? _analysisStartTime;
   int _estimatedSeconds = 0;
   final ScrollController _scrollController = ScrollController();
-  final AdService _adService = AdService();
   // late final BannerAd _bannerAd;
 
   String _getTitle(AppLocalizations localizations) => localizations.palmReading;
@@ -59,16 +59,11 @@ class _FortuneScreenState extends State<FortuneScreen> {
   @override
   void initState() {
     super.initState();
-    // 전면 광고 미리 로드
-    _adService.loadRewardedAd();
-    // 배너 광고 생성 및 로드 (임시 주석 처리)
-    // _bannerAd = _adService.createBannerAd()..load();
   }
 
   @override
   void dispose() {
     _scrollController.dispose();
-    // _bannerAd.dispose();
     super.dispose();
   }
 
@@ -84,26 +79,19 @@ class _FortuneScreenState extends State<FortuneScreen> {
     });
   }
 
-  Future<void> _showAdAndAnalyze(Function analysisFunction) async {
-    _adService.resetAdWatchedStatus();
-
-    if (_adService.isRewardedAdReady) {
-      await _adService.showRewardedAd(
-        onAdWatched: () async {
-          await analysisFunction();
-        },
-        onAdClosed: () {
-          if (!_adService.wasAdWatched) {
-            _showAdSkippedMessage();
-          }
-        },
-      );
+  Future<void> _checkCreditsAndAnalyze(Function analysisFunction) async {
+    final creditService = context.read<CreditService>();
+    if (creditService.hasCredits) {
+      await creditService.useCredit();
+      await analysisFunction();
     } else {
-      await _adService.loadRewardedAd();
-      if (_adService.isRewardedAdReady) {
-        _showAdAndAnalyze(analysisFunction);
-      } else {
-        _showAdLoadingMessage();
+      final purchased = await showCreditPurchaseSheet(context);
+      if (purchased && mounted) {
+        final cs = context.read<CreditService>();
+        if (cs.hasCredits) {
+          await cs.useCredit();
+          await analysisFunction();
+        }
       }
     }
   }
@@ -800,7 +788,7 @@ class _FortuneScreenState extends State<FortuneScreen> {
     if (_leftHandImage == null && _rightHandImage == null) return;
 
     // 광고 표시 후 분석 진행
-    await _showAdAndAnalyze(_performPalmAnalysis);
+    await _checkCreditsAndAnalyze(_performPalmAnalysis);
   }
 
   Future<void> _performPalmAnalysis() async {
@@ -850,17 +838,12 @@ class _FortuneScreenState extends State<FortuneScreen> {
         _analysisStartTime = null;
       });
       _saveReport(result);
-      // 분석 완료 후 즉시 새로운 광고 로드
-      _adService.loadRewardedAd();
     } catch (e) {
       setState(() {
         _isLoading = false;
         _analysisStartTime = null;
       });
       _showErrorDialog('${AppLocalizations.of(context)!.error}: $e');
-
-      // 오류 발생 시에도 새로운 광고 로드
-      _adService.loadRewardedAd();
     }
   }
 
@@ -875,90 +858,6 @@ class _FortuneScreenState extends State<FortuneScreen> {
   void _showErrorDialog(String message) {
     final l10n = AppLocalizations.of(context)!;
     showAppErrorDialog(context, title: l10n.error, message: message, buttonText: l10n.ok);
-  }
-
-  void _showAdSkippedMessage() {
-    if (!mounted) return;
-
-    final localizations = AppLocalizations.of(context)!;
-    showDialog(
-      context: context,
-      barrierDismissible: false,
-      builder: (context) => AlertDialog(
-        backgroundColor: AppColors.surface,
-        shape: RoundedRectangleBorder(
-          borderRadius: AppRadius.xlAll,
-        ),
-        title: Row(
-          children: [
-            const Icon(Icons.warning_amber_rounded, color: AppColors.accent, size: 28),
-            const SizedBox(width: 10),
-            Text(
-              localizations.adRequired,
-              style: const TextStyle(
-                color: AppColors.textPrimary,
-                fontSize: 16,
-                fontWeight: FontWeight.bold,
-              ),
-            ),
-          ],
-        ),
-        content: Text(
-          localizations.palmAdRequired,
-          style: const TextStyle(
-            color: AppColors.textSecondary,
-            fontSize: 15,
-            height: 1.5,
-          ),
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.of(context).pop(),
-            style: TextButton.styleFrom(
-              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
-              backgroundColor: AppColors.accent.withValues(alpha: 0.1),
-              side: const BorderSide(color: AppColors.accent, width: 1),
-              shape: RoundedRectangleBorder(
-                borderRadius: AppRadius.mdAll,
-              ),
-            ),
-            child: Text(
-              localizations.ok,
-              style: const TextStyle(
-                color: AppColors.accent,
-                fontSize: 15,
-                fontWeight: FontWeight.bold,
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  void _showAdLoadingMessage() {
-    if (!mounted) return;
-
-    final localizations = AppLocalizations.of(context)!;
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text(
-          widget.type == FortuneType.palm
-            ? localizations.adLoadingPalmMessage
-            : localizations.adLoadingFaceMessage,
-          style: const TextStyle(color: Colors.white),
-        ),
-        backgroundColor: AppColors.surfaceLight,
-        duration: const Duration(seconds: 3),
-        action: SnackBarAction(
-          label: localizations.ok,
-          textColor: AppColors.accent,
-          onPressed: () {
-            ScaffoldMessenger.of(context).hideCurrentSnackBar();
-          },
-        ),
-      ),
-    );
   }
 
   // 결과 복사 기능

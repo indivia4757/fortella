@@ -3,7 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:share_plus/share_plus.dart';
 import '../services/user_profile_service.dart';
 import '../services/chatgpt_service.dart';
-import '../services/ad_service.dart';
+import '../services/credit_service.dart';
 import '../config/app_colors.dart';
 import '../config/app_theme.dart';
 import '../l10n/app_localizations.dart';
@@ -12,6 +12,7 @@ import '../services/language_service.dart';
 import '../models/fortune_result.dart';
 import '../widgets/fortune_result_view.dart';
 import '../widgets/common_states.dart';
+import '../widgets/credit_purchase_sheet.dart';
 import '../models/report_history.dart';
 import '../services/report_history_service.dart';
 import '../services/feature_usage_service.dart';
@@ -26,79 +27,30 @@ class MonthlyFortuneScreen extends StatefulWidget {
 
 class _MonthlyFortuneScreenState extends State<MonthlyFortuneScreen> {
   final _profileService = UserProfileService();
-  final _adService = AdService();
   FortuneResult? _fortuneResult;
   bool _isLoading = false;
   DateTime _selectedMonth = DateTime.now();
 
-  @override
-  void initState() {
-    super.initState();
-    _adService.loadRewardedAd();
-  }
-
-  Future<void> _showAdAndGenerate() async {
+  Future<void> _checkCreditsAndGenerate() async {
     final profile = _profileService.currentProfile;
     if (profile?.hasCompleteProfile != true || !profile!.hasPalmImages) {
       return;
     }
 
-    _adService.resetAdWatchedStatus();
-
-    if (_adService.isRewardedAdReady) {
-      await _adService.showRewardedAd(
-        onAdWatched: () async {
-          _generateMonthlyFortune();
-        },
-        onAdClosed: () {
-          if (!_adService.wasAdWatched && mounted) {
-            _showAdRequiredDialog();
-          }
-        },
-      );
+    final creditService = context.read<CreditService>();
+    if (creditService.hasCredits) {
+      await creditService.useCredit();
+      _generateMonthlyFortune();
     } else {
-      await _adService.loadRewardedAd();
-      if (_adService.isRewardedAdReady) {
-        _showAdAndGenerate();
-      } else if (mounted) {
-        _showAdRequiredDialog();
+      final purchased = await showCreditPurchaseSheet(context);
+      if (purchased && mounted) {
+        final cs = context.read<CreditService>();
+        if (cs.hasCredits) {
+          await cs.useCredit();
+          _generateMonthlyFortune();
+        }
       }
     }
-  }
-
-  void _showAdRequiredDialog() {
-    final localizations = AppLocalizations.of(context)!;
-    showDialog(
-      context: context,
-      barrierDismissible: false,
-      builder: (context) => AlertDialog(
-        backgroundColor: AppColors.surface,
-        title: Row(
-          children: [
-            Icon(Icons.warning_amber_rounded,
-                color: AppColors.accent, size: 28),
-            const SizedBox(width: 10),
-            Text(localizations.adRequired,
-                style: const TextStyle(
-                    color: AppColors.textPrimary,
-                    fontWeight: FontWeight.bold)),
-          ],
-        ),
-        content: Text(localizations.monthlyFortuneAdRequired,
-            style: const TextStyle(color: AppColors.textSecondary)),
-        actions: [
-          TextButton(
-            onPressed: () {
-              Navigator.of(context).pop();
-              Navigator.of(context).pop();
-            },
-            child: Text(localizations.ok,
-                style: const TextStyle(color: AppColors.accent)),
-          ),
-        ],
-      ),
-    );
-    setState(() => _isLoading = false);
   }
 
   Future<void> _generateMonthlyFortune() async {
@@ -171,7 +123,7 @@ class _MonthlyFortuneScreenState extends State<MonthlyFortuneScreen> {
         elevation: 0,
         iconTheme: const IconThemeData(color: AppColors.textPrimary),
         actions: [
-          IconButton(icon: const Icon(Icons.refresh), tooltip: localizations.refresh, onPressed: _showAdAndGenerate),
+          IconButton(icon: const Icon(Icons.refresh), tooltip: localizations.refresh, onPressed: _checkCreditsAndGenerate),
         ],
       ),
       body: Container(
@@ -358,7 +310,6 @@ class _MonthlyFortuneScreenState extends State<MonthlyFortuneScreen> {
           _selectedMonth = month;
           _fortuneResult = null;
         });
-        _showAdAndGenerate();
       },
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
@@ -407,7 +358,6 @@ class _MonthlyFortuneScreenState extends State<MonthlyFortuneScreen> {
         _selectedMonth = DateTime(picked.year, picked.month);
         _fortuneResult = null;
       });
-      _showAdAndGenerate();
     }
   }
 
@@ -513,7 +463,7 @@ class _MonthlyFortuneScreenState extends State<MonthlyFortuneScreen> {
           SizedBox(
             width: double.infinity,
             child: ElevatedButton(
-              onPressed: _showAdAndGenerate,
+              onPressed: _checkCreditsAndGenerate,
               style: ElevatedButton.styleFrom(
                 backgroundColor: AppColors.accent,
                 foregroundColor: Colors.white,

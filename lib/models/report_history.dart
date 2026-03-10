@@ -8,7 +8,8 @@ enum ReportType {
   todayFortune,
   monthlyFortune,
   biorhythm,
-  tarot;
+  tarot,
+  faceReading;
 
   String get key => name;
 
@@ -28,6 +29,8 @@ enum ReportType {
         return '📊';
       case ReportType.tarot:
         return '🃏';
+      case ReportType.faceReading:
+        return '👤';
     }
   }
 

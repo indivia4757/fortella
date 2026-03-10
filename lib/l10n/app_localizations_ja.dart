@@ -1549,7 +1549,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get tabExplore => '占い';
 
   @override
-  String get tabMyReports => '記録';
+  String get tabMyReports => 'レポート';
 
   @override
   String get exploreTitle => '占いメニュー';
@@ -1687,5 +1687,92 @@ class AppLocalizationsJa extends AppLocalizations {
   @override
   String shareTarotTitle(String name, String date) {
     return '$nameさんのタロットリーディング（$date）';
+  }
+
+  @override
+  String get tabTarot => 'タロット';
+
+  @override
+  String get tabMy => 'マイ';
+
+  @override
+  String get quickAccess => 'クイックアクセス';
+
+  @override
+  String get reportTypeFace => '人相';
+
+  @override
+  String get faceReadingTitle => '人相占い';
+
+  @override
+  String get faceReadingDesc => 'AIが顔写真から運勢を分析します';
+
+  @override
+  String get analyzingFaceReading => '人相を分析中...';
+
+  @override
+  String get faceAdRequired => '広告を視聴すると人相占いをご利用いただけます。\nもう一度お試しください。';
+
+  @override
+  String shareFaceReadingTitle(String name, String date) {
+    return '$nameさんの人相占い ($date)';
+  }
+
+  @override
+  String get analyzeFaceReading => '人相を占う';
+
+  @override
+  String get lockedContent => 'このコンテンツはロックされています';
+
+  @override
+  String get unlockFullReport => 'フルレポートを見る';
+
+  @override
+  String get watchAdForSummary => '広告を見て要約を見る';
+
+  @override
+  String get curiosityHook => 'もっと詳しい分析が気になりますか？';
+
+  @override
+  String get settingsTitle => '設定';
+
+  @override
+  String get clearAllData => 'すべてのデータを消去';
+
+  @override
+  String get clearAllDataConfirm => '保存されたデータをすべて削除しますか？元に戻せません。';
+
+  @override
+  String get dataCleared => 'すべてのデータが消去されました';
+
+  @override
+  String get creditBalance => 'クレジット残高';
+
+  @override
+  String creditCount(int count) {
+    return '$count';
+  }
+
+  @override
+  String get creditNeeded => 'クレジットが必要です';
+
+  @override
+  String get creditNeededDesc => '分析1回にクレジット1つが必要です';
+
+  @override
+  String get creditPack5 => 'クレジット5つ';
+
+  @override
+  String get creditPack15 => 'クレジット15つ';
+
+  @override
+  String get creditPack30 => 'クレジット30つ';
+
+  @override
+  String get creditWatchAd => '広告を見て無料クレジットを獲得';
+
+  @override
+  String creditUsed(int remaining) {
+    return 'クレジット1つ使用（残り：$remaining）';
   }
 }

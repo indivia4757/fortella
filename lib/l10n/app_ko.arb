@@ -482,7 +482,7 @@
   "scoreNeedsAttention": "주의 필요",
   "viewOtherRecommendations": "다른 추천 보기",
   "tabExplore": "운세",
-  "tabMyReports": "기록",
+  "tabMyReports": "리포트",
   "exploreTitle": "운세 메뉴",
   "exploreAiAnalysis": "AI 운세",
   "exploreDailyInsights": "매일 운세",
@@ -534,6 +534,51 @@
     "placeholders": {
       "name": {"type": "String"},
       "date": {"type": "String"}
+    }
+  },
+
+  "tabTarot": "타로",
+  "tabMy": "MY",
+  "quickAccess": "바로가기",
+  "reportTypeFace": "관상",
+  "faceReadingTitle": "관상 분석",
+  "faceReadingDesc": "AI가 얼굴 사진으로 관상을 분석해드려요",
+  "analyzingFaceReading": "관상을 분석하고 있습니다...",
+  "faceAdRequired": "광고를 시청하면 관상 분석을 이용할 수 있습니다.\n다시 시도해 주세요.",
+  "shareFaceReadingTitle": "{name}님의 관상 분석 ({date})",
+  "@shareFaceReadingTitle": {
+    "placeholders": {
+      "name": {"type": "String"},
+      "date": {"type": "String"}
+    }
+  },
+  "analyzeFaceReading": "관상 분석하기",
+  "lockedContent": "이 내용은 잠겨 있습니다",
+  "unlockFullReport": "전체 리포트 보기",
+  "watchAdForSummary": "광고 보고 요약 보기",
+  "curiosityHook": "더 자세한 분석이 궁금하다면?",
+  "settingsTitle": "설정",
+  "clearAllData": "전체 데이터 삭제",
+  "clearAllDataConfirm": "모든 저장된 데이터를 삭제하시겠습니까? 되돌릴 수 없습니다.",
+  "dataCleared": "모든 데이터가 삭제되었습니다",
+
+  "creditBalance": "보유 크레딧",
+  "creditCount": "{count}개",
+  "@creditCount": {
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
+  "creditNeeded": "크레딧이 필요합니다",
+  "creditNeededDesc": "분석 1회에 크레딧 1개가 소모됩니다",
+  "creditPack5": "크레딧 5개",
+  "creditPack15": "크레딧 15개",
+  "creditPack30": "크레딧 30개",
+  "creditWatchAd": "광고 보고 무료 크레딧 받기",
+  "creditUsed": "크레딧 1개를 사용했습니다 (잔여: {remaining}개)",
+  "@creditUsed": {
+    "placeholders": {
+      "remaining": {"type": "int"}
     }
   }
 }

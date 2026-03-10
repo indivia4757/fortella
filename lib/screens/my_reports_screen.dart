@@ -9,6 +9,7 @@ import '../services/language_service.dart';
 import '../services/user_profile_service.dart';
 import '../utils/page_transitions.dart';
 import 'profile_screen.dart';
+import 'report_detail_screen.dart';
 
 class MyReportsScreen extends StatelessWidget {
   const MyReportsScreen({super.key});
@@ -282,6 +283,8 @@ class _ReportCard extends StatelessWidget {
         return l10n.reportTypeBiorhythm;
       case ReportType.tarot:
         return l10n.tarotReading;
+      case ReportType.faceReading:
+        return l10n.reportTypeFace;
     }
   }
 
@@ -331,9 +334,10 @@ class _ReportCard extends StatelessWidget {
         );
       },
       child: InkWell(
-        onTap: () {
-          // TODO: Phase D - navigate to report detail view
-        },
+        onTap: () => Navigator.push(
+          context,
+          SlideUpRoute(page: ReportDetailScreen(report: report)),
+        ),
         borderRadius: AppRadius.lgAll,
         child: Ink(
           padding: const EdgeInsets.all(AppSpacing.lg),

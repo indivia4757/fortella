@@ -1653,7 +1653,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tabExplore => 'Fortune';
 
   @override
-  String get tabMyReports => 'History';
+  String get tabMyReports => 'Reports';
 
   @override
   String get exploreTitle => 'Fortune Menu';
@@ -1799,5 +1799,94 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String shareTarotTitle(String name, String date) {
     return '$name\'s Tarot Reading ($date)';
+  }
+
+  @override
+  String get tabTarot => 'Tarot';
+
+  @override
+  String get tabMy => 'MY';
+
+  @override
+  String get quickAccess => 'Quick Access';
+
+  @override
+  String get reportTypeFace => 'Face Reading';
+
+  @override
+  String get faceReadingTitle => 'Face Reading';
+
+  @override
+  String get faceReadingDesc => 'AI reads your face for fortune insights';
+
+  @override
+  String get analyzingFaceReading => 'Analyzing face reading...';
+
+  @override
+  String get faceAdRequired =>
+      'Watch the ad to access face reading.\nPlease try again.';
+
+  @override
+  String shareFaceReadingTitle(String name, String date) {
+    return '$name\'s Face Reading ($date)';
+  }
+
+  @override
+  String get analyzeFaceReading => 'Analyze Face';
+
+  @override
+  String get lockedContent => 'This content is locked';
+
+  @override
+  String get unlockFullReport => 'Unlock Full Report';
+
+  @override
+  String get watchAdForSummary => 'Watch Ad for Summary';
+
+  @override
+  String get curiosityHook => 'Want to see the full analysis?';
+
+  @override
+  String get settingsTitle => 'Settings';
+
+  @override
+  String get clearAllData => 'Clear All Data';
+
+  @override
+  String get clearAllDataConfirm =>
+      'Delete all saved data? This cannot be undone.';
+
+  @override
+  String get dataCleared => 'All data cleared';
+
+  @override
+  String get creditBalance => 'Credit Balance';
+
+  @override
+  String creditCount(int count) {
+    return '$count';
+  }
+
+  @override
+  String get creditNeeded => 'Credits Required';
+
+  @override
+  String get creditNeededDesc => 'Each analysis costs 1 credit';
+
+  @override
+  String get creditPack5 => '5 Credits';
+
+  @override
+  String get creditPack15 => '15 Credits';
+
+  @override
+  String get creditPack30 => '30 Credits';
+
+  @override
+  String get creditWatchAd => 'Watch Ad for Free Credit';
+
+  @override
+  String creditUsed(int remaining) {
+    return '1 credit used ($remaining remaining)';
   }
 }

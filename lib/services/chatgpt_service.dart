@@ -21,6 +21,22 @@ class ChatGPTService {
   static String? get _accessToken =>
       Supabase.instance.client.auth.currentSession?.accessToken;
 
+  /// 인증 확보: 세션 갱신 → 없으면 익명 재로그인
+  static Future<void> _ensureAuthenticated() async {
+    final client = Supabase.instance.client;
+    // 1) 기존 세션이 있으면 갱신 시도
+    if (client.auth.currentSession != null) {
+      try {
+        await client.auth.refreshSession();
+        if (_accessToken != null) return;
+      } catch (_) {}
+    }
+    // 2) 세션이 없거나 갱신 실패 시 익명 재로그인
+    try {
+      await client.auth.signInAnonymously();
+    } catch (_) {}
+  }
+
   // ─── System Prompt ─────────────────────────────────────────────
 
   static const String _systemPromptKo = '''
@@ -390,13 +406,23 @@ Advice max 1 sentence per section.
   static Future<FortuneResult> analyzeSajuFortune({
     required UserProfile profile,
     required String language,
+    bool includePalmImages = false,
   }) async {
     if (!profile.hasCompleteProfile) {
       throw Exception('프로필 정보가 불완전합니다');
     }
 
-    final prompt = _getSajuPrompt(profile, language);
-    return await _callChatGPTStructured(prompt, [], language);
+    final prompt = _getSajuPrompt(profile, language, includePalm: includePalmImages);
+    final images = <String>[];
+    if (includePalmImages) {
+      if (profile.leftHandImage != null) {
+        images.add(await _imageToBase64(profile.leftHandImage!));
+      }
+      if (profile.rightHandImage != null) {
+        images.add(await _imageToBase64(profile.rightHandImage!));
+      }
+    }
+    return await _callChatGPTStructured(prompt, images, language);
   }
 
   static Future<FortuneResult> generateTarotReading({
@@ -407,6 +433,16 @@ Advice max 1 sentence per section.
   }) async {
     final prompt = _getTarotPrompt(profile, spread, language, question);
     return await _callChatGPTStructured(prompt, [], language);
+  }
+
+  static Future<FortuneResult> analyzeFaceReading({
+    required File faceImage,
+    UserProfile? profile,
+    required String language,
+  }) async {
+    final base64Image = await _imageToBase64(faceImage);
+    final prompt = _getFaceReadingPrompt(profile, language);
+    return await _callChatGPTStructured(prompt, [base64Image], language);
   }
 
   // ─── Free Tier Prompts ────────────────────────────────────────
@@ -821,7 +857,7 @@ Score each section 0-100. Respond in English. $_jsonFormatInstruction''';
 각 섹션을 0-100으로 점수화하세요. 한국어로 응답하세요. $_jsonFormatInstruction''';
   }
 
-  static String _getSajuPrompt(UserProfile profile, String language) {
+  static String _getSajuPrompt(UserProfile profile, String language, {bool includePalm = false}) {
     final profileBlock = _profileBlock(profile, language);
 
     if (language == 'en') {
@@ -835,7 +871,7 @@ Zodiac: ${profile.zodiacSignEnglish ?? 'Unknown'}
 Chinese Zodiac: ${profile.chineseZodiacEnglish ?? 'Unknown'}
 
 Create a comprehensive, premium-grade birth-profile insight report. This is a paid analysis — provide expert-level depth with specific Four Pillars reasoning.
-
+${includePalm ? '\n**Palm images are attached.** Cross-reference palm line features (life line, head line, heart line, fate line, mounts) with the Four Pillars analysis to provide deeper, multi-dimensional insight. Note where palm observations confirm or add nuance to the birth chart reading.\n' : ''}
 This is a paid premium analysis. Write primarily in accessible language with technical terms mixed in naturally for credibility. When technical terms appear, add a brief parenthetical explanation.
 
 **Required sections (9~10 sections):**
@@ -869,6 +905,7 @@ ${chineseNameLine}사주팔자: ${profile.fourPillars.isNotEmpty ? '${profile.fo
 띠: ${profile.chineseZodiac ?? '알 수 없음'}
 
 종합 출생 프로필 프리미엄 인사이트 리포트를 작성하세요.
+${includePalm ? '\n**손금 이미지가 첨부되어 있습니다.** 손금의 주요선(생명선, 두뇌선, 감정선, 운명선)과 구(丘)의 특징을 사주 분석과 교차 비교하여 더 깊은 다차원 인사이트를 제공하세요. 손금 관찰이 사주와 일치하거나 추가적 뉘앙스를 주는 부분을 명시하세요.\n' : ''}
 유료 분석입니다. 일상적이고 이해하기 쉬운 표현을 중심으로 서술하되, 전문 용어도 신뢰감을 위해 적절히 섞어주세요. 전문 용어 등장 시 괄호 안에 쉬운 설명을 병기하세요.
 
 **필수 섹션 (9~10개 섹션):**
@@ -1063,6 +1100,96 @@ Respond in $lang. $_jsonFormatInstruction''';
     return spreads[spread]?[langKey] ?? spreads[spread]?['en'] ?? spread;
   }
 
+  // ─── Face Reading Prompt ─────────────────────────────────────
+
+  static String _getFaceReadingPrompt(UserProfile? profile, String language) {
+    final lang = _languageName(language);
+    final profileBlock = profile != null && profile.hasCompleteProfile
+        ? _profileBlock(profile, language)
+        : '';
+
+    if (language == 'ko') {
+      return '''
+$profileBlock
+
+당신은 30년 이상 경력의 관상학 전문가입니다. 첨부된 얼굴 사진을 분석하여 관상 리딩을 제공하세요.
+
+**분석 영역 (5~6개 섹션):**
+1. 전체 인상 - 얼굴의 전체적인 균형, 형태, 첫인상이 주는 느낌
+2. 이마 & 눈썹 - 지적 능력, 사회적 지위, 초년운
+3. 눈 & 코 - 성격, 의지력, 중년운, 재물운
+4. 입 & 턱 - 건강운, 노년운, 대인관계, 리더십
+5. 귀 & 이마 라인 - 조상운, 복, 내면의 지혜
+6. 종합 운세 - 전체적인 운명의 흐름과 조언
+
+**각 섹션 구성:**
+- icon: 관련 아이콘 (mood, people, work, health, money, star 등)
+- title: 분석 영역명
+- summary: 핵심 관상 해석 2~3문장
+- detail: 5~8문장의 깊이 있는 관상 분석. 얼굴 특징과 운세의 연관성 설명
+- score: 해당 영역의 운세 점수 (0-100)
+- tags: 핵심 키워드 2~3개
+- sub_details: 세부 관찰 포인트 2~3개 (label: 특징명, value: 의미 해석)
+- advice: 실천 조언 1~2문장
+
+**overall_summary:** 전체 관상을 종합한 5~7문장
+**action_item:** 관상에 기반한 인생 조언 3~4문장
+**keywords:** 핵심 테마 키워드 5개
+**overall_score:** 전체 운세 점수 (0-100)
+
+한국어로 응답하세요. $_jsonFormatInstruction''';
+    }
+
+    if (language == 'ja') {
+      return '''
+$profileBlock
+
+あなたは30年以上の経験を持つ人相学の専門家です。添付された顔写真を分析して人相占いを提供してください。
+
+**分析領域（5〜6セクション）：**
+1. 全体の印象 - 顔全体のバランス、形、第一印象
+2. 額と眉 - 知性、社会的地位、初年運
+3. 目と鼻 - 性格、意志力、中年運、金運
+4. 口と顎 - 健康運、晩年運、対人関係
+5. 耳と額のライン - 先祖運、内面の知恵
+6. 総合運勢 - 全体的な運命の流れとアドバイス
+
+各セクションの構成はJSON形式で出力してください。
+日本語で回答してください。$_jsonFormatInstruction''';
+    }
+
+    // English (default, also used for zh, vi, hi)
+    return '''
+$profileBlock
+
+You are an expert physiognomist (face reader) with 30+ years of experience. Analyze the attached face photo and provide a face reading.
+
+**Analysis Sections (5-6 sections):**
+1. Overall Impression - facial balance, symmetry, first-impression energy
+2. Forehead & Brows - intellect, ambition, early life fortune
+3. Eyes & Nose - personality, willpower, mid-life fortune, wealth potential
+4. Mouth & Chin - health, late-life fortune, relationships, leadership
+5. Ears & Hairline - ancestral fortune, inner wisdom, resilience
+6. Overall Fortune - combined destiny reading and guidance
+
+**Each section structure:**
+- icon: relevant icon (mood, people, work, health, money, star, etc.)
+- title: Analysis area name
+- summary: 2-3 sentence core face reading interpretation
+- detail: 5-8 sentence deep face reading analysis connecting facial features to fortune
+- score: Fortune score for this area (0-100)
+- tags: 2-3 keywords
+- sub_details: 2-3 observation points (label: feature name, value: meaning)
+- advice: 1-2 sentence actionable advice
+
+**overall_summary:** 5-7 sentences synthesizing the full face reading
+**action_item:** 3-4 sentence life guidance based on face reading
+**keywords:** 5 core theme keywords
+**overall_score:** Overall fortune score (0-100)
+
+Respond in $lang. $_jsonFormatInstruction''';
+  }
+
   // ─── Helpers ───────────────────────────────────────────────────
 
   static String _profileBlock(UserProfile profile, String language) {
@@ -1166,9 +1293,14 @@ Respond in $lang. $_jsonFormatInstruction''';
 
     while (retryCount < maxRetries) {
       try {
-        final token = _accessToken;
+        var token = _accessToken;
         if (token == null) {
-          throw Exception('인증 토큰이 없습니다. 앱을 다시 시작해주세요.');
+          // 토큰이 없으면 자동 재인증 시도
+          await _ensureAuthenticated();
+          token = _accessToken;
+          if (token == null) {
+            throw Exception('인증 토큰이 없습니다. 앱을 다시 시작해주세요.');
+          }
         }
 
         final userContent = <Map<String, dynamic>>[
@@ -1205,7 +1337,7 @@ Respond in $lang. $_jsonFormatInstruction''';
           }),
         )
             .timeout(
-          const Duration(seconds: 120),
+          const Duration(seconds: 180),
           onTimeout: () {
             throw Exception('요청 시간이 초과되었습니다. 네트워크 연결을 확인해주세요.');
           },
@@ -1223,7 +1355,18 @@ Respond in $lang. $_jsonFormatInstruction''';
           }
           throw Exception('서버 응답에 결과가 없습니다.');
         } else if (response.statusCode == 401) {
-          throw Exception('인증에 실패했습니다. 앱을 다시 시작해주세요.');
+          final body = response.body;
+          // OpenAI API 키 오류와 Supabase 인증 오류 구분
+          if (body.contains('API key') || body.contains('OpenAI')) {
+            throw Exception('AI 서비스 연결에 문제가 있습니다. 잠시 후 다시 시도해주세요.');
+          }
+          // Supabase 토큰 만료 → 갱신 후 재시도
+          await _ensureAuthenticated();
+          retryCount++;
+          if (retryCount >= maxRetries) {
+            throw Exception('인증에 실패했습니다. 앱을 다시 시작해주세요.');
+          }
+          continue;
         } else if (response.statusCode >= 500) {
           throw Exception('서버 오류 (${response.statusCode})');
         } else {

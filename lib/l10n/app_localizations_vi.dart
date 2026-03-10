@@ -1652,7 +1652,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get tabExplore => 'Vận mệnh';
 
   @override
-  String get tabMyReports => 'Lịch sử';
+  String get tabMyReports => 'Báo cáo';
 
   @override
   String get exploreTitle => 'Menu Vận Mệnh';
@@ -1796,5 +1796,94 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String shareTarotTitle(String name, String date) {
     return 'Bài Tarot của $name ($date)';
+  }
+
+  @override
+  String get tabTarot => 'Tarot';
+
+  @override
+  String get tabMy => 'Của tôi';
+
+  @override
+  String get quickAccess => 'Truy cập nhanh';
+
+  @override
+  String get reportTypeFace => 'Nhân tướng';
+
+  @override
+  String get faceReadingTitle => 'Nhân Tướng Học';
+
+  @override
+  String get faceReadingDesc => 'AI phân tích khuôn mặt để đọc vận mệnh';
+
+  @override
+  String get analyzingFaceReading => 'Đang phân tích nhân tướng...';
+
+  @override
+  String get faceAdRequired =>
+      'Xem quảng cáo để sử dụng phân tích nhân tướng.\nVui lòng thử lại.';
+
+  @override
+  String shareFaceReadingTitle(String name, String date) {
+    return 'Nhân tướng của $name ($date)';
+  }
+
+  @override
+  String get analyzeFaceReading => 'Phân tích nhân tướng';
+
+  @override
+  String get lockedContent => 'Nội dung này đã bị khóa';
+
+  @override
+  String get unlockFullReport => 'Mở khóa báo cáo đầy đủ';
+
+  @override
+  String get watchAdForSummary => 'Xem quảng cáo để xem tóm tắt';
+
+  @override
+  String get curiosityHook => 'Bạn muốn xem phân tích đầy đủ?';
+
+  @override
+  String get settingsTitle => 'Cài đặt';
+
+  @override
+  String get clearAllData => 'Xóa tất cả dữ liệu';
+
+  @override
+  String get clearAllDataConfirm =>
+      'Xóa tất cả dữ liệu đã lưu? Không thể hoàn tác.';
+
+  @override
+  String get dataCleared => 'Đã xóa tất cả dữ liệu';
+
+  @override
+  String get creditBalance => 'Số dư tín dụng';
+
+  @override
+  String creditCount(int count) {
+    return '$count';
+  }
+
+  @override
+  String get creditNeeded => 'Cần tín dụng';
+
+  @override
+  String get creditNeededDesc => 'Mỗi lần phân tích cần 1 tín dụng';
+
+  @override
+  String get creditPack5 => '5 tín dụng';
+
+  @override
+  String get creditPack15 => '15 tín dụng';
+
+  @override
+  String get creditPack30 => '30 tín dụng';
+
+  @override
+  String get creditWatchAd => 'Xem quảng cáo nhận tín dụng miễn phí';
+
+  @override
+  String creditUsed(int remaining) {
+    return 'Đã dùng 1 tín dụng (còn lại: $remaining)';
   }
 }

@@ -1544,7 +1544,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get tabExplore => '运势';
 
   @override
-  String get tabMyReports => '记录';
+  String get tabMyReports => '报告';
 
   @override
   String get exploreTitle => '运势菜单';
@@ -1681,5 +1681,92 @@ class AppLocalizationsZh extends AppLocalizations {
   @override
   String shareTarotTitle(String name, String date) {
     return '$name的塔罗解读（$date）';
+  }
+
+  @override
+  String get tabTarot => '塔罗';
+
+  @override
+  String get tabMy => '我的';
+
+  @override
+  String get quickAccess => '快速入口';
+
+  @override
+  String get reportTypeFace => '面相';
+
+  @override
+  String get faceReadingTitle => '面相分析';
+
+  @override
+  String get faceReadingDesc => 'AI通过面部照片解读您的运势';
+
+  @override
+  String get analyzingFaceReading => '正在分析面相...';
+
+  @override
+  String get faceAdRequired => '观看广告后即可使用面相分析。\n请重试。';
+
+  @override
+  String shareFaceReadingTitle(String name, String date) {
+    return '$name的面相分析 ($date)';
+  }
+
+  @override
+  String get analyzeFaceReading => '分析面相';
+
+  @override
+  String get lockedContent => '此内容已锁定';
+
+  @override
+  String get unlockFullReport => '查看完整报告';
+
+  @override
+  String get watchAdForSummary => '观看广告查看摘要';
+
+  @override
+  String get curiosityHook => '想看完整分析吗？';
+
+  @override
+  String get settingsTitle => '设置';
+
+  @override
+  String get clearAllData => '清除所有数据';
+
+  @override
+  String get clearAllDataConfirm => '确定要删除所有保存的数据吗？此操作无法撤销。';
+
+  @override
+  String get dataCleared => '所有数据已清除';
+
+  @override
+  String get creditBalance => '积分余额';
+
+  @override
+  String creditCount(int count) {
+    return '$count';
+  }
+
+  @override
+  String get creditNeeded => '需要积分';
+
+  @override
+  String get creditNeededDesc => '每次分析需要1个积分';
+
+  @override
+  String get creditPack5 => '5个积分';
+
+  @override
+  String get creditPack15 => '15个积分';
+
+  @override
+  String get creditPack30 => '30个积分';
+
+  @override
+  String get creditWatchAd => '观看广告获取免费积分';
+
+  @override
+  String creditUsed(int remaining) {
+    return '已使用1个积分（剩余：$remaining）';
   }
 }

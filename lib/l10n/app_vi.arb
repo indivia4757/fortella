@@ -482,7 +482,7 @@
   "scoreNeedsAttention": "Cần Lưu Ý",
   "viewOtherRecommendations": "Xem gợi ý khác",
   "tabExplore": "Vận mệnh",
-  "tabMyReports": "Lịch sử",
+  "tabMyReports": "Báo cáo",
   "exploreTitle": "Menu Vận Mệnh",
   "exploreAiAnalysis": "Vận Mệnh AI",
   "exploreDailyInsights": "Vận Mệnh Hằng Ngày",
@@ -533,6 +533,49 @@
     "placeholders": {
       "name": {"type": "String"},
       "date": {"type": "String"}
+    }
+  },
+  "tabTarot": "Tarot",
+  "tabMy": "Của tôi",
+  "quickAccess": "Truy cập nhanh",
+  "reportTypeFace": "Nhân tướng",
+  "faceReadingTitle": "Nhân Tướng Học",
+  "faceReadingDesc": "AI phân tích khuôn mặt để đọc vận mệnh",
+  "analyzingFaceReading": "Đang phân tích nhân tướng...",
+  "faceAdRequired": "Xem quảng cáo để sử dụng phân tích nhân tướng.\nVui lòng thử lại.",
+  "shareFaceReadingTitle": "Nhân tướng của {name} ({date})",
+  "@shareFaceReadingTitle": {
+    "placeholders": {
+      "name": {"type": "String"},
+      "date": {"type": "String"}
+    }
+  },
+  "analyzeFaceReading": "Phân tích nhân tướng",
+  "lockedContent": "Nội dung này đã bị khóa",
+  "unlockFullReport": "Mở khóa báo cáo đầy đủ",
+  "watchAdForSummary": "Xem quảng cáo để xem tóm tắt",
+  "curiosityHook": "Bạn muốn xem phân tích đầy đủ?",
+  "settingsTitle": "Cài đặt",
+  "clearAllData": "Xóa tất cả dữ liệu",
+  "clearAllDataConfirm": "Xóa tất cả dữ liệu đã lưu? Không thể hoàn tác.",
+  "dataCleared": "Đã xóa tất cả dữ liệu",
+  "creditBalance": "Số dư tín dụng",
+  "creditCount": "{count}",
+  "@creditCount": {
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
+  "creditNeeded": "Cần tín dụng",
+  "creditNeededDesc": "Mỗi lần phân tích cần 1 tín dụng",
+  "creditPack5": "5 tín dụng",
+  "creditPack15": "15 tín dụng",
+  "creditPack30": "30 tín dụng",
+  "creditWatchAd": "Xem quảng cáo nhận tín dụng miễn phí",
+  "creditUsed": "Đã dùng 1 tín dụng (còn lại: {remaining})",
+  "@creditUsed": {
+    "placeholders": {
+      "remaining": {"type": "int"}
     }
   }
 }

@@ -482,7 +482,7 @@
   "scoreNeedsAttention": "需要注意",
   "viewOtherRecommendations": "查看其他推荐",
   "tabExplore": "运势",
-  "tabMyReports": "记录",
+  "tabMyReports": "报告",
   "exploreTitle": "运势菜单",
   "exploreAiAnalysis": "AI运势",
   "exploreDailyInsights": "每日运势",
@@ -537,6 +537,50 @@
     "placeholders": {
       "name": {"type": "String"},
       "date": {"type": "String"}
+    }
+  },
+  "tabTarot": "塔罗",
+  "tabMy": "我的",
+  "quickAccess": "快速入口",
+  "reportTypeFace": "面相",
+  "faceReadingTitle": "面相分析",
+  "faceReadingDesc": "AI通过面部照片解读您的运势",
+  "analyzingFaceReading": "正在分析面相...",
+  "faceAdRequired": "观看广告后即可使用面相分析。\n请重试。",
+  "shareFaceReadingTitle": "{name}的面相分析 ({date})",
+  "@shareFaceReadingTitle": {
+    "placeholders": {
+      "name": {"type": "String"},
+      "date": {"type": "String"}
+    }
+  },
+  "analyzeFaceReading": "分析面相",
+  "lockedContent": "此内容已锁定",
+  "unlockFullReport": "查看完整报告",
+  "watchAdForSummary": "观看广告查看摘要",
+  "curiosityHook": "想看完整分析吗？",
+  "settingsTitle": "设置",
+  "clearAllData": "清除所有数据",
+  "clearAllDataConfirm": "确定要删除所有保存的数据吗？此操作无法撤销。",
+  "dataCleared": "所有数据已清除",
+
+  "creditBalance": "积分余额",
+  "creditCount": "{count}",
+  "@creditCount": {
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
+  "creditNeeded": "需要积分",
+  "creditNeededDesc": "每次分析需要1个积分",
+  "creditPack5": "5个积分",
+  "creditPack15": "15个积分",
+  "creditPack30": "30个积分",
+  "creditWatchAd": "观看广告获取免费积分",
+  "creditUsed": "已使用1个积分（剩余：{remaining}）",
+  "@creditUsed": {
+    "placeholders": {
+      "remaining": {"type": "int"}
     }
   }
 }

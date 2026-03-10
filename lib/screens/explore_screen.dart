@@ -9,11 +9,11 @@ import '../services/feature_usage_service.dart';
 import '../services/user_profile_service.dart';
 import '../utils/page_transitions.dart';
 import 'hand_insight_screen.dart';
+import 'face_reading_screen.dart';
 import 'couple_compatibility_screen.dart';
-import 'saju_fortune_screen.dart';
 import 'today_fortune_screen.dart';
+import 'saju_fortune_screen.dart';
 import 'monthly_fortune_screen.dart';
-import 'biorhythm_screen.dart';
 
 class ExploreScreen extends StatelessWidget {
   const ExploreScreen({super.key});
@@ -73,6 +73,41 @@ class ExploreScreen extends StatelessWidget {
                     ),
                     const SizedBox(height: 10),
                     _FeatureCard(
+                      type: ReportType.faceReading,
+                      title: l10n.faceReadingTitle,
+                      subtitle: l10n.faceReadingDesc,
+                      icon: Icons.face,
+                      page: const FaceReadingScreen(),
+                    ),
+                    const SizedBox(height: 10),
+                    _FeatureCard(
+                      type: ReportType.todayFortune,
+                      title: l10n.todayFortune,
+                      subtitle: l10n.todayFortuneDescription,
+                      icon: Icons.wb_sunny_outlined,
+                      page: const TodayFortuneScreen(),
+                      requiresProfile: true,
+                    ),
+                  ]),
+                ),
+              ),
+              // ── Tier 2: 보조 수익 ──
+              SliverToBoxAdapter(
+                child: Padding(
+                  padding: EdgeInsets.fromLTRB(
+                    AppResponsive.horizontalPadding(context), 24,
+                    AppResponsive.horizontalPadding(context), 8,
+                  ),
+                  child: _buildSectionLabel(l10n.relationshipInsightsTitle),
+                ),
+              ),
+              SliverPadding(
+                padding: EdgeInsets.symmetric(
+                  horizontal: AppResponsive.horizontalPadding(context),
+                ),
+                sliver: SliverList(
+                  delegate: SliverChildListDelegate([
+                    _FeatureCard(
                       type: ReportType.coupleCompatibility,
                       title: l10n.coupleCompatibility,
                       subtitle: l10n.coupleCompatibilityDescription,
@@ -84,20 +119,21 @@ class ExploreScreen extends StatelessWidget {
                       type: ReportType.saju,
                       title: l10n.sajuFortune,
                       subtitle: l10n.sajuFortuneDescription,
-                      icon: Icons.auto_awesome,
+                      icon: Icons.auto_graph,
                       page: const SajuFortuneScreen(),
                       requiresProfile: true,
                     ),
                   ]),
                 ),
               ),
+              // ── Tier 3: 리텐션 ──
               SliverToBoxAdapter(
                 child: Padding(
                   padding: EdgeInsets.fromLTRB(
                     AppResponsive.horizontalPadding(context), 24,
                     AppResponsive.horizontalPadding(context), 8,
                   ),
-                  child: _buildSectionLabel(l10n.exploreDailyInsights),
+                  child: _buildSectionLabel(l10n.dailyInsightsTitle),
                 ),
               ),
               SliverPadding(
@@ -107,29 +143,11 @@ class ExploreScreen extends StatelessWidget {
                 sliver: SliverList(
                   delegate: SliverChildListDelegate([
                     _FeatureCard(
-                      type: ReportType.todayFortune,
-                      title: l10n.todayFortune,
-                      subtitle: l10n.todayFortuneDescription,
-                      icon: Icons.wb_sunny_outlined,
-                      page: const TodayFortuneScreen(),
-                      requiresProfile: true,
-                    ),
-                    const SizedBox(height: 10),
-                    _FeatureCard(
                       type: ReportType.monthlyFortune,
                       title: l10n.monthlyFortune,
                       subtitle: l10n.monthlyFortuneDescription,
                       icon: Icons.calendar_month,
                       page: const MonthlyFortuneScreen(),
-                      requiresProfile: true,
-                    ),
-                    const SizedBox(height: 10),
-                    _FeatureCard(
-                      type: ReportType.biorhythm,
-                      title: l10n.biorhythm,
-                      subtitle: l10n.biorhythmDescription,
-                      icon: Icons.show_chart,
-                      page: const BiorhythmScreen(),
                       requiresProfile: true,
                     ),
                     const SizedBox(height: 24),

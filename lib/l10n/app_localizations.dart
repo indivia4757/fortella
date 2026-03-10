@@ -3007,7 +3007,7 @@ abstract class AppLocalizations {
   /// No description provided for @tabMyReports.
   ///
   /// In en, this message translates to:
-  /// **'History'**
+  /// **'Reports'**
   String get tabMyReports;
 
   /// No description provided for @exploreTitle.
@@ -3279,6 +3279,168 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{name}\'s Tarot Reading ({date})'**
   String shareTarotTitle(String name, String date);
+
+  /// No description provided for @tabTarot.
+  ///
+  /// In en, this message translates to:
+  /// **'Tarot'**
+  String get tabTarot;
+
+  /// No description provided for @tabMy.
+  ///
+  /// In en, this message translates to:
+  /// **'MY'**
+  String get tabMy;
+
+  /// No description provided for @quickAccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick Access'**
+  String get quickAccess;
+
+  /// No description provided for @reportTypeFace.
+  ///
+  /// In en, this message translates to:
+  /// **'Face Reading'**
+  String get reportTypeFace;
+
+  /// No description provided for @faceReadingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Face Reading'**
+  String get faceReadingTitle;
+
+  /// No description provided for @faceReadingDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'AI reads your face for fortune insights'**
+  String get faceReadingDesc;
+
+  /// No description provided for @analyzingFaceReading.
+  ///
+  /// In en, this message translates to:
+  /// **'Analyzing face reading...'**
+  String get analyzingFaceReading;
+
+  /// No description provided for @faceAdRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Watch the ad to access face reading.\nPlease try again.'**
+  String get faceAdRequired;
+
+  /// No description provided for @shareFaceReadingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}\'s Face Reading ({date})'**
+  String shareFaceReadingTitle(String name, String date);
+
+  /// No description provided for @analyzeFaceReading.
+  ///
+  /// In en, this message translates to:
+  /// **'Analyze Face'**
+  String get analyzeFaceReading;
+
+  /// No description provided for @lockedContent.
+  ///
+  /// In en, this message translates to:
+  /// **'This content is locked'**
+  String get lockedContent;
+
+  /// No description provided for @unlockFullReport.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock Full Report'**
+  String get unlockFullReport;
+
+  /// No description provided for @watchAdForSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Watch Ad for Summary'**
+  String get watchAdForSummary;
+
+  /// No description provided for @curiosityHook.
+  ///
+  /// In en, this message translates to:
+  /// **'Want to see the full analysis?'**
+  String get curiosityHook;
+
+  /// No description provided for @settingsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get settingsTitle;
+
+  /// No description provided for @clearAllData.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear All Data'**
+  String get clearAllData;
+
+  /// No description provided for @clearAllDataConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete all saved data? This cannot be undone.'**
+  String get clearAllDataConfirm;
+
+  /// No description provided for @dataCleared.
+  ///
+  /// In en, this message translates to:
+  /// **'All data cleared'**
+  String get dataCleared;
+
+  /// No description provided for @creditBalance.
+  ///
+  /// In en, this message translates to:
+  /// **'Credit Balance'**
+  String get creditBalance;
+
+  /// No description provided for @creditCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count}'**
+  String creditCount(int count);
+
+  /// No description provided for @creditNeeded.
+  ///
+  /// In en, this message translates to:
+  /// **'Credits Required'**
+  String get creditNeeded;
+
+  /// No description provided for @creditNeededDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Each analysis costs 1 credit'**
+  String get creditNeededDesc;
+
+  /// No description provided for @creditPack5.
+  ///
+  /// In en, this message translates to:
+  /// **'5 Credits'**
+  String get creditPack5;
+
+  /// No description provided for @creditPack15.
+  ///
+  /// In en, this message translates to:
+  /// **'15 Credits'**
+  String get creditPack15;
+
+  /// No description provided for @creditPack30.
+  ///
+  /// In en, this message translates to:
+  /// **'30 Credits'**
+  String get creditPack30;
+
+  /// No description provided for @creditWatchAd.
+  ///
+  /// In en, this message translates to:
+  /// **'Watch Ad for Free Credit'**
+  String get creditWatchAd;
+
+  /// No description provided for @creditUsed.
+  ///
+  /// In en, this message translates to:
+  /// **'1 credit used ({remaining} remaining)'**
+  String creditUsed(int remaining);
 }
 
 class _AppLocalizationsDelegate
