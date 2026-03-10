@@ -12,22 +12,22 @@ class AppLocalizationsZh extends AppLocalizations {
   String get appTitle => 'Fortella';
 
   @override
-  String get palmReading => '看手相';
+  String get palmReading => '手相分析';
 
   @override
-  String get faceReading => '看面相';
+  String get faceReading => '面部分析结果';
 
   @override
-  String get palmInstruction => '请拍摄左手、右手或双手照片';
+  String get palmInstruction => '拍摄手掌，AI为您解读命运';
 
   @override
   String get faceInstruction => '请拍摄或选择面部照片';
 
   @override
-  String get aiAnalysisDescription => 'AI分析您的照片\n为您提供专属运势';
+  String get aiAnalysisDescription => 'AI为您分析运势\n生成专属报告';
 
   @override
-  String get palmAnalysisDescription => '拍摄一只手即可分析\n拍摄双手可获得更准确的运势';
+  String get palmAnalysisDescription => '拍摄一只手即可分析\n双手可提升准确度';
 
   @override
   String get leftHand => '左手';
@@ -36,10 +36,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get rightHand => '右手';
 
   @override
-  String get leftHandDescription => '先天运势';
+  String get leftHandDescription => '基础倾向';
 
   @override
-  String get rightHandDescription => '后天运势';
+  String get rightHandDescription => '当前倾向';
 
   @override
   String get leftHandDetail => '天生性格和能力';
@@ -63,10 +63,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get selectAgain => '重新选择';
 
   @override
-  String get analyzeFortune => '运势分析';
+  String get analyzeFortune => '查看运势';
 
   @override
-  String get comprehensivePalmAnalysis => '综合手相分析';
+  String get comprehensivePalmAnalysis => '手相分析结果';
 
   @override
   String get leftHandAnalysis => '左手手相分析';
@@ -84,41 +84,41 @@ class AppLocalizationsZh extends AppLocalizations {
   String get ok => '确定';
 
   @override
-  String imageSelectionError(String error) {
+  String imageSelectionError(Object error) {
     return '图片选择错误：$error';
   }
 
   @override
-  String fortuneAnalysisError(String error) {
-    return '运势分析错误：$error';
+  String fortuneAnalysisError(Object error) {
+    return '分析错误：$error';
   }
 
   @override
-  String get comprehensivePalmResult => '综合手相分析结果';
+  String get comprehensivePalmResult => '手相分析结果';
 
   @override
-  String get leftHandResult => '左手手相分析结果';
+  String get leftHandResult => '左手手相分析';
 
   @override
-  String get rightHandResult => '右手手相分析结果';
+  String get rightHandResult => '右手手相分析';
 
   @override
   String get faceReadingResult => '面相分析结果';
 
   @override
-  String get aiFortuneDescription => 'AI为您解读运势';
+  String get aiFortuneDescription => 'AI为您揭示专属运势';
 
   @override
-  String get fortuneCheckDescription => '通过手相或面相\n查看您的专属运势';
+  String get fortuneCheckDescription => '拍摄手掌照片\n查看您的运势';
 
   @override
-  String get leftHandLabel => '左手（先天运势）';
+  String get leftHandLabel => '左手（基础倾向）';
 
   @override
-  String get rightHandLabel => '右手（后天运势）';
+  String get rightHandLabel => '右手（当前倾向）';
 
   @override
-  String get analyzeComprehensivePalm => '综合手相分析';
+  String get analyzeComprehensivePalm => '手相综合分析';
 
   @override
   String get analyzeLeftHand => '左手手相分析';
@@ -127,7 +127,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get analyzeRightHand => '右手手相分析';
 
   @override
-  String get analysisInProgress => 'AI正在分析照片...';
+  String get analysisInProgress => '正在分析您的运势...';
 
   @override
   String get copyResult => '复制结果';
@@ -139,34 +139,34 @@ class AppLocalizationsZh extends AppLocalizations {
   String get copiedToClipboard => '已复制到剪贴板';
 
   @override
-  String get shareTitle => 'Fortella - AI运势分析结果';
+  String get shareTitle => 'Fortella - 运势结果';
 
   @override
-  String get coupleCompatibility => '情侣配对';
+  String get coupleCompatibility => '缘分分析';
 
   @override
-  String get coupleCompatibilityDescription => '通过两人的照片查看配对度';
+  String get coupleCompatibilityDescription => 'AI为两人分析缘分与合拍度';
 
   @override
-  String get coupleCompatibilityAnalysis => '情侣配对分析';
+  String get coupleCompatibilityAnalysis => '缘分分析结果';
 
   @override
-  String get faceCompatibilityDescription => '上传两人的面部照片\nAI将为您分析配对度';
+  String get faceCompatibilityDescription => '上传两人面部照片\n分析缘分';
 
   @override
-  String get palmCompatibilityDescription => '上传两人的手相照片\nAI将通过手相为您分析配对度';
+  String get palmCompatibilityDescription => '上传两人手掌照片\n分析缘分';
 
   @override
   String get analysisMethodSelection => '选择分析方式';
 
   @override
-  String get faceCompatibility => '面相配对';
+  String get faceCompatibility => '面相缘分';
 
   @override
   String get faceAnalysis => '面相分析';
 
   @override
-  String get palmCompatibility => '手相配对';
+  String get palmCompatibility => '手相缘分';
 
   @override
   String get palmAnalysis => '手相分析';
@@ -184,26 +184,26 @@ class AppLocalizationsZh extends AppLocalizations {
   String get gallery => '相册';
 
   @override
-  String get analyzeCompatibility => '分析配对度';
+  String get analyzeCompatibility => '分析缘分';
 
   @override
-  String get analyzePalmCompatibility => '分析手相配对度';
+  String get analyzePalmCompatibility => '分析手相缘分';
 
   @override
-  String get analyzingCompatibility => '正在分析配对度...';
+  String get analyzingCompatibility => '正在分析缘分...';
 
   @override
-  String get analyzingPalmCompatibility => '正在分析手相配对度...';
+  String get analyzingPalmCompatibility => '正在分析手相缘分...';
 
   @override
-  String get compatibilityAnalysisResult => '配对度分析结果';
+  String get compatibilityAnalysisResult => '缘分分析结果';
 
   @override
-  String get palmCompatibilityAnalysisResult => '手相配对度分析结果';
+  String get palmCompatibilityAnalysisResult => '手相缘分结果';
 
   @override
-  String compatibilityAnalysisError(String error) {
-    return '配对度分析错误：$error';
+  String compatibilityAnalysisError(Object error) {
+    return '缘分分析错误：$error';
   }
 
   @override
@@ -228,7 +228,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get reportSubmitted => '举报已成功提交';
 
   @override
-  String reportError(String error) {
+  String reportError(Object error) {
     return '举报提交失败：$error';
   }
 
@@ -254,12 +254,12 @@ class AppLocalizationsZh extends AppLocalizations {
   String get adLoadingWaitMessage => '正在加载广告。请稍后再试。';
 
   @override
-  String copyFailed(String error) {
+  String copyFailed(Object error) {
     return '复制失败：$error';
   }
 
   @override
-  String shareFailed(String error) {
+  String shareFailed(Object error) {
     return '分享失败：$error';
   }
 
@@ -335,7 +335,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get birthTimeLabel => '出生时间';
 
   @override
-  String get fortuneInfo => '运势信息';
+  String get fortuneInfo => '运势档案';
 
   @override
   String get zodiacSign => '星座';
@@ -402,10 +402,10 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get sajuFortune => '四柱运势';
+  String get sajuFortune => '四柱分析';
 
   @override
-  String get sajuFortuneDescription => '根据生辰八字分析四柱';
+  String get sajuFortuneDescription => '从出生数据解读天生命运';
 
   @override
   String get biorhythm => '生物节律';
@@ -417,13 +417,13 @@ class AppLocalizationsZh extends AppLocalizations {
   String get monthlyFortune => '本月运势';
 
   @override
-  String get biorhythmDescription => '身体、情绪、智力节律分析';
+  String get biorhythmDescription => '身体·心灵·头脑状态检测';
 
   @override
-  String get todayFortuneDescription => '今天的运势';
+  String get todayFortuneDescription => '今天等待着您的能量与运势';
 
   @override
-  String get monthlyFortuneDescription => '本月整体运势';
+  String get monthlyFortuneDescription => '本月主要趋势与幸运时机';
 
   @override
   String get adRequired => '需要观看广告';
@@ -443,37 +443,46 @@ class AppLocalizationsZh extends AppLocalizations {
   String get monthlyFortuneAdRequired => '请观看广告以查看本月运势。';
 
   @override
+  String get palmAdRequired => '请观看广告以使用手相分析。\n请重试。';
+
+  @override
+  String get sajuAdRequired => '请观看广告以使用四柱分析。\n请重试。';
+
+  @override
+  String get compatibilityAdRequired => '请观看广告以使用缘分分析。\n请重试。';
+
+  @override
   String get analyzing => '分析中';
 
   @override
   String get calculatingBiorhythm => '正在计算生物节律...';
 
   @override
-  String get generatingTodayFortune => 'AI正在分析您的手相和四柱\n生成今日运势...';
+  String get generatingTodayFortune => '根据您的资料\n正在生成今日运势...';
 
   @override
-  String get generatingMonthlyFortune => 'AI正在分析您的手相和四柱\n生成本月运势...';
+  String get generatingMonthlyFortune => '根据您的资料\n正在生成月度运势...';
 
   @override
-  String get analyzeBiorhythm => '分析生物节律';
+  String get analyzeBiorhythm => '查看生物节律';
 
   @override
-  String get generateTodayFortune => '生成今日运势';
+  String get generateTodayFortune => '查看今日运势';
 
   @override
-  String get generateMonthlyFortune => '生成本月运势';
+  String get generateMonthlyFortune => '查看本月运势';
 
   @override
-  String get biorhythmAnalysisDescription => '根据您的出生日期\n分析身体、情绪和智力节律。';
+  String get biorhythmAnalysisDescription => '根据出生日期\n分析身体·心灵·头脑节律。';
 
   @override
-  String get todayFortuneAnalysisDescription => 'AI根据您的手相和四柱信息\n分析今日运势。';
+  String get todayFortuneAnalysisDescription => 'AI根据您的资料\n为您生成今日运势。';
 
   @override
-  String get monthlyFortuneAnalysisDescription => 'AI根据您的手相和四柱信息\n分析本月运势。';
+  String get monthlyFortuneAnalysisDescription => 'AI根据您的资料\n为您生成月度运势。';
 
   @override
-  String get profileRequired => '需要设置个人资料';
+  String get profileRequired => '需要完善资料';
 
   @override
   String get palmImageRequired => '需要手相图片';
@@ -485,7 +494,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String palmImageRequiredMessage(Object feature) {
-    return '请上传手相照片\n以查看$feature。';
+    return '请上传手掌照片\n以查看$feature。';
   }
 
   @override
@@ -564,13 +573,22 @@ class AppLocalizationsZh extends AppLocalizations {
   String get fortuneResult => '运势结果';
 
   @override
-  String get fortuneDisclaimer => '* 此运势是AI根据手相分析和四柱信息生成的，仅供参考。';
+  String get fortuneDisclaimer => '* 此结果仅供娱乐和自我参考。';
 
   @override
   String get share => '分享';
 
   @override
   String get refresh => '刷新';
+
+  @override
+  String get send => '发送';
+
+  @override
+  String get close => '关闭';
+
+  @override
+  String get profile => '资料';
 
   @override
   String get viewFortune => '查看运势';
@@ -603,13 +621,13 @@ class AppLocalizationsZh extends AppLocalizations {
   String get chineseZodiacLabel => '生肖';
 
   @override
-  String get dailyFortune => '每日运势';
+  String get dailyFortune => '今日运势';
 
   @override
   String get analysisInterrupted => '分析中断';
 
   @override
-  String get analysisInterruptedMessage => '正在分析手相。\n您确定要停止并退出吗？';
+  String get analysisInterruptedMessage => '正在分析您的运势。\n确定要停止并退出吗？';
 
   @override
   String get continueAnalysis => '继续分析';
@@ -618,7 +636,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get stopAndExit => '停止并退出';
 
   @override
-  String estimatedTime(String seconds) {
+  String estimatedTime(Object seconds) {
     return '预计时间：约 $seconds 秒';
   }
 
@@ -626,13 +644,13 @@ class AppLocalizationsZh extends AppLocalizations {
   String get almostDone => '即将完成...';
 
   @override
-  String get couplePalmCompatibilityAnalysis => '情侣手相配对分析';
+  String get couplePalmCompatibilityAnalysis => '手相缘分分析';
 
   @override
-  String get adSkippedCompatibilityMessage => '需要观看广告才能进行配对分析。请再次点击按钮。';
+  String get adSkippedCompatibilityMessage => '需要观看广告才能生成分析。请再次点击按钮。';
 
   @override
-  String get adLoadingCompatibilityMessage => '正在加载广告。请稍后再试配对分析。';
+  String get adLoadingCompatibilityMessage => '正在加载广告。请稍后再试分析。';
 
   @override
   String get biorhythmAllHigh => '所有节奏都达到顶峰！是做出重要决定或开始新挑战的完美时机。';
@@ -653,51 +671,49 @@ class AppLocalizationsZh extends AppLocalizations {
   String get biorhythmStable => '今天状态平稳。保持日常活动并寻找平衡。';
 
   @override
-  String profileInfoTitle(String name) {
+  String profileInfoTitle(Object name) {
     return '$name的信息';
   }
 
   @override
-  String get sajuAnalysisTitle => '八字运势分析';
+  String get sajuAnalysisTitle => '四柱分析';
 
   @override
-  String get sajuAnalysisDescription =>
-      'AI根据您的出生日期和时间详细分析您的八字和运势。\n输入中文名字包含五行分析。';
+  String get sajuAnalysisDescription => '基于出生日期与时间\n生成四柱八字分析结果。\n填写中文名可加入五行分析。';
 
   @override
-  String get sajuProfileRequiredMessage =>
-      '要查看八字运势，请先在个人资料中输入您的姓名、出生日期、出生时间和性别。';
+  String get sajuProfileRequiredMessage => '请先完善资料\n以查看四柱分析。';
 
   @override
-  String get viewSajuFortune => '查看八字运势';
+  String get viewSajuFortune => '查看四柱分析';
 
   @override
-  String get analyzingSaju => '正在分析八字...';
+  String get analyzingSaju => '正在生成四柱分析...';
 
   @override
-  String get sajuResultTitle => '八字运势分析结果';
+  String get sajuResultTitle => '四柱分析结果';
 
   @override
-  String get adSkippedSajuMessage => '您没有观看广告。请观看完广告以查看八字分析。';
+  String get adSkippedSajuMessage => '请观看完广告以查看四柱分析。';
 
   @override
-  String fortuneGenerationError(String error) {
+  String fortuneGenerationError(Object error) {
     return '生成运势时出错：$error';
   }
 
   @override
-  String get shareSajuTitle => '我的八字运势';
+  String get shareSajuTitle => '我的四柱分析结果';
 
   @override
-  String get shareAppFooter => '- 由 Fortella AI 运势应用生成';
+  String get shareAppFooter => '- Fortella 运势结果';
 
   @override
-  String shareTodayFortuneTitle(String name, String date) {
+  String shareTodayFortuneTitle(Object date, Object name) {
     return '$name的今日运势 ($date)';
   }
 
   @override
-  String shareMonthlyFortuneTitle(String name, String month) {
+  String shareMonthlyFortuneTitle(Object month, Object name) {
     return '$name的$month运势';
   }
 
@@ -705,19 +721,22 @@ class AppLocalizationsZh extends AppLocalizations {
   String get myProfile => '我的资料';
 
   @override
+  String get partnerProfile => '对方资料';
+
+  @override
   String get profileRequiredTitle => '需要个人资料信息';
 
   @override
-  String get destinyMatch => '命中注定';
+  String get destinyMatch => '缘分匹配';
 
   @override
-  String get findDestinyMatch => '寻找命中注定的人';
+  String get findDestinyMatch => '寻找缘分';
 
   @override
   String get chatList => '聊天列表';
 
   @override
-  String get searchingDestiny => '正在寻找您的命中注定...';
+  String get searchingDestiny => '正在寻找有缘人...';
 
   @override
   String get noMatchesFound => '未找到匹配';
@@ -735,7 +754,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get goBack => '返回';
 
   @override
-  String get compatibilityAnalysis => '配对分析';
+  String get compatibilityAnalysis => '缘分结果';
 
   @override
   String get matchRequest => '配对请求';
@@ -761,18 +780,18 @@ class AppLocalizationsZh extends AppLocalizations {
   String get chineseZodiacCompatibility => '生肖';
 
   @override
-  String get sajuCompatibility => '八字';
+  String get sajuCompatibility => '四柱';
 
   @override
   String get ageCompatibility => '年龄';
 
   @override
   String compatibilityAnalysisFor(Object name) {
-    return '与$name的配对分析';
+    return '与$name的缘分分析';
   }
 
   @override
-  String get sajuBasedCompatibility => '基于八字的详细配对信息';
+  String get sajuBasedCompatibility => '四柱缘分分析';
 
   @override
   String get totalAdvice => '综合建议';
@@ -781,7 +800,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get perfectMatch => '天作之合';
 
   @override
-  String get goodMatch => '良好姻缘';
+  String get goodMatch => '高契合';
 
   @override
   String get averageMatch => '普通';
@@ -817,7 +836,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get cannotAnalyze => '无法分析';
 
   @override
-  String get sajuFourPillars => '八字（四柱）';
+  String get sajuFourPillars => '四柱八字分析';
 
   @override
   String get dayPillar => '日柱';
@@ -844,13 +863,13 @@ class AppLocalizationsZh extends AppLocalizations {
   String get childDestiny => '子女运';
 
   @override
-  String get zodiacCompatibilityTitle => '星座配对';
+  String get zodiacCompatibilityTitle => '星座缘分';
 
   @override
-  String get chineseZodiacCompatibilityTitle => '生肖配对';
+  String get chineseZodiacCompatibilityTitle => '生肖缘分';
 
   @override
-  String get ageCompatibilityTitle => '年龄配对';
+  String get ageCompatibilityTitle => '年龄分析';
 
   @override
   String get heavenlyStem => '天干';
@@ -859,7 +878,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get earthlyBranch => '地支';
 
   @override
-  String get analyzingSajuInfo => '正在分析八字信息...';
+  String get analyzingSajuInfo => '正在分析出生档案信息...';
 
   @override
   String get loadingDetailInfo => '正在加载详细信息...';
@@ -868,10 +887,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get gradeDescriptionPerfect => '命中注定的相遇！你们完美互补。';
 
   @override
-  String get gradeDescriptionGood => '良好的配对。你们有很多契合之处。';
+  String get gradeDescriptionGood => '契合度高。你们有很多匹配之处。';
 
   @override
-  String get gradeDescriptionAverage => '普通配对。通过努力可以建立良好关系。';
+  String get gradeDescriptionAverage => '契合度一般。通过努力可以建立良好关系。';
 
   @override
   String get gradeDescriptionChallenge => '有挑战的组合。需要努力互相理解。';
@@ -883,10 +902,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get advicePerfect => '天作之合！你们像拼图一样完美互补。有很多自然契合的地方，可以保持舒适的关系。请珍惜这段缘分！';
 
   @override
-  String get adviceGood => '你们的配对很好。可以发挥彼此的优点，弥补缺点。敞开心扉沟通可以加深关系。';
+  String get adviceGood => '你们的契合度较高。发挥彼此优点，沟通会加深关系。';
 
   @override
-  String get adviceAverage => '虽然是普通配对，但关系是通过努力建立的。认可和尊重差异可以创造美好的关系。沟通和体贴是关键。';
+  String get adviceAverage => '契合度一般。认可和尊重差异能建立更好的关系。';
 
   @override
   String get adviceChallenge => '有挑战的组合，但并非不可能。需要理解和接受差异。通过对话解决冲突，感恩小事。';
@@ -898,7 +917,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get bornYear => '年出生';
 
   @override
-  String get findDestinyMatchDescription => '寻找与您契合的对象';
+  String get findDestinyMatchDescription => '寻找与您有缘的人';
 
   @override
   String get chatListDescription => '与匹配的对象聊天';
@@ -979,7 +998,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get elementUnknown => '未知';
 
   @override
-  String get relationSameElement => '相同元素 (最佳配对)';
+  String get relationSameElement => '相同元素 (高契合)';
 
   @override
   String get relationCompatible => '相生关系';
@@ -1014,45 +1033,45 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get zodiacDescNoInfo => '星座信息不足，无法进行准确分析。';
+  String get zodiacDescNoInfo => '星座信息不足，无法准确分析。';
 
   @override
   String get noInfo => '无信息';
 
   @override
-  String get chineseZodiacRelationSamhap => '三合 - 最佳配对';
+  String get chineseZodiacRelationSamhap => '高对齐';
 
   @override
-  String get chineseZodiacRelationYukhap => '六合 - 良好配对';
+  String get chineseZodiacRelationYukhap => '稳定对齐';
 
   @override
-  String get chineseZodiacRelationSangchung => '相冲 - 需要注意';
+  String get chineseZodiacRelationSangchung => '可能紧张';
 
   @override
-  String get chineseZodiacRelationNormal => '普通关系';
+  String get chineseZodiacRelationNormal => '中性对齐';
 
   @override
   String chineseZodiacDescSamhap(Object zodiacA, Object zodiacB) {
-    return '$zodiacA和$zodiacB是三合关系 - 最佳配对！你们的气场完美融合，产生巨大协同效应。在一起可以成就任何事情。';
+    return '$zodiacA和$zodiacB呈现较高的对齐模式，你们更容易形成协同。';
   }
 
   @override
   String chineseZodiacDescYukhap(Object zodiacA, Object zodiacB) {
-    return '$zodiacA和$zodiacB是六合关系 - 非常好的配对。你们天生相互吸引，很容易亲近。';
+    return '$zodiacA和$zodiacB呈现稳定的对齐模式，更容易拉近距离。';
   }
 
   @override
   String chineseZodiacDescSangchung(Object zodiacA, Object zodiacB) {
-    return '$zodiacA和$zodiacB是相冲关系，可能会有冲突。不同的气质可能导致分歧，但理解和体谅可以克服。';
+    return '$zodiacA和$zodiacB可能存在差异倾向，但通过理解与体谅可以协调。';
   }
 
   @override
   String chineseZodiacDescNormal(Object zodiacA, Object zodiacB) {
-    return '$zodiacA和$zodiacB既不特别好也不特别差。通过共同努力，可以建立良好的关系。';
+    return '$zodiacA和$zodiacB呈现中性对齐模式，关系可在努力中逐步发展。';
   }
 
   @override
-  String get chineseZodiacDescNoInfo => '生肖信息不足，无法进行准确分析。';
+  String get chineseZodiacDescNoInfo => '生肖信息不足，无法准确分析。';
 
   @override
   String get ageRelationPeers => '同龄 (最佳)';
@@ -1095,19 +1114,19 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get sajuDescExcellent => '八字配对非常好！特别是日柱相合，是天生一对。你们的气场和谐，能建立幸福的家庭。';
+  String get sajuDescExcellent => '四柱缘分很好。气场和谐，关系更稳定。';
 
   @override
-  String get sajuDescGood => '八字配对较好。很多方面都很契合，努力可以维持良好关系。';
+  String get sajuDescGood => '四柱缘分较好。努力可以维持良好关系。';
 
   @override
-  String get sajuDescAverage => '八字配对一般。有契合也有不合的地方，认可差异和体谅对方很重要。';
+  String get sajuDescAverage => '四柱缘分一般。认可差异很重要。';
 
   @override
-  String get sajuDescChallenging => '八字组合有挑战性。但八字只是参考，爱和努力可以克服一切。';
+  String get sajuDescChallenging => '四柱组合有挑战。但命理只是参考，爱和努力可以克服一切。';
 
   @override
-  String get sajuDescNoInfo => '八字信息不足，无法进行准确分析。';
+  String get sajuDescNoInfo => '四柱信息不足，无法准确分析。';
 
   @override
   String get pillarDayImportance => '日柱代表本质和配偶运 - 最重要的柱。';
@@ -1116,10 +1135,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get pillarYearImportance => '年柱代表祖先运和童年环境。';
 
   @override
-  String get pillarMonthImportance => '月柱代表父母运和青年运势。';
+  String get pillarMonthImportance => '月柱代表成长环境与青年阶段。';
 
   @override
-  String get pillarHourImportance => '时柱代表子女运和晚年运势。';
+  String get pillarHourImportance => '时柱代表后期生活阶段。';
 
   @override
   String pillarDescExcellent(Object importance, Object pillar) {
@@ -1230,4 +1249,437 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get acceptedNotifications => '接受通知';
+
+  @override
+  String get tabHome => '首页';
+
+  @override
+  String get tabReadings => '运势';
+
+  @override
+  String get tabMatching => '配对';
+
+  @override
+  String get tabChat => '聊天';
+
+  @override
+  String get tabProfile => '资料';
+
+  @override
+  String get readingsHubTitle => '运势菜单';
+
+  @override
+  String get readingsSectionTitle => '分析菜单';
+
+  @override
+  String get dailyInsightsTitle => '每日运势';
+
+  @override
+  String get relationshipInsightsTitle => '缘分';
+
+  @override
+  String get connectSectionTitle => '缘分';
+
+  @override
+  String get homeGreetingTitle => '你好';
+
+  @override
+  String get homeGreetingSubtitle => '查看今日运势。';
+
+  @override
+  String get startInsight => '查看运势';
+
+  @override
+  String get noActiveChats => '暂无进行中的聊天';
+
+  @override
+  String get chatStartPrompt => '开始对话吧';
+
+  @override
+  String get chatInputHint => '输入消息...';
+
+  @override
+  String get handInsightTitle => '手相分析';
+
+  @override
+  String get handInsightSubtitle => '拍摄手掌，AI为您解读掌纹。';
+
+  @override
+  String get handInsightCaptureTitle => '拍摄手部照片';
+
+  @override
+  String get handInsightCaptureHint => '请在光线充足处清晰拍摄手掌。';
+
+  @override
+  String get handInsightSideTitle => '选择手部方向';
+
+  @override
+  String get handInsightAnalyze => '分析手相';
+
+  @override
+  String get handInsightResultTitle => '手相分析报告';
+
+  @override
+  String get handInsightEducationNote => '基于可见手部结构的教育叠加，不做未来预测。';
+
+  @override
+  String get handInsightSummaryTitle => '摘要';
+
+  @override
+  String get handInsightExploreTitle => '线路探索';
+
+  @override
+  String get handInsightDetailTitle => '线路详情';
+
+  @override
+  String get lineCardAnatomyTitle => '解剖学';
+
+  @override
+  String get lineCardHistoryTitle => '历史与文化';
+
+  @override
+  String get lineCardPracticeTitle => '反思练习';
+
+  @override
+  String get summaryCard1Title => '观察重点';
+
+  @override
+  String get summaryCard1Body => '先观察手掌形状、皮肤纹理和主要折痕，再看细节。';
+
+  @override
+  String get summaryCard2Title => '线条差异';
+
+  @override
+  String get summaryCard2Body => '线条深浅与断续属自然变化，也受动作与习惯影响。';
+
+  @override
+  String get summaryCard3Title => '语境提醒';
+
+  @override
+  String get summaryCard3Body => '不同地区与时代的解释不同，把它当作故事更合适。';
+
+  @override
+  String get summaryCard4Title => '自我反思';
+
+  @override
+  String get summaryCard4Body => '用叠加引导你关注习惯、压力与沟通方式。';
+
+  @override
+  String get summaryCard5Title => '护理意识';
+
+  @override
+  String get summaryCard5Body => '如有不适或疼痛，请优先护理并咨询专业人士。';
+
+  @override
+  String get lineLifeTitle => '生命线';
+
+  @override
+  String get lineLifeSummary => '拇指附近的弧线，常被作为生命力的象征。';
+
+  @override
+  String get lifeAnatomyBody => '由拇指活动与握持形成的自然屈曲折痕。';
+
+  @override
+  String get lifeHistoryBody => '许多传统将其视为生命力象征，现代更多视为故事隐喻。';
+
+  @override
+  String get lifePracticeBody => '想想休息、运动与日常节律如何影响你的精力。';
+
+  @override
+  String get lineHeadTitle => '智慧线';
+
+  @override
+  String get lineHeadSummary => '横贯掌心的线条，被用于描述思考方式。';
+
+  @override
+  String get headAnatomyBody => '掌心反复屈曲时形成的主要折痕之一。';
+
+  @override
+  String get headHistoryBody => '经典文本常把它与专注与思维联系起来。';
+
+  @override
+  String get headPracticeBody => '回顾你的学习方式与需要结构化的地方。';
+
+  @override
+  String get lineHeartTitle => '感情线';
+
+  @override
+  String get lineHeartSummary => '手指下方的上部线条，常被联想到情感表达。';
+
+  @override
+  String get heartAnatomyBody => '由手指屈曲与掌心张力形成的折痕。';
+
+  @override
+  String get heartHistoryBody => '在多种文化中作为共情与关系的象征。';
+
+  @override
+  String get heartPracticeBody => '思考近期关系中的情绪表达与边界。';
+
+  @override
+  String get lineFateTitle => '命运线';
+
+  @override
+  String get lineFateSummary => '从掌心下方向上延伸的竖线，被视作方向感象征。';
+
+  @override
+  String get fateAnatomyBody => '并非人人清晰可见，属于自然差异。';
+
+  @override
+  String get fateHistoryBody => '有传统把它与工作/目标联系，也有文化不强调。';
+
+  @override
+  String get fatePracticeBody => '检查你的长期项目节奏与目标设定。';
+
+  @override
+  String get lineSunTitle => '太阳线';
+
+  @override
+  String get lineSunSummary => '无名指下方竖线，常与表达与创造联系。';
+
+  @override
+  String get sunAnatomyBody => '手指活动可能在此形成细小折痕。';
+
+  @override
+  String get sunHistoryBody => '旧文献中常被视为认可或成就的象征。';
+
+  @override
+  String get sunPracticeBody => '记录让你更有表达欲与自信的时刻。';
+
+  @override
+  String get lineHealthTitle => '健康线';
+
+  @override
+  String get lineHealthSummary => '靠近小指的斜线，需要谨慎解读。';
+
+  @override
+  String get healthAnatomyBody => '与手掌压力和肌肉紧张相关的折痕。';
+
+  @override
+  String get healthHistoryBody => '部分传统将其与身心状态关联，但不作医学判断。';
+
+  @override
+  String get healthPracticeBody => '留意睡眠、水分与压力管理。';
+
+  @override
+  String get lineMarriageTitle => '婚姻线';
+
+  @override
+  String get lineMarriageSummary => '小指下方掌缘的短线。';
+
+  @override
+  String get marriageAnatomyBody => '掌缘皮肤折叠形成的小折痕。';
+
+  @override
+  String get marriageHistoryBody => '传统中与伴侣关系有关，现代多作象征。';
+
+  @override
+  String get marriagePracticeBody => '整理自己对沟通与承诺的期待。';
+
+  @override
+  String get lineTravelTitle => '旅行线';
+
+  @override
+  String get lineTravelSummary => '掌心外侧下方的短线。';
+
+  @override
+  String get travelAnatomyBody => '手腕旋转与掌心拉伸产生的折痕。';
+
+  @override
+  String get travelHistoryBody => '民俗常将其与移动与变化联系。';
+
+  @override
+  String get travelPracticeBody => '思考新环境带来的能量变化与恢复方式。';
+
+  @override
+  String get lineIntuitionTitle => '直觉线';
+
+  @override
+  String get lineIntuitionSummary => '掌外侧弧线附近的线条，与敏感度相关联。';
+
+  @override
+  String get intuitionAnatomyBody => '常见于手部姿势习惯形成的细痕。';
+
+  @override
+  String get intuitionHistoryBody => '在部分文化中作为直觉的隐喻。';
+
+  @override
+  String get intuitionPracticeBody => '记录直觉并用事实校验。';
+
+  @override
+  String get handInsightTapHint => '点击线路或下方标签查看详情。';
+
+  @override
+  String get insightHeroTitle => '您的专属运势';
+
+  @override
+  String get insightHeroDescription => 'AI根据个人资料与手相图像为您解读运势。';
+
+  @override
+  String handInsightAnalysisError(Object error) {
+    return '手相分析错误：$error';
+  }
+
+  @override
+  String get overviewTitle => '综合概述';
+
+  @override
+  String get scoreExcellent => '非常好';
+
+  @override
+  String get scoreVeryGood => '很好';
+
+  @override
+  String get scoreGood => '良好';
+
+  @override
+  String get scoreFair => '一般';
+
+  @override
+  String get scoreNeedsAttention => '需要注意';
+
+  @override
+  String get viewOtherRecommendations => '查看其他推荐';
+
+  @override
+  String get tabExplore => '运势';
+
+  @override
+  String get tabMyReports => '记录';
+
+  @override
+  String get exploreTitle => '运势菜单';
+
+  @override
+  String get exploreAiAnalysis => 'AI运势';
+
+  @override
+  String get exploreDailyInsights => '每日运势';
+
+  @override
+  String get myReportsTitle => '我的记录';
+
+  @override
+  String get myReportsEmpty => '暂无保存的结果';
+
+  @override
+  String get myReportsEmptyHint => '运势分析结果将自动保存在这里';
+
+  @override
+  String get myReportsViewAll => '查看全部';
+
+  @override
+  String get myReportsRecent => '最近结果';
+
+  @override
+  String get myReportsDelete => '删除';
+
+  @override
+  String get myReportsDeleteConfirm => '确定删除此结果吗？';
+
+  @override
+  String get myReportsDeleteDone => '结果已删除';
+
+  @override
+  String get myReportsClearAll => '全部删除';
+
+  @override
+  String get myReportsClearConfirm => '确定删除所有结果吗？';
+
+  @override
+  String get myReportsSettings => '设置';
+
+  @override
+  String get reportTypePalm => '手相';
+
+  @override
+  String get reportTypeCouple => '缘分';
+
+  @override
+  String get reportTypeSaju => '四柱';
+
+  @override
+  String get reportTypeToday => '今日运势';
+
+  @override
+  String get reportTypeMonthly => '月度运势';
+
+  @override
+  String get reportTypeBiorhythm => '生物节律';
+
+  @override
+  String get featureNew => 'NEW';
+
+  @override
+  String get exploreStartAnalysis => '查看运势';
+
+  @override
+  String get onboardingTitle1 => 'AI运势解读';
+
+  @override
+  String get onboardingDesc1 => '从四柱到手相和生物节律\nAI为您解读命运';
+
+  @override
+  String get onboardingTitle2 => '每日专属运势';
+
+  @override
+  String get onboardingDesc2 => '设置资料后\n即可获得每日专属运势';
+
+  @override
+  String get onboardingTitle3 => '立即开始';
+
+  @override
+  String get onboardingDesc3 => '免费查看运势\n保存您的结果';
+
+  @override
+  String get onboardingSetupProfile => '设置个人资料';
+
+  @override
+  String get onboardingSkip => '以后再说';
+
+  @override
+  String get onboardingNext => '下一步';
+
+  @override
+  String get tarotReading => '塔罗牌';
+
+  @override
+  String get tarotDescription => '通过AI抽取的塔罗牌，为您传递此刻最需要的信息';
+
+  @override
+  String get tarotInstruction => '选择牌阵，心中想着您的问题';
+
+  @override
+  String get selectSpread => '选择牌阵';
+
+  @override
+  String get threeCardSpread => '三张牌（过去·现在·未来）';
+
+  @override
+  String get fiveCardSpread => '五张牌（深度分析）';
+
+  @override
+  String get celticCrossSpread => '凯尔特十字（10张综合解读）';
+
+  @override
+  String get tarotQuestion => '问题（选填）';
+
+  @override
+  String get tarotQuestionHint => '输入您的问题（选填）';
+
+  @override
+  String get startTarotReading => '抽牌';
+
+  @override
+  String get generatingTarot => '正在解读您的塔罗牌...';
+
+  @override
+  String get tarotAdRequired => '观看短视频后\n即可解锁塔罗解读';
+
+  @override
+  String get tarotDisclaimer => 'AI塔罗仅供娱乐与自我反思，\n不替代专业咨询';
+
+  @override
+  String shareTarotTitle(String name, String date) {
+    return '$name的塔罗解读（$date）';
+  }
 }

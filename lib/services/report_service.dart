@@ -8,14 +8,23 @@ class ReportService {
   // Supabase 클라이언트 초기화
   static Future<void> initialize() async {
     try {
-      if (_supabase == null) {
-        await Supabase.initialize(
-          url: SupabaseConfig.url,
-          anonKey: SupabaseConfig.anonKey,
-        );
+      if (_supabase != null) return;
+
+      // 이미 앱에서 Supabase가 초기화된 경우 클라이언트 재사용
+      try {
         _supabase = Supabase.instance.client;
-        print('Supabase initialized successfully');
+        print('Supabase client reused');
+        return;
+      } catch (_) {
+        // 초기화되지 않은 경우 아래에서 새로 초기화
       }
+
+      await Supabase.initialize(
+        url: SupabaseConfig.url,
+        anonKey: SupabaseConfig.anonKey,
+      );
+      _supabase = Supabase.instance.client;
+      print('Supabase initialized successfully');
     } catch (e) {
       print('Failed to initialize Supabase: $e');
       // 초기화 실패해도 앱이 크래시되지 않도록 처리

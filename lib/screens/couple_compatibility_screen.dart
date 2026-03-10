@@ -11,7 +11,14 @@ import '../services/ad_service.dart';
 import '../services/report_service.dart';
 import '../services/user_profile_service.dart';
 import '../config/app_colors.dart';
+import '../config/app_theme.dart';
 import '../l10n/app_localizations.dart';
+import '../widgets/common_states.dart';
+import '../models/fortune_result.dart';
+import '../models/report_history.dart';
+import '../services/report_history_service.dart';
+import '../services/feature_usage_service.dart';
+import '../widgets/fortune_result_view.dart';
 
 class CoupleCompatibilityScreen extends StatefulWidget {
   const CoupleCompatibilityScreen({super.key});
@@ -27,7 +34,7 @@ class _CoupleCompatibilityScreenState extends State<CoupleCompatibilityScreen> {
   File? _person2LeftHand;
   File? _person2RightHand;
 
-  String? _compatibilityResult;
+  FortuneResult? _compatibilityResult;
   bool _isLoading = false;
   final ScrollController _scrollController = ScrollController();
   final AdService _adService = AdService();
@@ -35,13 +42,12 @@ class _CoupleCompatibilityScreenState extends State<CoupleCompatibilityScreen> {
   @override
   void initState() {
     super.initState();
-    _adService.loadInterstitialAd();
+    _adService.loadRewardedAd();
   }
 
   @override
   void dispose() {
     _scrollController.dispose();
-    _adService.dispose();
     super.dispose();
   }
 
@@ -50,7 +56,7 @@ class _CoupleCompatibilityScreenState extends State<CoupleCompatibilityScreen> {
       if (_scrollController.hasClients) {
         _scrollController.animateTo(
           _scrollController.position.maxScrollExtent,
-          duration: const Duration(milliseconds: 500),
+          duration: AppDurations.slow,
           curve: Curves.easeInOut,
         );
       }
@@ -62,7 +68,7 @@ class _CoupleCompatibilityScreenState extends State<CoupleCompatibilityScreen> {
     return Container(
       decoration: BoxDecoration(
         color: AppColors.cardBackground,
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: AppRadius.mdAll,
         border: Border.all(color: AppColors.cardBorder),
       ),
       child: Padding(
@@ -84,7 +90,7 @@ class _CoupleCompatibilityScreenState extends State<CoupleCompatibilityScreen> {
                 height: 80,
                 decoration: BoxDecoration(
                   color: AppColors.cardBackground,
-                  borderRadius: BorderRadius.circular(8),
+                  borderRadius: AppRadius.smAll,
                   border: Border.all(
                     color: AppColors.cardBorder,
                     style: BorderStyle.solid,
@@ -105,13 +111,17 @@ class _CoupleCompatibilityScreenState extends State<CoupleCompatibilityScreen> {
                 width: double.infinity,
                 height: 80,
                 decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(8),
+                  borderRadius: AppRadius.smAll,
                 ),
-                child: ClipRRect(
-                  borderRadius: BorderRadius.circular(8),
-                  child: Image.file(
-                    image,
-                    fit: BoxFit.cover,
+                child: Semantics(
+                  label: title,
+                  image: true,
+                  child: ClipRRect(
+                    borderRadius: AppRadius.smAll,
+                    child: Image.file(
+                      image,
+                      fit: BoxFit.cover,
+                    ),
                   ),
                 ),
               ),
@@ -209,7 +219,7 @@ class _CoupleCompatibilityScreenState extends State<CoupleCompatibilityScreen> {
         return AlertDialog(
           backgroundColor: AppColors.surface,
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(20),
+            borderRadius: AppRadius.xlAll,
           ),
           titlePadding: const EdgeInsets.fromLTRB(24, 20, 24, 16),
           title: Text(
@@ -272,7 +282,7 @@ class _CoupleCompatibilityScreenState extends State<CoupleCompatibilityScreen> {
                 padding: const EdgeInsets.all(8),
                 decoration: BoxDecoration(
                   color: AppColors.accent.withValues(alpha: 0.1),
-                  borderRadius: BorderRadius.circular(8),
+                  borderRadius: AppRadius.smAll,
                 ),
                 child: Icon(
                   icon,
@@ -341,8 +351,8 @@ class _CoupleCompatibilityScreenState extends State<CoupleCompatibilityScreen> {
     final localizations = AppLocalizations.of(context)!;
     _adService.resetAdWatchedStatus();
     
-    if (_adService.isInterstitialAdReady) {
-      await _adService.showInterstitialAd(
+    if (_adService.isRewardedAdReady) {
+      await _adService.showRewardedAd(
         onAdWatched: () async {
           print(localizations.adWatchedAutoAnalysis);
           await analysisFunction();
@@ -358,7 +368,7 @@ class _CoupleCompatibilityScreenState extends State<CoupleCompatibilityScreen> {
       print(localizations.adLoadingWaitMessage);
       _showAdLoadingMessage();
       // 광고 다시 로드 시도
-      _adService.loadInterstitialAd();
+      _adService.loadRewardedAd();
     }
   }
 
@@ -413,10 +423,10 @@ class _CoupleCompatibilityScreenState extends State<CoupleCompatibilityScreen> {
       final currentLanguage = languageService.currentLocale.languageCode;
 
       // 손금 분석 - 각자 양손 종합 분석
-      final person1LeftBase64 = _person1LeftHand != null ? ImageService.convertToBase64(_person1LeftHand!) : null;
-      final person1RightBase64 = _person1RightHand != null ? ImageService.convertToBase64(_person1RightHand!) : null;
-      final person2LeftBase64 = _person2LeftHand != null ? ImageService.convertToBase64(_person2LeftHand!) : null;
-      final person2RightBase64 = _person2RightHand != null ? ImageService.convertToBase64(_person2RightHand!) : null;
+      final person1LeftBase64 = _person1LeftHand != null ? await ImageService.convertToBase64(_person1LeftHand!) : null;
+      final person1RightBase64 = _person1RightHand != null ? await ImageService.convertToBase64(_person1RightHand!) : null;
+      final person2LeftBase64 = _person2LeftHand != null ? await ImageService.convertToBase64(_person2LeftHand!) : null;
+      final person2RightBase64 = _person2RightHand != null ? await ImageService.convertToBase64(_person2RightHand!) : null;
 
       final result = await ChatGPTService.analyzeCoupleFullHandCompatibility(
         person1LeftHand: person1LeftBase64,
@@ -430,9 +440,9 @@ class _CoupleCompatibilityScreenState extends State<CoupleCompatibilityScreen> {
         _compatibilityResult = result;
         _isLoading = false;
       });
-      
+      _saveReport(result);
       // 분석 완료 후 즉시 새로운 광고 로드
-      _adService.loadInterstitialAd();
+      _adService.loadRewardedAd();
     } catch (e) {
       setState(() {
         _isLoading = false;
@@ -441,58 +451,21 @@ class _CoupleCompatibilityScreenState extends State<CoupleCompatibilityScreen> {
       _showErrorDialog(localizations.compatibilityAnalysisError(e.toString()));
       
       // 오류 발생 시에도 새로운 광고 로드
-      _adService.loadInterstitialAd();
+      _adService.loadRewardedAd();
     }
   }
 
+  void _saveReport(FortuneResult result) {
+    context.read<ReportHistoryService>().save(
+          type: ReportType.coupleCompatibility,
+          result: result,
+        );
+    context.read<FeatureUsageService>().recordUsage(ReportType.coupleCompatibility);
+  }
+
   void _showErrorDialog(String message) {
-    final localizations = AppLocalizations.of(context)!;
-    showDialog(
-      context: context,
-      barrierDismissible: true,
-      builder: (context) => AlertDialog(
-        backgroundColor: AppColors.surface,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(20),
-        ),
-        title: Text(
-          localizations.error,
-          style: const TextStyle(
-            color: AppColors.textPrimary,
-            fontSize: 16,
-            fontWeight: FontWeight.bold,
-          ),
-        ),
-        content: Text(
-          message,
-          style: const TextStyle(
-            color: AppColors.textSecondary,
-            fontSize: 15,
-          ),
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context),
-            style: TextButton.styleFrom(
-              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
-              backgroundColor: AppColors.accent.withValues(alpha: 0.1),
-              side: BorderSide(color: AppColors.accent, width: 1),
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(10),
-              ),
-            ),
-            child: Text(
-              localizations.ok,
-              style: const TextStyle(
-                color: AppColors.accent,
-                fontSize: 15,
-                fontWeight: FontWeight.bold,
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
+    final l10n = AppLocalizations.of(context)!;
+    showAppErrorDialog(context, title: l10n.error, message: message, buttonText: l10n.ok);
   }
 
   @override
@@ -507,7 +480,7 @@ class _CoupleCompatibilityScreenState extends State<CoupleCompatibilityScreen> {
             fontWeight: FontWeight.bold,
           ),
         ),
-        backgroundColor: AppColors.surface,
+        backgroundColor: Colors.transparent,
         elevation: 0,
         iconTheme: const IconThemeData(color: AppColors.primary),
       ),
@@ -552,7 +525,7 @@ class _CoupleCompatibilityScreenState extends State<CoupleCompatibilityScreen> {
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
         color: AppColors.cardBackground,
-        borderRadius: BorderRadius.circular(15),
+        borderRadius: AppRadius.lgAll,
         border: Border.all(color: AppColors.cardBorder),
       ),
       child: Column(
@@ -606,7 +579,7 @@ class _CoupleCompatibilityScreenState extends State<CoupleCompatibilityScreen> {
               padding: const EdgeInsets.all(16),
               decoration: BoxDecoration(
                 color: AppColors.cardBackground,
-                borderRadius: BorderRadius.circular(15),
+                borderRadius: AppRadius.lgAll,
                 border: Border.all(color: AppColors.cardBorder),
               ),
               child: Column(
@@ -654,7 +627,7 @@ class _CoupleCompatibilityScreenState extends State<CoupleCompatibilityScreen> {
               padding: const EdgeInsets.all(16),
               decoration: BoxDecoration(
                 color: AppColors.cardBackground,
-                borderRadius: BorderRadius.circular(15),
+                borderRadius: AppRadius.lgAll,
                 border: Border.all(color: AppColors.cardBorder),
               ),
               child: Column(
@@ -705,7 +678,7 @@ class _CoupleCompatibilityScreenState extends State<CoupleCompatibilityScreen> {
   Widget _buildSmallButton(String text, IconData icon, VoidCallback onTap) {
     return SizedBox(
       width: double.infinity,
-      height: 35,
+      height: AppSizes.minTapTarget,
       child: ElevatedButton.icon(
         onPressed: onTap,
         icon: Icon(icon, size: 16),
@@ -714,7 +687,7 @@ class _CoupleCompatibilityScreenState extends State<CoupleCompatibilityScreen> {
           backgroundColor: AppColors.accent,
           foregroundColor: AppColors.textOnPrimary,
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(8),
+            borderRadius: AppRadius.smAll,
           ),
         ),
       ),
@@ -729,7 +702,7 @@ class _CoupleCompatibilityScreenState extends State<CoupleCompatibilityScreen> {
         gradient: const LinearGradient(
           colors: [AppColors.primary, Color(0xFFE74C3C)],
         ),
-        borderRadius: BorderRadius.circular(15),
+        borderRadius: AppRadius.lgAll,
         boxShadow: [
           BoxShadow(
             color: AppColors.primary.withValues(alpha: 0.3),
@@ -741,7 +714,7 @@ class _CoupleCompatibilityScreenState extends State<CoupleCompatibilityScreen> {
       child: Material(
         color: Colors.transparent,
         child: InkWell(
-          borderRadius: BorderRadius.circular(15),
+          borderRadius: AppRadius.lgAll,
           onTap: _analyzeCompatibility,
           child: Row(
             mainAxisAlignment: MainAxisAlignment.center,
@@ -770,151 +743,83 @@ class _CoupleCompatibilityScreenState extends State<CoupleCompatibilityScreen> {
   }
 
   Widget _buildLoadingWidget() {
-    return Container(
-      padding: const EdgeInsets.all(30),
-      decoration: BoxDecoration(
-        color: AppColors.cardBackground,
-        borderRadius: BorderRadius.circular(15),
-      ),
-      child: Column(
-        children: [
-          const CircularProgressIndicator(
-            valueColor: AlwaysStoppedAnimation<Color>(AppColors.accent),
-          ),
-          const SizedBox(height: 20),
-          Consumer<LanguageService>(
-            builder: (context, languageService, child) {
-              final localizations = AppLocalizations.of(context)!;
-              return Text(
-                localizations.analyzingPalmCompatibility,
-                style: const TextStyle(
-                  color: AppColors.textPrimary,
-                  fontSize: 16,
-                ),
-              );
-            },
-          ),
-        ],
-      ),
-    );
+    final localizations = AppLocalizations.of(context)!;
+    return AppLoadingWidget(message: localizations.analyzingPalmCompatibility);
   }
 
   Widget _buildCompatibilityResult() {
-    return Container(
-      width: double.infinity,
-      padding: const EdgeInsets.all(20),
-      decoration: BoxDecoration(
-        color: AppColors.cardBackground,
-        borderRadius: BorderRadius.circular(15),
-        border: Border.all(color: AppColors.cardBorder),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              const Icon(
-                Icons.favorite,
-                color: AppColors.accent,
-                size: 24,
-              ),
-              const SizedBox(width: 10),
-              Consumer<LanguageService>(
-                builder: (context, languageService, child) {
-                  final localizations = AppLocalizations.of(context)!;
-                  return Text(
-                    localizations.palmCompatibilityAnalysisResult,
-                    style: const TextStyle(
-                      color: AppColors.textPrimary,
-                      fontSize: 20,
-                      fontWeight: FontWeight.bold,
-                    ),
-                  );
-                },
-              ),
-            ],
-          ),
-          const SizedBox(height: 15),
-          Text(
-            _compatibilityResult!,
-            style: const TextStyle(
-              color: AppColors.textPrimary,
-              fontSize: 16,
-              height: 1.6,
-            ),
-          ),
-          const SizedBox(height: 20),
-          // 복사/공유/신고 버튼 행
-          Row(
-            children: [
-              Expanded(
-                child: ElevatedButton.icon(
-                  onPressed: () => _copyResult(),
-                  icon: const Icon(Icons.copy, size: 18),
-                  label: Consumer<LanguageService>(
-                    builder: (context, languageService, child) {
-                      final localizations = AppLocalizations.of(context)!;
-                      return Text(localizations.copyResult);
-                    },
-                  ),
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: AppColors.surfaceLight,
-                    foregroundColor: AppColors.textOnPrimary,
-                    padding: const EdgeInsets.symmetric(vertical: 12),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(8),
-                    ),
-                  ),
+    return Column(
+      children: [
+        FortuneResultView(
+          result: _compatibilityResult!,
+          onShare: _shareResult,
+        ),
+        const SizedBox(height: 16),
+        Row(
+          children: [
+            Expanded(
+              child: ElevatedButton.icon(
+                onPressed: () => _copyResult(),
+                icon: const Icon(Icons.copy, size: 18),
+                label: Consumer<LanguageService>(
+                  builder: (context, languageService, child) {
+                    return Text(AppLocalizations.of(context)!.copyResult);
+                  },
                 ),
-              ),
-              const SizedBox(width: 10),
-              Expanded(
-                child: ElevatedButton.icon(
-                  onPressed: () => _shareResult(),
-                  icon: const Icon(Icons.share, size: 18),
-                  label: Consumer<LanguageService>(
-                    builder: (context, languageService, child) {
-                      final localizations = AppLocalizations.of(context)!;
-                      return Text(localizations.shareResult);
-                    },
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: AppColors.surfaceLight,
+                  foregroundColor: AppColors.textOnPrimary,
+                  padding: const EdgeInsets.symmetric(vertical: 12),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: AppRadius.smAll,
                   ),
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: AppColors.accent,
-                    foregroundColor: AppColors.textOnPrimary,
-                    padding: const EdgeInsets.symmetric(vertical: 12),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(8),
-                    ),
-                  ),
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 10),
-          // 신고 버튼 추가
-          SizedBox(
-            width: double.infinity,
-            child: ElevatedButton.icon(
-              onPressed: () => _showReportDialog(),
-              icon: const Icon(Icons.report, size: 18),
-              label: Consumer<LanguageService>(
-                builder: (context, languageService, child) {
-                  final localizations = AppLocalizations.of(context)!;
-                  return Text(localizations.reportContent);
-                },
-              ),
-              style: ElevatedButton.styleFrom(
-                backgroundColor: Colors.grey.shade700,
-                foregroundColor: AppColors.textOnPrimary,
-                padding: const EdgeInsets.symmetric(vertical: 12),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(8),
                 ),
               ),
             ),
+            const SizedBox(width: 10),
+            Expanded(
+              child: ElevatedButton.icon(
+                onPressed: () => _shareResult(),
+                icon: const Icon(Icons.share, size: 18),
+                label: Consumer<LanguageService>(
+                  builder: (context, languageService, child) {
+                    return Text(AppLocalizations.of(context)!.shareResult);
+                  },
+                ),
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: AppColors.accent,
+                  foregroundColor: AppColors.textOnPrimary,
+                  padding: const EdgeInsets.symmetric(vertical: 12),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: AppRadius.smAll,
+                  ),
+                ),
+              ),
+            ),
+          ],
+        ),
+        const SizedBox(height: 10),
+        SizedBox(
+          width: double.infinity,
+          child: ElevatedButton.icon(
+            onPressed: () => _showReportDialog(),
+            icon: const Icon(Icons.report, size: 18),
+            label: Consumer<LanguageService>(
+              builder: (context, languageService, child) {
+                return Text(AppLocalizations.of(context)!.reportContent);
+              },
+            ),
+            style: ElevatedButton.styleFrom(
+              backgroundColor: Colors.grey.shade700,
+              foregroundColor: AppColors.textOnPrimary,
+              padding: const EdgeInsets.symmetric(vertical: 12),
+              shape: RoundedRectangleBorder(
+                borderRadius: AppRadius.smAll,
+              ),
+            ),
           ),
-        ],
-      ),
+        ),
+      ],
     );
   }
 
@@ -924,7 +829,7 @@ class _CoupleCompatibilityScreenState extends State<CoupleCompatibilityScreen> {
       try {
         final localizations = AppLocalizations.of(context)!;
         final title = localizations.palmCompatibilityAnalysisResult;
-        final fullResult = '$title\n\n$_compatibilityResult';
+        final fullResult = '$title\n\n${_compatibilityResult!.toShareText()}';
         
         await Clipboard.setData(ClipboardData(text: fullResult));
         
@@ -962,7 +867,7 @@ class _CoupleCompatibilityScreenState extends State<CoupleCompatibilityScreen> {
         final localizations = AppLocalizations.of(context)!;
         final title = localizations.palmCompatibilityAnalysisResult;
         final shareTitle = localizations.shareTitle;
-        final fullResult = '$shareTitle\n\n$title\n\n$_compatibilityResult\n\n--- Fortella ---';
+        final fullResult = '$shareTitle\n\n$title\n\n${_compatibilityResult!.toShareText()}\n\n--- Fortella ---';
         
         await Share.share(
           fullResult,
@@ -1008,11 +913,11 @@ class _CoupleCompatibilityScreenState extends State<CoupleCompatibilityScreen> {
                 filled: true,
                 fillColor: AppColors.cardBackground,
                 border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(8),
+                  borderRadius: AppRadius.smAll,
                   borderSide: BorderSide.none,
                 ),
                 focusedBorder: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(8),
+                  borderRadius: AppRadius.smAll,
                   borderSide: const BorderSide(color: AppColors.accent),
                 ),
               ),
@@ -1071,7 +976,7 @@ class _CoupleCompatibilityScreenState extends State<CoupleCompatibilityScreen> {
       );
 
       // 신고 내용과 함께 제출
-      final success = await ReportService.submitReport(reason, _compatibilityResult ?? '');
+      final success = await ReportService.submitReport(reason, _compatibilityResult?.toShareText() ?? '');
       
       // 로딩 다이얼로그 닫기
       if (mounted) {

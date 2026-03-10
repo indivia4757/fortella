@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
 import 'dart:async';
 import '../config/app_colors.dart';
-import 'home_screen.dart';
+import '../config/app_theme.dart';
+import '../utils/page_transitions.dart';
+import 'main_shell.dart';
+import 'onboarding_screen.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
@@ -17,28 +20,30 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
   @override
   void initState() {
     super.initState();
-    
+
     _animationController = AnimationController(
-      duration: const Duration(milliseconds: 1500),
+      duration: AppDurations.splash,
       vsync: this,
     );
-    
+
     _fadeAnimation = Tween<double>(begin: 0.0, end: 1.0).animate(
       CurvedAnimation(
         parent: _animationController,
         curve: Curves.easeIn,
       ),
     );
-    
+
     _animationController.forward();
-    
-    // 2.5초 후 홈 화면으로 이동
-    Timer(const Duration(milliseconds: 2500), () {
-      if (mounted) {
-        Navigator.of(context).pushReplacement(
-          MaterialPageRoute(builder: (context) => const HomeScreen()),
-        );
-      }
+
+    Timer(AppDurations.splashWait, () async {
+      if (!mounted) return;
+      final onboardingDone = await OnboardingScreen.isOnboardingComplete();
+      if (!mounted) return;
+      Navigator.of(context).pushReplacement(
+        FadeRoute(
+          page: onboardingDone ? const MainShell() : const OnboardingScreen(),
+        ),
+      );
     });
   }
 
@@ -63,11 +68,15 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
         ),
         child: FadeTransition(
           opacity: _fadeAnimation,
-          child: Image.asset(
-            'assets/splash/splash_screen.png',
-            fit: BoxFit.cover,
-            width: double.infinity,
-            height: double.infinity,
+          child: Semantics(
+            label: 'Fortella',
+            image: true,
+            child: Image.asset(
+              'assets/splash/splash_screen.png',
+              fit: BoxFit.cover,
+              width: double.infinity,
+              height: double.infinity,
+            ),
           ),
         ),
       ),

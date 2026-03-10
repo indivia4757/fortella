@@ -25,13 +25,13 @@
 		<key>CFBundleVersion</key>
 		<string>$(FLUTTER_BUILD_NUMBER)</string>
 		<key>GADApplicationIdentifier</key>
-		<string>ca-app-pub-5533174363400065~6985104305</string>
+	<string>ca-app-pub-5533174363400065~7026100352</string>
 		<key>LSRequiresIPhoneOS</key>
 		<true/>
 		<key>NSCameraUsageDescription</key>
-		<string>이 앱은 손금과 관상 사진을 촬영하기 위해 카메라에 접근합니다.</string>
+		<string>이 앱은 손 사진과 얼굴 사진을 촬영하기 위해 카메라에 접근합니다.</string>
 		<key>NSPhotoLibraryUsageDescription</key>
-		<string>이 앱은 갤러리에서 손금과 관상 사진을 선택하기 위해 사진 라이브러리에 접근합니다.</string>
+		<string>이 앱은 갤러리에서 손 사진과 얼굴 사진을 선택하기 위해 사진 라이브러리에 접근합니다.</string>
 		<key>UIApplicationSupportsIndirectInputEvents</key>
 		<true/>
 		<key>UILaunchStoryboardName</key>
@@ -45,7 +45,11 @@
 			<string>UIInterfaceOrientationLandscapeLeft</string>
 			<string>UIInterfaceOrientationLandscapeRight</string>
 		</array>
-		<key>UIStatusBarHidden</key>
-		<false/>
-	</dict>
+	<key>UIStatusBarHidden</key>
+	<false/>
+	<key>UIDeviceFamily</key>
+	<array>
+		<integer>1</integer>
+	</array>
+</dict>
 </plist>

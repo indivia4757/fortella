@@ -12,23 +12,22 @@ class AppLocalizationsKo extends AppLocalizations {
   String get appTitle => 'Fortella';
 
   @override
-  String get palmReading => '손금 보기';
+  String get palmReading => '손금 분석';
 
   @override
-  String get faceReading => '관상 보기';
+  String get faceReading => '얼굴 패턴 분석 결과';
 
   @override
-  String get palmInstruction => '왼손, 오른손 또는 양손 사진을 촬영해주세요';
+  String get palmInstruction => '손바닥 사진으로 당신의 운명을 읽어드려요';
 
   @override
   String get faceInstruction => '얼굴 사진을 촬영하거나 선택해주세요';
 
   @override
-  String get aiAnalysisDescription => 'AI가 사진을 분석하여\n당신만의 특별한 운세를 알려드립니다';
+  String get aiAnalysisDescription => 'AI가 당신의 운세를 분석해\n맞춤 리포트를 제공합니다';
 
   @override
-  String get palmAnalysisDescription =>
-      '한 손만 촬영해도 분석 가능하며\n양손을 모두 촬영하면 더 정확한 운세를 알 수 있습니다';
+  String get palmAnalysisDescription => '한 손만 촬영해도 분석 가능하며\n양손일수록 정확도가 높아집니다';
 
   @override
   String get leftHand => '왼손';
@@ -37,10 +36,10 @@ class AppLocalizationsKo extends AppLocalizations {
   String get rightHand => '오른손';
 
   @override
-  String get leftHandDescription => '선천적 운세';
+  String get leftHandDescription => '기본 성향';
 
   @override
-  String get rightHandDescription => '후천적 운세';
+  String get rightHandDescription => '현재 경향';
 
   @override
   String get leftHandDetail => '타고난 성격과 능력';
@@ -64,10 +63,10 @@ class AppLocalizationsKo extends AppLocalizations {
   String get selectAgain => '다시 선택';
 
   @override
-  String get analyzeFortune => '운세 분석';
+  String get analyzeFortune => '운세 보기';
 
   @override
-  String get comprehensivePalmAnalysis => '종합 손금 분석';
+  String get comprehensivePalmAnalysis => '손금 분석 결과';
 
   @override
   String get leftHandAnalysis => '왼손 손금 분석';
@@ -85,41 +84,41 @@ class AppLocalizationsKo extends AppLocalizations {
   String get ok => '확인';
 
   @override
-  String imageSelectionError(String error) {
+  String imageSelectionError(Object error) {
     return '이미지 선택 오류: $error';
   }
 
   @override
-  String fortuneAnalysisError(String error) {
-    return '운세 분석 오류: $error';
+  String fortuneAnalysisError(Object error) {
+    return '분석 오류: $error';
   }
 
   @override
-  String get comprehensivePalmResult => '종합 손금 분석 결과';
+  String get comprehensivePalmResult => '손금 분석 결과';
 
   @override
-  String get leftHandResult => '왼손 손금 분석 결과';
+  String get leftHandResult => '왼손 손금 분석';
 
   @override
-  String get rightHandResult => '오른손 손금 분석 결과';
+  String get rightHandResult => '오른손 손금 분석';
 
   @override
-  String get faceReadingResult => '관상 보기 결과';
+  String get faceReadingResult => '관상 분석 결과';
 
   @override
-  String get aiFortuneDescription => 'AI가 당신의 운세를 봐드립니다';
+  String get aiFortuneDescription => 'AI가 당신만의 운세를 알려드려요';
 
   @override
-  String get fortuneCheckDescription => '손금이나 관상을 통해\n당신만의 특별한 운세를 확인해보세요';
+  String get fortuneCheckDescription => '손바닥 사진을 촬영하고\n나만의 운세를 확인하세요';
 
   @override
-  String get leftHandLabel => '왼손 (선천적 운세)';
+  String get leftHandLabel => '왼손 (기본 성향)';
 
   @override
-  String get rightHandLabel => '오른손 (후천적 운세)';
+  String get rightHandLabel => '오른손 (현재 경향)';
 
   @override
-  String get analyzeComprehensivePalm => '종합 손금 분석';
+  String get analyzeComprehensivePalm => '손금 종합 분석';
 
   @override
   String get analyzeLeftHand => '왼손 손금 분석';
@@ -128,7 +127,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get analyzeRightHand => '오른손 손금 분석';
 
   @override
-  String get analysisInProgress => 'AI가 사진을 분석하고 있습니다...';
+  String get analysisInProgress => '운세를 분석하고 있습니다...';
 
   @override
   String get copyResult => '결과 복사';
@@ -140,24 +139,22 @@ class AppLocalizationsKo extends AppLocalizations {
   String get copiedToClipboard => '클립보드에 복사되었습니다';
 
   @override
-  String get shareTitle => 'Fortella - AI 운세 분석 결과';
+  String get shareTitle => 'Fortella - 운세 결과';
 
   @override
-  String get coupleCompatibility => '커플 궁합';
+  String get coupleCompatibility => '궁합 분석';
 
   @override
-  String get coupleCompatibilityDescription => '두 사람의 사진으로 궁합을 확인해보세요';
+  String get coupleCompatibilityDescription => '두 사람의 궁합을 AI가 분석해드려요';
 
   @override
-  String get coupleCompatibilityAnalysis => '커플 궁합 분석';
+  String get coupleCompatibilityAnalysis => '궁합 분석 결과';
 
   @override
-  String get faceCompatibilityDescription =>
-      '두 사람의 얼굴 사진을 업로드하면\nAI가 궁합을 분석해드립니다';
+  String get faceCompatibilityDescription => '두 사람의 얼굴 사진으로\n궁합을 분석합니다';
 
   @override
-  String get palmCompatibilityDescription =>
-      '두 사람의 손금 사진을 업로드하면\nAI가 손금으로 궁합을 분석해드립니다';
+  String get palmCompatibilityDescription => '두 사람의 손금 사진으로\n궁합을 분석합니다';
 
   @override
   String get analysisMethodSelection => '분석 방법 선택';
@@ -166,7 +163,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get faceCompatibility => '관상 궁합';
 
   @override
-  String get faceAnalysis => '얼굴로 분석';
+  String get faceAnalysis => '관상으로 분석';
 
   @override
   String get palmCompatibility => '손금 궁합';
@@ -196,16 +193,16 @@ class AppLocalizationsKo extends AppLocalizations {
   String get analyzingCompatibility => '궁합을 분석하고 있습니다...';
 
   @override
-  String get analyzingPalmCompatibility => '손금 궁합을 분석하고 있습니다...';
+  String get analyzingPalmCompatibility => '손금 기반 궁합을 분석하고 있습니다...';
 
   @override
   String get compatibilityAnalysisResult => '궁합 분석 결과';
 
   @override
-  String get palmCompatibilityAnalysisResult => '손금 궁합 분석 결과';
+  String get palmCompatibilityAnalysisResult => '손금 궁합 결과';
 
   @override
-  String compatibilityAnalysisError(String error) {
+  String compatibilityAnalysisError(Object error) {
     return '궁합 분석 오류: $error';
   }
 
@@ -231,7 +228,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get reportSubmitted => '신고가 성공적으로 접수되었습니다';
 
   @override
-  String reportError(String error) {
+  String reportError(Object error) {
     return '신고 전송 실패: $error';
   }
 
@@ -260,12 +257,12 @@ class AppLocalizationsKo extends AppLocalizations {
   String get adLoadingWaitMessage => '광고를 불러오는 중입니다. 잠시 후 다시 시도해주세요.';
 
   @override
-  String copyFailed(String error) {
+  String copyFailed(Object error) {
     return '복사 실패: $error';
   }
 
   @override
-  String shareFailed(String error) {
+  String shareFailed(Object error) {
     return '공유 실패: $error';
   }
 
@@ -350,7 +347,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get chineseZodiac => '띠';
 
   @override
-  String get fourPillars => '사주 팔자';
+  String get fourPillars => '사주팔자';
 
   @override
   String get palmImages => '손금 이미지';
@@ -408,10 +405,10 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get sajuFortune => '사주 운세';
+  String get sajuFortune => '사주 분석';
 
   @override
-  String get sajuFortuneDescription => '생년월일과 시간으로 사주를 분석합니다';
+  String get sajuFortuneDescription => '생년월일로 보는 타고난 운명';
 
   @override
   String get biorhythm => '바이오리듬';
@@ -423,30 +420,40 @@ class AppLocalizationsKo extends AppLocalizations {
   String get monthlyFortune => '이달의 운세';
 
   @override
-  String get biorhythmDescription => '신체, 감정, 지적 리듬 분석';
+  String get biorhythmDescription => '몸·마음·머리의 컨디션 체크';
 
   @override
-  String get todayFortuneDescription => '오늘 하루의 운세';
+  String get todayFortuneDescription => '오늘 하루, 당신에게 찾아올 기운';
 
   @override
-  String get monthlyFortuneDescription => '이번 달의 전체 운세';
+  String get monthlyFortuneDescription => '이번 달 주요 흐름과 행운의 타이밍';
 
   @override
   String get adRequired => '광고 시청 필요';
 
   @override
   String adRequiredMessage(Object feature) {
-    return '광고를 끝까지 시청하지 않았습니다.\n$feature을(를) 확인하려면 광고를 시청해야 합니다.';
+    return '광고를 끝까지 시청하지 않았습니다.\n$feature을(를) 보려면 광고를 시청해주세요.';
   }
 
   @override
-  String get biorhythmAdRequired => '바이오리듬을 확인하려면 광고를 시청해야 합니다.';
+  String get biorhythmAdRequired => '바이오리듬을 보려면 광고를 시청해주세요.';
 
   @override
-  String get todayFortuneAdRequired => '오늘의 운세를 확인하려면 광고를 시청해야 합니다.';
+  String get todayFortuneAdRequired => '오늘의 운세를 보려면 광고를 시청해주세요.';
 
   @override
-  String get monthlyFortuneAdRequired => '이달의 운세를 확인하려면 광고를 시청해야 합니다.';
+  String get monthlyFortuneAdRequired => '이달의 운세를 보려면 광고를 시청해주세요.';
+
+  @override
+  String get palmAdRequired => '손금 분석을 보려면 광고를 끝까지 시청해주세요.\n다시 시도해주세요.';
+
+  @override
+  String get sajuAdRequired => '사주 분석을 보려면 광고를 끝까지 시청해주세요.\n다시 시도해주세요.';
+
+  @override
+  String get compatibilityAdRequired =>
+      '궁합 분석을 보려면 광고를 끝까지 시청해주세요.\n다시 시도해주세요.';
 
   @override
   String get analyzing => '분석 중';
@@ -455,36 +462,33 @@ class AppLocalizationsKo extends AppLocalizations {
   String get calculatingBiorhythm => '바이오리듬을 계산하고 있습니다...';
 
   @override
-  String get generatingTodayFortune =>
-      'AI가 당신의 손금과 사주를 분석하여\n오늘의 운세를 생성하고 있습니다...';
+  String get generatingTodayFortune => '프로필 정보를 바탕으로\n오늘의 운세를 생성하고 있습니다...';
 
   @override
-  String get generatingMonthlyFortune =>
-      'AI가 당신의 손금과 사주를 분석하여\n이달의 전체 운세를 생성하고 있습니다...';
+  String get generatingMonthlyFortune => '프로필 정보를 바탕으로\n이달의 운세를 생성하고 있습니다...';
 
   @override
-  String get analyzeBiorhythm => '바이오리듬 분석하기';
+  String get analyzeBiorhythm => '바이오리듬 확인하기';
 
   @override
-  String get generateTodayFortune => '오늘의 운세 생성하기';
+  String get generateTodayFortune => '오늘의 운세 보기';
 
   @override
-  String get generateMonthlyFortune => '이달의 운세 생성하기';
+  String get generateMonthlyFortune => '이달의 운세 보기';
 
   @override
-  String get biorhythmAnalysisDescription =>
-      '생년월일을 바탕으로\n신체, 감정, 지적 리듬을 분석해드립니다.';
+  String get biorhythmAnalysisDescription => '생년월일을 바탕으로\n몸·마음·머리의 리듬을 분석해드려요.';
 
   @override
   String get todayFortuneAnalysisDescription =>
-      '손금과 사주 정보를 바탕으로\nAI가 오늘의 운세를 분석해드립니다.';
+      '프로필 정보를 바탕으로\nAI가 오늘의 운세를 알려드려요.';
 
   @override
   String get monthlyFortuneAnalysisDescription =>
-      '손금과 사주 정보를 바탕으로\nAI가 한 달간의 운세를 분석해드립니다.';
+      '프로필 정보를 바탕으로\nAI가 이달의 운세를 알려드려요.';
 
   @override
-  String get profileRequired => '프로필 설정이 필요합니다';
+  String get profileRequired => '프로필 필요';
 
   @override
   String get palmImageRequired => '손금 이미지가 필요합니다';
@@ -575,14 +579,22 @@ class AppLocalizationsKo extends AppLocalizations {
   String get fortuneResult => '운세 결과';
 
   @override
-  String get fortuneDisclaimer =>
-      '* 이 운세는 손금 분석과 사주 정보를 바탕으로 AI가 생성한 것으로, 참고용으로만 활용해주세요.';
+  String get fortuneDisclaimer => '* 이 결과는 재미와 참고용입니다.';
 
   @override
   String get share => '공유';
 
   @override
   String get refresh => '새로고침';
+
+  @override
+  String get send => '보내기';
+
+  @override
+  String get close => '닫기';
+
+  @override
+  String get profile => '프로필';
 
   @override
   String get viewFortune => '운세 보기';
@@ -615,14 +627,14 @@ class AppLocalizationsKo extends AppLocalizations {
   String get chineseZodiacLabel => '띠';
 
   @override
-  String get dailyFortune => '데일리 운세';
+  String get dailyFortune => '오늘의 운세';
 
   @override
   String get analysisInterrupted => '분석 중단';
 
   @override
   String get analysisInterruptedMessage =>
-      '현재 손금을 분석하고 있습니다.\n분석을 중단하고 나가시겠습니까?';
+      '현재 운세를 분석하고 있습니다.\n분석을 중단하고 나가시겠습니까?';
 
   @override
   String get continueAnalysis => '계속 분석';
@@ -631,7 +643,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get stopAndExit => '중단하고 나가기';
 
   @override
-  String estimatedTime(String seconds) {
+  String estimatedTime(Object seconds) {
     return '예상 시간: 약 $seconds초';
   }
 
@@ -639,15 +651,15 @@ class AppLocalizationsKo extends AppLocalizations {
   String get almostDone => '곧 완료됩니다...';
 
   @override
-  String get couplePalmCompatibilityAnalysis => '커플 손금 궁합 분석';
+  String get couplePalmCompatibilityAnalysis => '손금 궁합 분석';
 
   @override
   String get adSkippedCompatibilityMessage =>
-      '광고를 시청해야 궁합 분석을 할 수 있습니다. 분석하려면 버튼을 다시 눌러주세요.';
+      '광고를 시청해야 분석을 할 수 있습니다. 분석하려면 버튼을 다시 눌러주세요.';
 
   @override
   String get adLoadingCompatibilityMessage =>
-      '광고를 불러오는 중입니다. 궁합 분석을 위해 잠시 후 다시 시도해주세요.';
+      '광고를 불러오는 중입니다. 분석을 위해 잠시 후 다시 시도해주세요.';
 
   @override
   String get biorhythmAllHigh =>
@@ -672,52 +684,51 @@ class AppLocalizationsKo extends AppLocalizations {
   String get biorhythmStable => '오늘은 평온한 상태입니다. 일상적인 활동을 유지하며 균형을 잡아보세요.';
 
   @override
-  String profileInfoTitle(String name) {
+  String profileInfoTitle(Object name) {
     return '$name님의 정보';
   }
 
   @override
-  String get sajuAnalysisTitle => '사주팔자 운세 분석';
+  String get sajuAnalysisTitle => '사주 분석';
 
   @override
   String get sajuAnalysisDescription =>
-      'AI가 생년월일, 출생시간을 기반으로\n사주팔자와 운세를 상세히 분석해드립니다.\n한자 이름을 입력하시면 오행 분석도 포함됩니다.';
+      '생년월일과 출생시간을 기반으로\n사주팔자 분석 결과를 생성합니다.\n한자 이름을 입력하면 오행 분석이 포함됩니다.';
 
   @override
-  String get sajuProfileRequiredMessage =>
-      '사주 운세를 보려면 프로필에서\n이름, 생년월일, 출생시간, 성별을\n먼저 입력해주세요.';
+  String get sajuProfileRequiredMessage => '사주 분석을 보려면\n프로필 정보를 먼저 입력해주세요.';
 
   @override
-  String get viewSajuFortune => '사주 운세 보기';
+  String get viewSajuFortune => '사주 분석 보기';
 
   @override
-  String get analyzingSaju => '사주를 분석하는 중...';
+  String get analyzingSaju => '사주 분석 결과를 생성하는 중...';
 
   @override
-  String get sajuResultTitle => '사주 운세 분석 결과';
+  String get sajuResultTitle => '사주 분석 결과';
 
   @override
   String get adSkippedSajuMessage =>
       '광고를 시청하지 않았습니다. 사주 분석을 보려면 광고를 끝까지 시청해주세요.';
 
   @override
-  String fortuneGenerationError(String error) {
-    return '운세 생성 중 오류가 발생했습니다: $error';
+  String fortuneGenerationError(Object error) {
+    return '결과 생성 중 오류가 발생했습니다: $error';
   }
 
   @override
-  String get shareSajuTitle => '내 사주 운세';
+  String get shareSajuTitle => '내 사주 분석 결과';
 
   @override
-  String get shareAppFooter => '- Fortella AI 운세 앱에서 생성됨';
+  String get shareAppFooter => '- Fortella 운세 결과';
 
   @override
-  String shareTodayFortuneTitle(String name, String date) {
+  String shareTodayFortuneTitle(Object date, Object name) {
     return '$name님의 오늘의 운세 ($date)';
   }
 
   @override
-  String shareMonthlyFortuneTitle(String name, String month) {
+  String shareMonthlyFortuneTitle(Object month, Object name) {
     return '$name님의 $month 운세';
   }
 
@@ -725,19 +736,22 @@ class AppLocalizationsKo extends AppLocalizations {
   String get myProfile => '내 프로필';
 
   @override
+  String get partnerProfile => '상대 프로필';
+
+  @override
   String get profileRequiredTitle => '프로필 정보가 필요합니다';
 
   @override
-  String get destinyMatch => '운명의 상대';
+  String get destinyMatch => '인연 매칭';
 
   @override
-  String get findDestinyMatch => '운명의 상대 찾기';
+  String get findDestinyMatch => '인연 찾기';
 
   @override
   String get chatList => '채팅 목록';
 
   @override
-  String get searchingDestiny => '운명의 상대를 찾고 있습니다...';
+  String get searchingDestiny => '인연이 맞는 상대를 찾고 있습니다...';
 
   @override
   String get noMatchesFound => '추천할 상대를 찾지 못했습니다';
@@ -755,7 +769,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get goBack => '돌아가기';
 
   @override
-  String get compatibilityAnalysis => '궁합 분석';
+  String get compatibilityAnalysis => '궁합 결과';
 
   @override
   String get matchRequest => '매칭 요청';
@@ -792,7 +806,7 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get sajuBasedCompatibility => '사주 기반 상세 궁합 정보';
+  String get sajuBasedCompatibility => '사주 기반 궁합 분석';
 
   @override
   String get totalAdvice => '종합 조언';
@@ -801,7 +815,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get perfectMatch => '천생연분';
 
   @override
-  String get goodMatch => '좋은 궁합';
+  String get goodMatch => '높은 적합도';
 
   @override
   String get averageMatch => '보통';
@@ -837,7 +851,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get cannotAnalyze => '분석 불가';
 
   @override
-  String get sajuFourPillars => '사주 (四柱) 궁합';
+  String get sajuFourPillars => '사주팔자 (四柱) 분석';
 
   @override
   String get dayPillar => '일주 (日柱)';
@@ -870,7 +884,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get chineseZodiacCompatibilityTitle => '띠 궁합';
 
   @override
-  String get ageCompatibilityTitle => '나이 궁합';
+  String get ageCompatibilityTitle => '나이 분석';
 
   @override
   String get heavenlyStem => '천간';
@@ -879,19 +893,19 @@ class AppLocalizationsKo extends AppLocalizations {
   String get earthlyBranch => '지지';
 
   @override
-  String get analyzingSajuInfo => '사주 정보를 분석 중입니다.';
+  String get analyzingSajuInfo => '출생 프로필 정보를 분석 중입니다.';
 
   @override
   String get loadingDetailInfo => '상세 정보를 불러오는 중입니다.';
 
   @override
-  String get gradeDescriptionPerfect => '운명적인 만남! 서로를 완벽하게 보완하는 관계입니다.';
+  String get gradeDescriptionPerfect => '적합도가 매우 높습니다. 서로를 잘 보완하는 관계입니다.';
 
   @override
-  String get gradeDescriptionGood => '좋은 궁합입니다. 서로 잘 맞는 부분이 많습니다.';
+  String get gradeDescriptionGood => '적합도가 높습니다. 서로 잘 맞는 부분이 많습니다.';
 
   @override
-  String get gradeDescriptionAverage => '무난한 궁합입니다. 노력하면 좋은 관계를 만들 수 있습니다.';
+  String get gradeDescriptionAverage => '보통의 적합도입니다. 노력하면 좋은 관계를 만들 수 있습니다.';
 
   @override
   String get gradeDescriptionChallenge => '도전적인 조합입니다. 서로 이해하려는 노력이 필요합니다.';
@@ -900,30 +914,25 @@ class AppLocalizationsKo extends AppLocalizations {
   String get gradeDescriptionDifficult => '상극 관계입니다. 하지만 사랑으로 극복할 수 있습니다.';
 
   @override
-  String get advicePerfect =>
-      '천생연분의 궁합입니다! 두 분은 마치 퍼즐 조각처럼 서로를 완벽하게 보완합니다. 자연스럽게 통하는 부분이 많아 편안한 관계를 유지할 수 있습니다. 이런 인연을 소중히 여기세요!';
+  String get advicePerfect => '적합도가 매우 높습니다. 서로의 강점을 살리면 안정적인 관계를 만들 수 있습니다.';
 
   @override
-  String get adviceGood =>
-      '좋은 궁합을 가지고 계십니다. 서로의 장점을 살려주고 단점을 보완해줄 수 있는 관계입니다. 열린 마음으로 소통하면 더욱 깊은 관계로 발전할 수 있습니다.';
+  String get adviceGood => '적합도가 좋은 편입니다. 열린 소통이 관계를 더 깊게 만듭니다.';
 
   @override
-  String get adviceAverage =>
-      '보통의 궁합이지만, 관계는 노력으로 만들어가는 것입니다. 서로의 다른 점을 인정하고 존중하면 충분히 좋은 관계를 만들 수 있습니다. 소통과 배려가 핵심입니다.';
+  String get adviceAverage => '보통의 적합도입니다. 차이를 인정하고 존중하면 좋은 관계를 만들 수 있습니다.';
 
   @override
-  String get adviceChallenge =>
-      '도전적인 조합이지만, 불가능한 것은 아닙니다. 서로의 차이를 이해하고 받아들이려는 노력이 필요합니다. 갈등이 생기면 대화로 해결하고, 작은 것에 감사하는 마음을 가지세요.';
+  String get adviceChallenge => '도전적인 조합일 수 있습니다. 서로의 차이를 이해하려는 노력이 중요합니다.';
 
   @override
-  String get adviceDifficult =>
-      '사주적으로는 어려운 조합이지만, 사랑은 운명을 넘어섭니다. 서로에 대한 깊은 이해와 인내가 필요합니다. 어려움을 함께 극복하면 더 단단한 관계가 될 수 있습니다.';
+  String get adviceDifficult => '도전적인 조합일 수 있습니다. 깊은 이해와 인내가 관계를 단단하게 만듭니다.';
 
   @override
   String get bornYear => '년생';
 
   @override
-  String get findDestinyMatchDescription => '나와 잘 맞는 상대를 찾아보세요';
+  String get findDestinyMatchDescription => '나와 인연이 맞는 상대를 찾아보세요';
 
   @override
   String get chatListDescription => '매칭된 상대와 대화를 나눠보세요';
@@ -1004,7 +1013,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get elementUnknown => '알 수 없음';
 
   @override
-  String get relationSameElement => '같은 원소 (최고 궁합)';
+  String get relationSameElement => '같은 원소 (높은 적합도)';
 
   @override
   String get relationCompatible => '상생 관계';
@@ -1045,35 +1054,35 @@ class AppLocalizationsKo extends AppLocalizations {
   String get noInfo => '정보 없음';
 
   @override
-  String get chineseZodiacRelationSamhap => '삼합 (三合) - 최고 궁합';
+  String get chineseZodiacRelationSamhap => '높은 정렬';
 
   @override
-  String get chineseZodiacRelationYukhap => '육합 (六合) - 좋은 궁합';
+  String get chineseZodiacRelationYukhap => '안정적 정렬';
 
   @override
-  String get chineseZodiacRelationSangchung => '상충 (相沖) - 주의 필요';
+  String get chineseZodiacRelationSangchung => '긴장 가능';
 
   @override
-  String get chineseZodiacRelationNormal => '일반 관계';
+  String get chineseZodiacRelationNormal => '중립 정렬';
 
   @override
   String chineseZodiacDescSamhap(Object zodiacA, Object zodiacB) {
-    return '$zodiacA띠와 $zodiacB띠는 삼합 관계로 최고의 궁합입니다! 서로의 기운이 조화롭게 어우러져 큰 시너지를 발휘합니다. 함께하면 어떤 일이든 성공할 수 있는 황금 조합입니다.';
+    return '$zodiacA 출생년도 태그와 $zodiacB 출생년도 태그는 높은 정렬 패턴을 보입니다. 서로의 흐름이 잘 맞아 시너지가 있습니다.';
   }
 
   @override
   String chineseZodiacDescYukhap(Object zodiacA, Object zodiacB) {
-    return '$zodiacA띠와 $zodiacB띠는 육합 관계로 매우 좋은 궁합입니다. 서로 끌리는 인연이며, 만나면 자연스럽게 가까워지는 관계입니다.';
+    return '$zodiacA 출생년도 태그와 $zodiacB 출생년도 태그는 안정적인 정렬 패턴을 보입니다. 자연스럽게 가까워질 수 있습니다.';
   }
 
   @override
   String chineseZodiacDescSangchung(Object zodiacA, Object zodiacB) {
-    return '$zodiacA띠와 $zodiacB띠는 상충 관계로 충돌이 있을 수 있습니다. 서로 다른 기질로 갈등이 생길 수 있지만, 서로를 이해하고 배려하면 극복 가능합니다.';
+    return '$zodiacA 출생년도 태그와 $zodiacB 출생년도 태그는 상반된 경향이 있을 수 있습니다. 서로를 이해하고 배려하면 충분히 조율 가능합니다.';
   }
 
   @override
   String chineseZodiacDescNormal(Object zodiacA, Object zodiacB) {
-    return '$zodiacA띠와 $zodiacB띠는 특별히 좋거나 나쁜 관계는 아닙니다. 서로의 노력에 따라 좋은 관계를 만들어갈 수 있습니다.';
+    return '$zodiacA 출생년도 태그와 $zodiacB 출생년도 태그는 중립적인 정렬 패턴을 보입니다. 서로의 노력에 따라 좋은 관계를 만들어갈 수 있습니다.';
   }
 
   @override
@@ -1121,19 +1130,17 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get sajuDescExcellent =>
-      '사주 궁합이 매우 좋습니다! 특히 일주가 잘 맞아 배우자로서 천생연분입니다. 서로의 기운이 조화롭게 어우러져 행복한 가정을 이룰 수 있습니다.';
+      '사주 궁합이 매우 좋습니다. 흐름이 잘 맞아 안정적인 관계를 만들 수 있습니다.';
 
   @override
-  String get sajuDescGood =>
-      '사주 궁합이 좋은 편입니다. 대체로 잘 맞는 부분이 많아 서로 노력하면 좋은 관계를 유지할 수 있습니다.';
+  String get sajuDescGood => '사주 궁합이 좋은 편입니다. 서로 노력하면 좋은 관계를 유지할 수 있습니다.';
 
   @override
-  String get sajuDescAverage =>
-      '사주 궁합이 보통입니다. 잘 맞는 부분과 그렇지 않은 부분이 있어 서로의 차이를 인정하고 배려하는 것이 중요합니다.';
+  String get sajuDescAverage => '사주 궁합이 보통입니다. 서로의 차이를 인정하고 배려하는 것이 중요합니다.';
 
   @override
   String get sajuDescChallenging =>
-      '사주적으로 도전적인 조합입니다. 하지만 사주는 참고일 뿐, 서로에 대한 사랑과 노력으로 충분히 극복할 수 있습니다.';
+      '사주로 보면 도전적인 조합입니다. 하지만 사주는 참고일 뿐, 서로에 대한 사랑과 노력으로 충분히 극복할 수 있습니다.';
 
   @override
   String get sajuDescNoInfo => '사주 정보가 부족하여 정확한 분석이 어렵습니다.';
@@ -1145,10 +1152,10 @@ class AppLocalizationsKo extends AppLocalizations {
   String get pillarYearImportance => '년주는 조상운과 어린 시절의 환경을 나타냅니다.';
 
   @override
-  String get pillarMonthImportance => '월주는 부모운과 청년기의 운세를 나타냅니다.';
+  String get pillarMonthImportance => '월주는 성장 환경과 청년기의 흐름을 나타냅니다.';
 
   @override
-  String get pillarHourImportance => '시주는 자녀운과 말년의 운세를 나타냅니다.';
+  String get pillarHourImportance => '시주는 후반기 삶의 흐름을 나타냅니다.';
 
   @override
   String pillarDescExcellent(Object importance, Object pillar) {
@@ -1259,4 +1266,438 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get acceptedNotifications => '수락 알림';
+
+  @override
+  String get tabHome => '홈';
+
+  @override
+  String get tabReadings => '운세';
+
+  @override
+  String get tabMatching => '매칭';
+
+  @override
+  String get tabChat => '채팅';
+
+  @override
+  String get tabProfile => '프로필';
+
+  @override
+  String get readingsHubTitle => '운세 메뉴';
+
+  @override
+  String get readingsSectionTitle => '분석 메뉴';
+
+  @override
+  String get dailyInsightsTitle => '매일 운세';
+
+  @override
+  String get relationshipInsightsTitle => '궁합';
+
+  @override
+  String get connectSectionTitle => '인연';
+
+  @override
+  String get homeGreetingTitle => '안녕하세요';
+
+  @override
+  String get homeGreetingSubtitle => '오늘의 운세를 확인해보세요.';
+
+  @override
+  String get startInsight => '운세 보기';
+
+  @override
+  String get noActiveChats => '진행 중인 채팅이 없습니다';
+
+  @override
+  String get chatStartPrompt => '대화를 시작해보세요';
+
+  @override
+  String get chatInputHint => '메시지 입력...';
+
+  @override
+  String get handInsightTitle => '손금 분석';
+
+  @override
+  String get handInsightSubtitle => '손바닥을 촬영하면 AI가 손금을 분석해드려요.';
+
+  @override
+  String get handInsightCaptureTitle => '손 사진 촬영';
+
+  @override
+  String get handInsightCaptureHint => '손바닥이 잘 보이도록 밝고 선명하게 촬영하세요.';
+
+  @override
+  String get handInsightSideTitle => '손 방향 선택';
+
+  @override
+  String get handInsightAnalyze => '손금 분석하기';
+
+  @override
+  String get handInsightResultTitle => '손금 분석 결과';
+
+  @override
+  String get handInsightEducationNote =>
+      '보이는 손 구조를 기반으로 한 교육용 오버레이입니다. 미래 예측은 하지 않습니다.';
+
+  @override
+  String get handInsightSummaryTitle => '요약';
+
+  @override
+  String get handInsightExploreTitle => '라인 탐색';
+
+  @override
+  String get handInsightDetailTitle => '라인 상세';
+
+  @override
+  String get lineCardAnatomyTitle => '해부학';
+
+  @override
+  String get lineCardHistoryTitle => '역사·문화';
+
+  @override
+  String get lineCardPracticeTitle => '성찰 실천';
+
+  @override
+  String get summaryCard1Title => '관찰 포인트';
+
+  @override
+  String get summaryCard1Body => '손바닥 형태, 피부 질감, 주요 주름을 먼저 관찰하세요.';
+
+  @override
+  String get summaryCard2Title => '라인 차이';
+
+  @override
+  String get summaryCard2Body => '선의 굵기와 끊김은 자연스러운 변이이며, 움직임·습관의 영향도 큽니다.';
+
+  @override
+  String get summaryCard3Title => '맥락';
+
+  @override
+  String get summaryCard3Body => '해석은 지역과 시대에 따라 다르며, 이야기로 받아들이는 것이 좋습니다.';
+
+  @override
+  String get summaryCard4Title => '자기성찰';
+
+  @override
+  String get summaryCard4Body => '오버레이를 통해 습관, 스트레스, 소통 방식에 대해 돌아보세요.';
+
+  @override
+  String get summaryCard5Title => '케어';
+
+  @override
+  String get summaryCard5Body => '불편함이나 통증이 있으면 우선 관리하고 필요 시 전문가와 상의하세요.';
+
+  @override
+  String get lineLifeTitle => '생명선';
+
+  @override
+  String get lineLifeSummary => '엄지 근처의 큰 곡선으로, 문화적으로 생동감의 상징으로 쓰입니다.';
+
+  @override
+  String get lifeAnatomyBody => '엄지 움직임과 그립 동작에서 생기는 자연스러운 굴곡 주름입니다.';
+
+  @override
+  String get lifeHistoryBody => '여러 전통에서 생명력의 상징으로 보았으나, 현대에는 상징적 이야기로 이해합니다.';
+
+  @override
+  String get lifePracticeBody => '휴식, 움직임, 루틴을 점검하며 에너지 관리를 떠올려보세요.';
+
+  @override
+  String get lineHeadTitle => '지능선';
+
+  @override
+  String get lineHeadSummary => '손바닥 중앙을 가로지르는 선으로 사고 스타일의 상징으로 소개됩니다.';
+
+  @override
+  String get headAnatomyBody => '손바닥을 쥐는 동작에서 생기는 굴곡 주름이 길게 이어집니다.';
+
+  @override
+  String get headHistoryBody => '고전 문헌에서 집중력과 사고의 상징으로 사용되었습니다.';
+
+  @override
+  String get headPracticeBody => '학습 방식과 집중을 높이는 환경을 점검해보세요.';
+
+  @override
+  String get lineHeartTitle => '감정선';
+
+  @override
+  String get lineHeartSummary => '손가락 아래의 윗선으로 감정 표현의 상징으로 알려집니다.';
+
+  @override
+  String get heartAnatomyBody => '손가락 굽힘과 손바닥 긴장에 따라 형성되는 주름입니다.';
+
+  @override
+  String get heartHistoryBody => '공감과 관계를 상징하는 선으로 설명되어 왔습니다.';
+
+  @override
+  String get heartPracticeBody => '최근 관계에서의 감정 표현과 경계를 돌아보세요.';
+
+  @override
+  String get lineFateTitle => '운명선';
+
+  @override
+  String get lineFateSummary => '손바닥 아래에서 위로 올라가는 선으로 방향성의 상징으로 쓰입니다.';
+
+  @override
+  String get fateAnatomyBody => '모두에게 뚜렷하게 나타나지 않는 세로 주름입니다.';
+
+  @override
+  String get fateHistoryBody => '일·목적과 연결해 해석한 전통이 있으나 강조하지 않는 문화도 있습니다.';
+
+  @override
+  String get fatePracticeBody => '장기 프로젝트의 흐름과 목표 설정을 점검해보세요.';
+
+  @override
+  String get lineSunTitle => '태양선';
+
+  @override
+  String get lineSunSummary => '약지 아래의 세로선으로 창의·표현의 상징으로 소개됩니다.';
+
+  @override
+  String get sunAnatomyBody => '손가락 움직임에 따라 생기는 가는 주름이 이 영역에 나타납니다.';
+
+  @override
+  String get sunHistoryBody => '성취나 인정을 상징하는 선으로 묘사되곤 했습니다.';
+
+  @override
+  String get sunPracticeBody => '나를 드러내는 방식과 자신감을 높이는 행동을 떠올려보세요.';
+
+  @override
+  String get lineHealthTitle => '건강선';
+
+  @override
+  String get lineHealthSummary => '새끼손가락 쪽 대각선으로, 해석에는 신중함이 필요합니다.';
+
+  @override
+  String get healthAnatomyBody => '손바닥 압력과 근육 긴장에 따라 생길 수 있는 주름입니다.';
+
+  @override
+  String get healthHistoryBody => '웰빙과 연결해 본 전통이 있으나 의학적 의미로 보지 않습니다.';
+
+  @override
+  String get healthPracticeBody => '수면, 수분, 스트레스 관리 습관을 점검해보세요.';
+
+  @override
+  String get lineMarriageTitle => '결혼선';
+
+  @override
+  String get lineMarriageSummary => '새끼손가락 아래 바깥쪽의 짧은 선들입니다.';
+
+  @override
+  String get marriageAnatomyBody => '손바닥 측면 피부 접힘에서 생기는 작은 주름입니다.';
+
+  @override
+  String get marriageHistoryBody => '파트너십의 상징으로 다뤄졌지만 현대에는 비유로 봅니다.';
+
+  @override
+  String get marriagePracticeBody => '의사소통과 약속에 대해 스스로 기준을 정리해보세요.';
+
+  @override
+  String get lineTravelTitle => '여행선';
+
+  @override
+  String get lineTravelSummary => '손바닥 아래 바깥쪽에 짧게 나타나는 선들입니다.';
+
+  @override
+  String get travelAnatomyBody => '손목 회전과 손바닥 확장으로 생기는 주름입니다.';
+
+  @override
+  String get travelHistoryBody => '이동과 변화의 상징으로 해석되곤 했습니다.';
+
+  @override
+  String get travelPracticeBody => '새로운 환경이 주는 자극과 회복 포인트를 생각해보세요.';
+
+  @override
+  String get lineIntuitionTitle => '직감선';
+
+  @override
+  String get lineIntuitionSummary => '손바깥 곡선 주변의 선으로 민감성의 상징으로 소개됩니다.';
+
+  @override
+  String get intuitionAnatomyBody => '손의 자세 습관에 따라 생기는 미세한 주름일 수 있습니다.';
+
+  @override
+  String get intuitionHistoryBody => '직관에 대한 문화적 은유로 사용되기도 합니다.';
+
+  @override
+  String get intuitionPracticeBody => '느낌을 기록하고 사실과의 균형을 확인해보세요.';
+
+  @override
+  String get handInsightTapHint => '라인을 탭하거나 칩을 눌러 상세를 확인하세요.';
+
+  @override
+  String get insightHeroTitle => '나만의 운세 보기';
+
+  @override
+  String get insightHeroDescription => '프로필 정보와 손금 이미지로 AI가 맞춤 운세를 알려드려요.';
+
+  @override
+  String handInsightAnalysisError(Object error) {
+    return '손금 분석 오류: $error';
+  }
+
+  @override
+  String get overviewTitle => '종합 요약';
+
+  @override
+  String get scoreExcellent => '매우 좋음';
+
+  @override
+  String get scoreVeryGood => '좋음';
+
+  @override
+  String get scoreGood => '양호';
+
+  @override
+  String get scoreFair => '보통';
+
+  @override
+  String get scoreNeedsAttention => '주의 필요';
+
+  @override
+  String get viewOtherRecommendations => '다른 추천 보기';
+
+  @override
+  String get tabExplore => '운세';
+
+  @override
+  String get tabMyReports => '기록';
+
+  @override
+  String get exploreTitle => '운세 메뉴';
+
+  @override
+  String get exploreAiAnalysis => 'AI 운세';
+
+  @override
+  String get exploreDailyInsights => '매일 운세';
+
+  @override
+  String get myReportsTitle => '내 기록';
+
+  @override
+  String get myReportsEmpty => '아직 저장된 결과가 없습니다';
+
+  @override
+  String get myReportsEmptyHint => '운세 분석을 하면 여기에 자동 저장됩니다';
+
+  @override
+  String get myReportsViewAll => '전체 보기';
+
+  @override
+  String get myReportsRecent => '최근 결과';
+
+  @override
+  String get myReportsDelete => '삭제';
+
+  @override
+  String get myReportsDeleteConfirm => '이 결과를 삭제하시겠습니까?';
+
+  @override
+  String get myReportsDeleteDone => '결과가 삭제되었습니다';
+
+  @override
+  String get myReportsClearAll => '전체 삭제';
+
+  @override
+  String get myReportsClearConfirm => '모든 결과를 삭제하시겠습니까?';
+
+  @override
+  String get myReportsSettings => '설정';
+
+  @override
+  String get reportTypePalm => '손금';
+
+  @override
+  String get reportTypeCouple => '궁합';
+
+  @override
+  String get reportTypeSaju => '사주';
+
+  @override
+  String get reportTypeToday => '오늘의 운세';
+
+  @override
+  String get reportTypeMonthly => '이달의 운세';
+
+  @override
+  String get reportTypeBiorhythm => '바이오리듬';
+
+  @override
+  String get featureNew => 'NEW';
+
+  @override
+  String get exploreStartAnalysis => '운세 보기';
+
+  @override
+  String get onboardingTitle1 => 'AI가 보는 당신의 운세';
+
+  @override
+  String get onboardingDesc1 => '사주, 손금, 바이오리듬까지\nAI가 당신의 운명을 읽어드립니다';
+
+  @override
+  String get onboardingTitle2 => '매일 맞춤 운세';
+
+  @override
+  String get onboardingDesc2 => '프로필을 설정하면\n매일 나만의 운세를 받아볼 수 있어요';
+
+  @override
+  String get onboardingTitle3 => '지금 시작하세요';
+
+  @override
+  String get onboardingDesc3 => '무료로 운세를 확인하고\n결과를 저장해보세요';
+
+  @override
+  String get onboardingSetupProfile => '프로필 설정하기';
+
+  @override
+  String get onboardingSkip => '나중에 할게요';
+
+  @override
+  String get onboardingNext => '다음';
+
+  @override
+  String get tarotReading => '타로 카드';
+
+  @override
+  String get tarotDescription => 'AI가 뽑아주는 나만의 타로 카드 리딩';
+
+  @override
+  String get tarotInstruction => '스프레드를 선택하고 질문을 입력하면\nAI가 카드를 뽑아 해석해 드려요';
+
+  @override
+  String get selectSpread => '스프레드 선택';
+
+  @override
+  String get threeCardSpread => '쓰리 카드 (과거·현재·미래)';
+
+  @override
+  String get fiveCardSpread => '파이브 카드 (상황·장애·조언·결과·잠재력)';
+
+  @override
+  String get celticCrossSpread => '켈틱 크로스 (10장 종합 리딩)';
+
+  @override
+  String get tarotQuestion => '질문 (선택사항)';
+
+  @override
+  String get tarotQuestionHint => '고민이나 궁금한 점을 적어주세요';
+
+  @override
+  String get startTarotReading => '카드 뽑기';
+
+  @override
+  String get generatingTarot => '타로 카드를 뽑고 있어요...';
+
+  @override
+  String get tarotAdRequired => '타로 리딩을 위해\n짧은 영상을 시청해 주세요';
+
+  @override
+  String get tarotDisclaimer => 'AI 타로는 재미와 자기 성찰을 위한 것이며,\n전문 상담을 대체하지 않습니다';
+
+  @override
+  String shareTarotTitle(String name, String date) {
+    return '$name님의 타로 리딩 ($date)';
+  }
 }

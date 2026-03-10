@@ -1,11 +1,20 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:share_plus/share_plus.dart';
 import '../services/user_profile_service.dart';
 import '../services/chatgpt_service.dart';
 import '../services/ad_service.dart';
 import '../config/app_colors.dart';
+import '../config/app_theme.dart';
 import '../l10n/app_localizations.dart';
 import '../utils/date_formatter.dart';
 import '../services/language_service.dart';
+import '../models/fortune_result.dart';
+import '../widgets/fortune_result_view.dart';
+import '../widgets/common_states.dart';
+import '../models/report_history.dart';
+import '../services/report_history_service.dart';
+import '../services/feature_usage_service.dart';
 import 'package:provider/provider.dart';
 
 class TodayFortuneScreen extends StatefulWidget {
@@ -18,8 +27,14 @@ class TodayFortuneScreen extends StatefulWidget {
 class _TodayFortuneScreenState extends State<TodayFortuneScreen> {
   final _profileService = UserProfileService();
   final _adService = AdService();
-  String? _fortuneResult;
+  FortuneResult? _fortuneResult;
   bool _isLoading = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _adService.loadRewardedAd();
+  }
 
   Future<void> _showAdAndGenerate() async {
     final profile = _profileService.currentProfile;
@@ -27,30 +42,25 @@ class _TodayFortuneScreenState extends State<TodayFortuneScreen> {
       return;
     }
 
-    // 광고 초기화 및 로드
-    await AdService.initialize();
-    final adLoaded = await _adService.loadInterstitialAd();
-
-    // 광고 시청 상태 초기화
     _adService.resetAdWatchedStatus();
 
-    // 광고가 성공적으로 로드되었으면 표시
-    if (adLoaded && _adService.isInterstitialAdReady) {
-      await _adService.showInterstitialAd(
+    if (_adService.isRewardedAdReady) {
+      await _adService.showRewardedAd(
         onAdWatched: () async {
-          // 광고를 실제로 시청한 경우에만 자동으로 운세 생성
           _generateTodayFortune();
         },
         onAdClosed: () {
-          // 광고가 닫혔지만 시청하지 않은 경우 경고 표시
           if (!_adService.wasAdWatched && mounted) {
             _showAdRequiredDialog();
           }
         },
       );
     } else {
-      // 광고가 준비되지 않은 경우 경고 표시 후 화면 닫기
-      if (mounted) {
+      // 광고가 아직 로드되지 않았으면 로드 시도 후 다이얼로그
+      await _adService.loadRewardedAd();
+      if (_adService.isRewardedAdReady) {
+        _showAdAndGenerate();
+      } else if (mounted) {
         _showAdRequiredDialog();
       }
     }
@@ -65,7 +75,8 @@ class _TodayFortuneScreenState extends State<TodayFortuneScreen> {
         backgroundColor: AppColors.surface,
         title: Row(
           children: [
-            Icon(Icons.warning_amber_rounded, color: AppColors.accent, size: 28),
+            Icon(Icons.warning_amber_rounded,
+                color: AppColors.accent, size: 28),
             const SizedBox(width: 10),
             Text(
               localizations.adRequired,
@@ -84,7 +95,7 @@ class _TodayFortuneScreenState extends State<TodayFortuneScreen> {
           TextButton(
             onPressed: () {
               Navigator.of(context).pop();
-              Navigator.of(context).pop(); // 화면 닫기
+              Navigator.of(context).pop();
             },
             child: Text(
               localizations.ok,
@@ -95,7 +106,6 @@ class _TodayFortuneScreenState extends State<TodayFortuneScreen> {
       ),
     );
 
-    // 광고 미시청 시 로딩 상태 해제
     setState(() {
       _isLoading = false;
     });
@@ -112,12 +122,15 @@ class _TodayFortuneScreenState extends State<TodayFortuneScreen> {
     });
 
     try {
-      final languageService = Provider.of<LanguageService>(context, listen: false);
-      final fortune = await ChatGPTService.generateTodayFortune(profile, languageService.currentLocale.languageCode);
+      final languageService =
+          Provider.of<LanguageService>(context, listen: false);
+      final fortune = await ChatGPTService.generateTodayFortune(
+          profile, languageService.currentLocale.languageCode);
       setState(() {
         _fortuneResult = fortune;
         _isLoading = false;
       });
+      _saveReport(fortune);
     } catch (e) {
       setState(() {
         _isLoading = false;
@@ -126,7 +139,8 @@ class _TodayFortuneScreenState extends State<TodayFortuneScreen> {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text(AppLocalizations.of(context)!.fortuneGenerationError(e.toString())),
+            content: Text(AppLocalizations.of(context)!
+                .fortuneGenerationError(e.toString())),
             backgroundColor: Colors.red,
           ),
         );
@@ -140,11 +154,23 @@ class _TodayFortuneScreenState extends State<TodayFortuneScreen> {
     final profile = _profileService.currentProfile;
 
     if (profile?.hasCompleteProfile != true) {
-      return _buildProfileRequiredScreen(localizations.profileRequired, localizations.profileRequiredMessage(localizations.todayFortune));
+      return AppProfileRequiredScreen(
+        appBarTitle: localizations.todayFortune,
+        title: localizations.profileRequired,
+        message: localizations.profileRequiredMessage(localizations.todayFortune),
+        actionLabel: localizations.goToProfileSettings,
+        onAction: () => Navigator.pop(context),
+      );
     }
 
     if (!profile!.hasPalmImages) {
-      return _buildProfileRequiredScreen(localizations.palmImageRequired, localizations.palmImageRequiredMessage(localizations.todayFortune));
+      return AppProfileRequiredScreen(
+        appBarTitle: localizations.todayFortune,
+        title: localizations.palmImageRequired,
+        message: localizations.palmImageRequiredMessage(localizations.todayFortune),
+        actionLabel: localizations.goToProfileSettings,
+        onAction: () => Navigator.pop(context),
+      );
     }
 
     return Scaffold(
@@ -157,12 +183,13 @@ class _TodayFortuneScreenState extends State<TodayFortuneScreen> {
             fontWeight: FontWeight.bold,
           ),
         ),
-        backgroundColor: AppColors.surface,
+        backgroundColor: Colors.transparent,
         elevation: 0,
         iconTheme: const IconThemeData(color: AppColors.textPrimary),
         actions: [
           IconButton(
             icon: const Icon(Icons.refresh),
+            tooltip: localizations.refresh,
             onPressed: _showAdAndGenerate,
           ),
         ],
@@ -172,11 +199,7 @@ class _TodayFortuneScreenState extends State<TodayFortuneScreen> {
           gradient: LinearGradient(
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
-            colors: [
-              AppColors.background,
-              AppColors.surface,
-              AppColors.surfaceLight,
-            ],
+            colors: AppColors.backgroundGradient,
           ),
         ),
         child: SafeArea(
@@ -185,15 +208,32 @@ class _TodayFortuneScreenState extends State<TodayFortuneScreen> {
             child: Column(
               children: [
                 _buildDateCard(),
-                const SizedBox(height: 20),
+                const SizedBox(height: 16),
                 _buildProfileSummaryCard(profile),
                 const SizedBox(height: 20),
                 if (_isLoading)
                   _buildLoadingWidget()
                 else if (_fortuneResult != null)
-                  _buildFortuneResultCard()
+                  FortuneResultView(
+                    result: _fortuneResult!,
+                    onShare: _shareFortune,
+                  )
                 else
                   _buildGenerateButton(),
+                if (_fortuneResult != null) ...[
+                  const SizedBox(height: 16),
+                  _buildActionButtons(),
+                  const SizedBox(height: 12),
+                  Text(
+                    localizations.fortuneDisclaimer,
+                    style: const TextStyle(
+                      color: Colors.white54,
+                      fontSize: 11,
+                      fontStyle: FontStyle.italic,
+                    ),
+                    textAlign: TextAlign.center,
+                  ),
+                ],
               ],
             ),
           ),
@@ -202,115 +242,92 @@ class _TodayFortuneScreenState extends State<TodayFortuneScreen> {
     );
   }
 
-  Widget _buildProfileRequiredScreen(String title, String message) {
+  Widget _buildActionButtons() {
     final localizations = AppLocalizations.of(context)!;
-    return Scaffold(
-      backgroundColor: AppColors.background,
-      appBar: AppBar(
-        title: Text(
-          localizations.todayFortune,
-          style: const TextStyle(
-            color: AppColors.textPrimary,
-            fontWeight: FontWeight.bold,
+    return Row(
+      children: [
+        Expanded(
+          child: _buildActionButton(
+            icon: Icons.copy,
+            label: localizations.copyResult,
+            onTap: _copyResult,
+            color: AppColors.surfaceLight,
           ),
         ),
-        backgroundColor: AppColors.surface,
-        elevation: 0,
-        iconTheme: const IconThemeData(color: AppColors.textPrimary),
-      ),
-      body: Container(
-        decoration: const BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            colors: [
-              AppColors.background,
-              AppColors.surface,
-              AppColors.surfaceLight,
+        const SizedBox(width: 10),
+        Expanded(
+          child: _buildActionButton(
+            icon: Icons.share,
+            label: localizations.shareResult,
+            onTap: _shareFortune,
+            color: AppColors.accent,
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildActionButton({
+    required IconData icon,
+    required String label,
+    required VoidCallback onTap,
+    required Color color,
+  }) {
+    return Material(
+      color: color,
+      borderRadius: AppRadius.mdAll,
+      child: InkWell(
+        borderRadius: AppRadius.mdAll,
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(vertical: 12),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Icon(icon, color: AppColors.textOnPrimary, size: 18),
+              const SizedBox(width: 8),
+              Text(
+                label,
+                style: const TextStyle(
+                  color: AppColors.textOnPrimary,
+                  fontWeight: FontWeight.w600,
+                  fontSize: 13,
+                ),
+              ),
             ],
           ),
         ),
-        child: Center(
-          child: Container(
-            margin: const EdgeInsets.all(20),
-            padding: const EdgeInsets.all(30),
-            decoration: BoxDecoration(
-              color: AppColors.cardBackground,
-              borderRadius: BorderRadius.circular(15),
-              border: Border.all(color: AppColors.cardBorder),
-            ),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                const Icon(
-                  Icons.auto_awesome,
-                  size: 80,
-                  color: AppColors.accent,
-                ),
-                const SizedBox(height: 20),
-                Text(
-                  title,
-                  style: const TextStyle(
-                    color: AppColors.textPrimary,
-                    fontSize: 20,
-                    fontWeight: FontWeight.bold,
-                  ),
-                  textAlign: TextAlign.center,
-                ),
-                const SizedBox(height: 10),
-                Text(
-                  message,
-                  style: const TextStyle(
-                    color: AppColors.textSecondary,
-                    fontSize: 16,
-                  ),
-                  textAlign: TextAlign.center,
-                ),
-                const SizedBox(height: 30),
-                ElevatedButton(
-                  onPressed: () => Navigator.pop(context),
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: AppColors.accent,
-                    foregroundColor: Colors.white,
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 30,
-                      vertical: 15,
-                    ),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(10),
-                    ),
-                  ),
-                  child: Text(
-                    localizations.goToProfileSettings,
-                    style: const TextStyle(fontWeight: FontWeight.bold),
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ),
       ),
     );
   }
 
-  Widget _buildDateCard() {
-    final localizations = AppLocalizations.of(context)!;
-    final now = DateTime.now();
+  Future<void> _copyResult() async {
+    if (_fortuneResult != null) {
+      await Clipboard.setData(
+          ClipboardData(text: _fortuneResult!.toShareText()));
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(AppLocalizations.of(context)!.copiedToClipboard),
+            backgroundColor: AppColors.surfaceLight,
+          ),
+        );
+      }
+    }
+  }
 
+  Widget _buildDateCard() {
+    final now = DateTime.now();
     return Container(
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
         color: AppColors.cardBackground,
-        borderRadius: BorderRadius.circular(15),
+        borderRadius: AppRadius.lgAll,
         border: Border.all(color: AppColors.cardBorder),
       ),
       child: Row(
         children: [
-          const Icon(
-            Icons.calendar_today,
-            color: AppColors.accent,
-            size: 40,
-          ),
+          const Icon(Icons.calendar_today, color: AppColors.accent, size: 40),
           const SizedBox(width: 15),
           Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -318,7 +335,8 @@ class _TodayFortuneScreenState extends State<TodayFortuneScreen> {
               Consumer<LanguageService>(
                 builder: (context, languageService, child) {
                   return Text(
-                    DateFormatter.formatYearMonthDayWithWeekday(now, languageService.currentLocale.languageCode),
+                    DateFormatter.formatYearMonthDayWithWeekday(
+                        now, languageService.currentLocale.languageCode),
                     style: const TextStyle(
                       color: AppColors.textPrimary,
                       fontSize: 18,
@@ -329,11 +347,9 @@ class _TodayFortuneScreenState extends State<TodayFortuneScreen> {
               ),
               const SizedBox(height: 5),
               Text(
-                localizations.todayFortune,
+                AppLocalizations.of(context)!.todayFortune,
                 style: const TextStyle(
-                  color: AppColors.textSecondary,
-                  fontSize: 14,
-                ),
+                    color: AppColors.textSecondary, fontSize: 14),
               ),
             ],
           ),
@@ -347,7 +363,7 @@ class _TodayFortuneScreenState extends State<TodayFortuneScreen> {
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
         color: AppColors.cardBackground,
-        borderRadius: BorderRadius.circular(15),
+        borderRadius: AppRadius.lgAll,
         border: Border.all(color: AppColors.cardBorder),
       ),
       child: Column(
@@ -355,14 +371,11 @@ class _TodayFortuneScreenState extends State<TodayFortuneScreen> {
         children: [
           Row(
             children: [
-              const Icon(
-                Icons.person,
-                color: AppColors.accent,
-                size: 24,
-              ),
+              const Icon(Icons.person, color: AppColors.accent, size: 24),
               const SizedBox(width: 10),
               Text(
-                AppLocalizations.of(context)!.profileInfoTitle(profile.name ?? ''),
+                AppLocalizations.of(context)!
+                    .profileInfoTitle(profile.name ?? ''),
                 style: const TextStyle(
                   color: AppColors.textPrimary,
                   fontSize: 16,
@@ -375,52 +388,17 @@ class _TodayFortuneScreenState extends State<TodayFortuneScreen> {
           Row(
             children: [
               Expanded(
-                child: _buildInfoItem(AppLocalizations.of(context)!.ageLabel, AppLocalizations.of(context)!.ageYears(profile.age ?? 0)),
+                child: _buildInfoItem(
+                    AppLocalizations.of(context)!.ageLabel,
+                    AppLocalizations.of(context)!
+                        .ageYears(profile.age ?? 0)),
               ),
               Expanded(
-                child: _buildInfoItem(AppLocalizations.of(context)!.genderLabel, profile.gender ?? ''),
+                child: _buildInfoItem(AppLocalizations.of(context)!.genderLabel,
+                    profile.gender ?? ''),
               ),
             ],
           ),
-          const SizedBox(height: 10),
-          Row(
-            children: [
-              Expanded(
-                child: _buildInfoItem(AppLocalizations.of(context)!.zodiacSignLabel, profile.zodiacSign ?? ''),
-              ),
-              Expanded(
-                child: _buildInfoItem(AppLocalizations.of(context)!.chineseZodiacLabel, profile.chineseZodiac ?? ''),
-              ),
-            ],
-          ),
-          if (profile.fourPillars.isNotEmpty) ...[
-            const SizedBox(height: 15),
-            Container(
-              padding: const EdgeInsets.all(10),
-              decoration: BoxDecoration(
-                color: AppColors.accent.withValues(alpha: 0.2),
-                borderRadius: BorderRadius.circular(8),
-              ),
-              child: Row(
-                children: [
-                  const Icon(
-                    Icons.stars,
-                    color: AppColors.accent,
-                    size: 16,
-                  ),
-                  const SizedBox(width: 8),
-                  Text(
-                    '${AppLocalizations.of(context)!.fourPillars}: ${profile.fourPillars['year']} ${profile.fourPillars['month']} ${profile.fourPillars['day']} ${profile.fourPillars['hour']}',
-                    style: const TextStyle(
-                      color: AppColors.textPrimary,
-                      fontSize: 12,
-                      fontFamily: 'monospace',
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ],
         ],
       ),
     );
@@ -430,120 +408,23 @@ class _TodayFortuneScreenState extends State<TodayFortuneScreen> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(
-          label,
-          style: const TextStyle(
-            color: AppColors.textSecondary,
-            fontSize: 12,
-          ),
-        ),
+        Text(label,
+            style: const TextStyle(color: AppColors.textSecondary, fontSize: 12)),
         const SizedBox(height: 2),
-        Text(
-          value,
-          style: const TextStyle(
-            color: AppColors.textPrimary,
-            fontSize: 14,
-            fontWeight: FontWeight.bold,
-          ),
-        ),
+        Text(value,
+            style: const TextStyle(
+                color: AppColors.textPrimary,
+                fontSize: 14,
+                fontWeight: FontWeight.bold)),
       ],
     );
   }
 
   Widget _buildLoadingWidget() {
     final localizations = AppLocalizations.of(context)!;
-    return Container(
-      padding: const EdgeInsets.all(40),
-      decoration: BoxDecoration(
-        color: AppColors.cardBackground,
-        borderRadius: BorderRadius.circular(15),
-        border: Border.all(color: AppColors.cardBorder),
-      ),
-      child: Column(
-        children: [
-          const CircularProgressIndicator(
-            valueColor: AlwaysStoppedAnimation<Color>(AppColors.accent),
-          ),
-          const SizedBox(height: 20),
-          Text(
-            localizations.generatingTodayFortune,
-            style: const TextStyle(
-              color: AppColors.textSecondary,
-              fontSize: 14,
-            ),
-            textAlign: TextAlign.center,
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildFortuneResultCard() {
-    final localizations = AppLocalizations.of(context)!;
-    return Container(
-      padding: const EdgeInsets.all(20),
-      decoration: BoxDecoration(
-        color: AppColors.cardBackground,
-        borderRadius: BorderRadius.circular(15),
-        border: Border.all(color: AppColors.cardBorder),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              const Icon(
-                Icons.auto_awesome,
-                color: AppColors.accent,
-                size: 24,
-              ),
-              const SizedBox(width: 10),
-              Text(
-                localizations.todayFortune,
-                style: const TextStyle(
-                  color: AppColors.textPrimary,
-                  fontSize: 18,
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
-              const Spacer(),
-              IconButton(
-                icon: const Icon(
-                  Icons.share,
-                  color: AppColors.textSecondary,
-                  size: 20,
-                ),
-                onPressed: _shareFortune,
-              ),
-            ],
-          ),
-          const SizedBox(height: 15),
-          Container(
-            padding: const EdgeInsets.all(15),
-            decoration: BoxDecoration(
-              color: AppColors.surfaceLight.withValues(alpha: 0.5),
-              borderRadius: BorderRadius.circular(10),
-            ),
-            child: Text(
-              _fortuneResult!,
-              style: const TextStyle(
-                color: AppColors.textPrimary,
-                fontSize: 14,
-                height: 1.6,
-              ),
-            ),
-          ),
-          const SizedBox(height: 15),
-          Text(
-            localizations.fortuneDisclaimer,
-            style: const TextStyle(
-              color: Colors.white54,
-              fontSize: 11,
-              fontStyle: FontStyle.italic,
-            ),
-          ),
-        ],
-      ),
+    return AppLoadingWidget(
+      message: localizations.generatingTodayFortune,
+      subMessage: 'GPT-5.2 Deep Analysis...',
     );
   }
 
@@ -553,16 +434,12 @@ class _TodayFortuneScreenState extends State<TodayFortuneScreen> {
       padding: const EdgeInsets.all(30),
       decoration: BoxDecoration(
         color: AppColors.cardBackground,
-        borderRadius: BorderRadius.circular(15),
+        borderRadius: AppRadius.lgAll,
         border: Border.all(color: AppColors.cardBorder),
       ),
       child: Column(
         children: [
-          const Icon(
-            Icons.auto_awesome,
-            size: 60,
-            color: AppColors.accent,
-          ),
+          const Icon(Icons.auto_awesome, size: 60, color: AppColors.accent),
           const SizedBox(height: 20),
           Text(
             localizations.viewFortune,
@@ -576,9 +453,7 @@ class _TodayFortuneScreenState extends State<TodayFortuneScreen> {
           Text(
             localizations.todayFortuneAnalysisDescription,
             style: const TextStyle(
-              color: AppColors.textSecondary,
-              fontSize: 14,
-            ),
+                color: AppColors.textSecondary, fontSize: 14),
             textAlign: TextAlign.center,
           ),
           const SizedBox(height: 30),
@@ -591,21 +466,26 @@ class _TodayFortuneScreenState extends State<TodayFortuneScreen> {
                 foregroundColor: Colors.white,
                 padding: const EdgeInsets.symmetric(vertical: 15),
                 shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(10),
-                ),
+                    borderRadius: AppRadius.mdAll),
               ),
               child: Text(
                 localizations.generateTodayFortune,
                 style: const TextStyle(
-                  fontSize: 16,
-                  fontWeight: FontWeight.bold,
-                ),
+                    fontSize: 16, fontWeight: FontWeight.bold),
               ),
             ),
           ),
         ],
       ),
     );
+  }
+
+  void _saveReport(FortuneResult result) {
+    context.read<ReportHistoryService>().save(
+          type: ReportType.todayFortune,
+          result: result,
+        );
+    context.read<FeatureUsageService>().recordUsage(ReportType.todayFortune);
   }
 
   void _shareFortune() {
@@ -616,13 +496,12 @@ class _TodayFortuneScreenState extends State<TodayFortuneScreen> {
       final shareText = '''
 ${localizations.shareTodayFortuneTitle(profile.name ?? '', '${now.year}.${now.month}.${now.day}')}
 
-$_fortuneResult
+${_fortuneResult!.toShareText()}
 
 ${localizations.shareAppFooter}
       ''';
-      
-      // Share 기능 구현 (share_plus 패키지 사용)
-      // Share.share(shareText);
+
+      Share.share(shareText);
     }
   }
 }

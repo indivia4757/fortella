@@ -41,9 +41,9 @@ class ImageService {
     }
   }
 
-  static String convertToBase64(File imageFile) {
+  static Future<String> convertToBase64(File imageFile) async {
     try {
-      final bytes = imageFile.readAsBytesSync();
+      final bytes = await imageFile.readAsBytes();
       return base64Encode(bytes);
     } catch (e) {
       throw Exception('이미지를 Base64로 변환하는 중 오류 발생: $e');

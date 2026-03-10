@@ -3,9 +3,15 @@ import 'dart:math' as math;
 import '../services/user_profile_service.dart';
 import '../services/ad_service.dart';
 import '../config/app_colors.dart';
+import '../config/app_theme.dart';
 import '../l10n/app_localizations.dart';
 import '../utils/date_formatter.dart';
 import '../services/language_service.dart';
+import '../widgets/common_states.dart';
+import '../models/fortune_result.dart';
+import '../models/report_history.dart';
+import '../services/report_history_service.dart';
+import '../services/feature_usage_service.dart';
 import 'package:provider/provider.dart';
 
 class BiorhythmScreen extends StatefulWidget {
@@ -22,36 +28,36 @@ class _BiorhythmScreenState extends State<BiorhythmScreen> {
   bool _isLoading = false;
   Map<String, double>? _biorhythmResult;
 
+  @override
+  void initState() {
+    super.initState();
+    _adService.loadRewardedAd();
+  }
+
   Future<void> _showAdAndGenerate() async {
     final profile = _profileService.currentProfile;
     if (profile?.birthDate == null) {
       return;
     }
 
-    // 광고 초기화 및 로드
-    await AdService.initialize();
-    final adLoaded = await _adService.loadInterstitialAd();
-
-    // 광고 시청 상태 초기화
     _adService.resetAdWatchedStatus();
 
-    // 광고가 성공적으로 로드되었으면 표시
-    if (adLoaded && _adService.isInterstitialAdReady) {
-      await _adService.showInterstitialAd(
+    if (_adService.isRewardedAdReady) {
+      await _adService.showRewardedAd(
         onAdWatched: () async {
-          // 광고를 실제로 시청한 경우에만 바이오리듬 생성
           _generateBiorhythm();
         },
         onAdClosed: () {
-          // 광고가 닫혔지만 시청하지 않은 경우 경고 표시
           if (!_adService.wasAdWatched && mounted) {
             _showAdRequiredDialog();
           }
         },
       );
     } else {
-      // 광고가 준비되지 않은 경우 경고 표시 후 화면 닫기
-      if (mounted) {
+      await _adService.loadRewardedAd();
+      if (_adService.isRewardedAdReady) {
+        _showAdAndGenerate();
+      } else if (mounted) {
         _showAdRequiredDialog();
       }
     }
@@ -74,6 +80,26 @@ class _BiorhythmScreenState extends State<BiorhythmScreen> {
       _biorhythmResult = biorhythm;
       _isLoading = false;
     });
+    _saveReport(biorhythm);
+  }
+
+  void _saveReport(Map<String, double> biorhythm) {
+    final physical = ((math.sin(biorhythm['physical'] ?? 0) + 1) / 2 * 100).round();
+    final emotional = ((math.sin(biorhythm['emotional'] ?? 0) + 1) / 2 * 100).round();
+    final intellectual = ((math.sin(biorhythm['intellectual'] ?? 0) + 1) / 2 * 100).round();
+    final avg = ((physical + emotional + intellectual) / 3).round();
+
+    final result = FortuneResult(
+      title: 'Biorhythm',
+      overallSummary: 'P:$physical% E:$emotional% I:$intellectual%',
+      overallScore: avg,
+      sections: [],
+    );
+    context.read<ReportHistoryService>().save(
+          type: ReportType.biorhythm,
+          result: result,
+        );
+    context.read<FeatureUsageService>().recordUsage(ReportType.biorhythm);
   }
 
   void _showAdRequiredDialog() {
@@ -127,7 +153,14 @@ class _BiorhythmScreenState extends State<BiorhythmScreen> {
     final profile = _profileService.currentProfile;
 
     if (profile?.birthDate == null) {
-      return _buildProfileRequiredScreen();
+      return AppProfileRequiredScreen(
+        appBarTitle: localizations.biorhythm,
+        icon: Icons.person_outline,
+        title: localizations.profileRequired,
+        message: localizations.profileRequiredMessage(localizations.biorhythm),
+        actionLabel: localizations.goToProfileSettings,
+        onAction: () => Navigator.pop(context),
+      );
     }
 
     return Scaffold(
@@ -140,13 +173,14 @@ class _BiorhythmScreenState extends State<BiorhythmScreen> {
             fontWeight: FontWeight.bold,
           ),
         ),
-        backgroundColor: AppColors.surface,
+        backgroundColor: Colors.transparent,
         elevation: 0,
         iconTheme: const IconThemeData(color: AppColors.textPrimary),
         actions: _biorhythmResult != null
             ? [
                 IconButton(
                   icon: const Icon(Icons.refresh),
+                  tooltip: localizations.refresh,
                   onPressed: _showAdAndGenerate,
                 ),
               ]
@@ -191,104 +225,13 @@ class _BiorhythmScreenState extends State<BiorhythmScreen> {
     );
   }
 
-  Widget _buildProfileRequiredScreen() {
-    final localizations = AppLocalizations.of(context)!;
-    return Scaffold(
-      backgroundColor: AppColors.background,
-      appBar: AppBar(
-        title: Text(
-          localizations.biorhythm,
-          style: const TextStyle(
-            color: AppColors.textPrimary,
-            fontWeight: FontWeight.bold,
-          ),
-        ),
-        backgroundColor: AppColors.surface,
-        elevation: 0,
-        iconTheme: const IconThemeData(color: AppColors.textPrimary),
-      ),
-      body: Container(
-        decoration: const BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            colors: [
-              AppColors.background,
-              AppColors.surface,
-              AppColors.surfaceLight,
-            ],
-          ),
-        ),
-        child: Center(
-          child: Container(
-            margin: const EdgeInsets.all(20),
-            padding: const EdgeInsets.all(30),
-            decoration: BoxDecoration(
-              color: AppColors.cardBackground,
-              borderRadius: BorderRadius.circular(15),
-              border: Border.all(color: AppColors.cardBorder),
-            ),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                const Icon(
-                  Icons.person_outline,
-                  size: 80,
-                  color: AppColors.accent,
-                ),
-                const SizedBox(height: 20),
-                Text(
-                  localizations.profileRequired,
-                  style: const TextStyle(
-                    color: AppColors.textPrimary,
-                    fontSize: 20,
-                    fontWeight: FontWeight.bold,
-                  ),
-                  textAlign: TextAlign.center,
-                ),
-                const SizedBox(height: 10),
-                Text(
-                  localizations.profileRequiredMessage(localizations.biorhythm),
-                  style: const TextStyle(
-                    color: AppColors.textSecondary,
-                    fontSize: 16,
-                  ),
-                  textAlign: TextAlign.center,
-                ),
-                const SizedBox(height: 30),
-                ElevatedButton(
-                  onPressed: () => Navigator.pop(context),
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: AppColors.accent,
-                    foregroundColor: Colors.white,
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 30,
-                      vertical: 15,
-                    ),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(10),
-                    ),
-                  ),
-                  child: Text(
-                    localizations.goToProfileSettings,
-                    style: const TextStyle(fontWeight: FontWeight.bold),
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-
   Widget _buildDateSelector() {
     final localizations = AppLocalizations.of(context)!;
     return Container(
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
         color: AppColors.cardBackground,
-        borderRadius: BorderRadius.circular(15),
+        borderRadius: AppRadius.lgAll,
         border: Border.all(color: AppColors.cardBorder),
       ),
       child: Column(
@@ -308,7 +251,7 @@ class _BiorhythmScreenState extends State<BiorhythmScreen> {
               width: double.infinity,
               padding: const EdgeInsets.all(15),
               decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(10),
+                borderRadius: AppRadius.mdAll,
                 border: Border.all(color: AppColors.divider),
               ),
               child: Consumer<LanguageService>(
@@ -355,7 +298,7 @@ class _BiorhythmScreenState extends State<BiorhythmScreen> {
         padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
         decoration: BoxDecoration(
           color: isSelected ? AppColors.accent : Colors.transparent,
-          borderRadius: BorderRadius.circular(20),
+          borderRadius: AppRadius.xlAll,
           border: Border.all(
             color: isSelected ? AppColors.accent : AppColors.divider,
           ),
@@ -406,7 +349,7 @@ class _BiorhythmScreenState extends State<BiorhythmScreen> {
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
         color: AppColors.cardBackground,
-        borderRadius: BorderRadius.circular(15),
+        borderRadius: AppRadius.lgAll,
         border: Border.all(color: AppColors.cardBorder),
       ),
       child: Column(
@@ -438,7 +381,7 @@ class _BiorhythmScreenState extends State<BiorhythmScreen> {
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
         color: AppColors.cardBackground,
-        borderRadius: BorderRadius.circular(15),
+        borderRadius: AppRadius.lgAll,
         border: Border.all(color: AppColors.cardBorder),
       ),
       child: Column(
@@ -537,7 +480,7 @@ class _BiorhythmScreenState extends State<BiorhythmScreen> {
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
         color: AppColors.cardBackground,
-        borderRadius: BorderRadius.circular(15),
+        borderRadius: AppRadius.lgAll,
         border: Border.all(color: AppColors.cardBorder),
       ),
       child: Column(
@@ -556,7 +499,7 @@ class _BiorhythmScreenState extends State<BiorhythmScreen> {
             padding: const EdgeInsets.all(15),
             decoration: BoxDecoration(
               color: AppColors.accent.withValues(alpha: 0.2),
-              borderRadius: BorderRadius.circular(10),
+              borderRadius: AppRadius.mdAll,
               border: Border.all(color: AppColors.accent.withValues(alpha: 0.3)),
             ),
             child: Text(
@@ -591,30 +534,7 @@ class _BiorhythmScreenState extends State<BiorhythmScreen> {
 
   Widget _buildLoadingWidget() {
     final localizations = AppLocalizations.of(context)!;
-    return Container(
-      padding: const EdgeInsets.all(40),
-      decoration: BoxDecoration(
-        color: AppColors.cardBackground,
-        borderRadius: BorderRadius.circular(15),
-        border: Border.all(color: AppColors.cardBorder),
-      ),
-      child: Column(
-        children: [
-          const CircularProgressIndicator(
-            valueColor: AlwaysStoppedAnimation<Color>(AppColors.accent),
-          ),
-          const SizedBox(height: 20),
-          Text(
-            localizations.calculatingBiorhythm,
-            style: const TextStyle(
-              color: AppColors.textSecondary,
-              fontSize: 14,
-            ),
-            textAlign: TextAlign.center,
-          ),
-        ],
-      ),
-    );
+    return AppLoadingWidget(message: localizations.calculatingBiorhythm);
   }
 
   Widget _buildGenerateButton() {
@@ -623,7 +543,7 @@ class _BiorhythmScreenState extends State<BiorhythmScreen> {
       padding: const EdgeInsets.all(30),
       decoration: BoxDecoration(
         color: AppColors.cardBackground,
-        borderRadius: BorderRadius.circular(15),
+        borderRadius: AppRadius.lgAll,
         border: Border.all(color: AppColors.cardBorder),
       ),
       child: Column(
@@ -665,7 +585,7 @@ class _BiorhythmScreenState extends State<BiorhythmScreen> {
                 foregroundColor: Colors.white,
                 padding: const EdgeInsets.symmetric(vertical: 15),
                 shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(10),
+                  borderRadius: AppRadius.mdAll,
                 ),
               ),
               child: Text(

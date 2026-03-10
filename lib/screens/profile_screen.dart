@@ -3,7 +3,9 @@ import 'package:image_picker/image_picker.dart';
 import 'dart:io';
 import '../services/user_profile_service.dart';
 import '../config/app_colors.dart';
+import '../config/app_theme.dart';
 import '../l10n/app_localizations.dart';
+import '../widgets/common_states.dart';
 import 'package:flutter/material.dart' as material;
 import '../utils/date_formatter.dart';
 import '../services/language_service.dart';
@@ -160,53 +162,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
   }
 
   void _showErrorDialog(String message) {
-    final localizations = AppLocalizations.of(context)!;
-    showDialog(
-      context: context,
-      barrierDismissible: true,
-      builder: (context) => AlertDialog(
-        backgroundColor: AppColors.surface,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(20),
-        ),
-        title: Text(
-          localizations.notification,
-          style: const TextStyle(
-            color: AppColors.textPrimary,
-            fontSize: 16,
-            fontWeight: FontWeight.bold,
-          ),
-        ),
-        content: Text(
-          message,
-          style: const TextStyle(
-            color: AppColors.textSecondary,
-            fontSize: 15,
-          ),
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context),
-            style: TextButton.styleFrom(
-              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
-              backgroundColor: AppColors.accent.withValues(alpha: 0.1),
-              side: BorderSide(color: AppColors.accent, width: 1),
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(10),
-              ),
-            ),
-            child: Text(
-              localizations.ok,
-              style: const TextStyle(
-                color: AppColors.accent,
-                fontSize: 15,
-                fontWeight: FontWeight.bold,
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
+    final l10n = AppLocalizations.of(context)!;
+    showAppErrorDialog(context, title: l10n.notification, message: message, buttonText: l10n.ok);
   }
 
   @override
@@ -224,7 +181,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
             fontWeight: FontWeight.bold,
           ),
         ),
-        backgroundColor: AppColors.surface,
+        backgroundColor: Colors.transparent,
         elevation: 0,
         iconTheme: const IconThemeData(color: AppColors.primary),
       ),
@@ -271,7 +228,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
         color: AppColors.cardBackground,
-        borderRadius: BorderRadius.circular(15),
+        borderRadius: AppRadius.lgAll,
         border: Border.all(color: AppColors.cardBorder),
       ),
       child: Column(
@@ -297,11 +254,11 @@ class _ProfileScreenState extends State<ProfileScreen> {
               hintText: localizations.nameHint,
               hintStyle: const TextStyle(color: AppColors.textTertiary),
               enabledBorder: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(10),
+                borderRadius: AppRadius.mdAll,
                 borderSide: BorderSide(color: AppColors.cardBorder),
               ),
               focusedBorder: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(10),
+                borderRadius: AppRadius.mdAll,
                 borderSide: const BorderSide(color: AppColors.accent),
               ),
             ),
@@ -318,11 +275,11 @@ class _ProfileScreenState extends State<ProfileScreen> {
               hintText: localizations.chineseNameHint,
               hintStyle: const TextStyle(color: AppColors.textTertiary),
               enabledBorder: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(10),
+                borderRadius: AppRadius.mdAll,
                 borderSide: BorderSide(color: AppColors.cardBorder),
               ),
               focusedBorder: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(10),
+                borderRadius: AppRadius.mdAll,
                 borderSide: const BorderSide(color: AppColors.accent),
               ),
               helperText: localizations.chineseNameHelper,
@@ -382,9 +339,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
           const SizedBox(height: 15),
 
           // 국가 선택
-          const Text(
-            '국가',
-            style: TextStyle(
+          Text(
+            localizations.countryLabel,
+            style: const TextStyle(
               color: AppColors.textSecondary,
               fontSize: 16,
             ),
@@ -399,36 +356,35 @@ class _ProfileScreenState extends State<ProfileScreen> {
   Widget _buildCountryDropdown() {
     final localizations = AppLocalizations.of(context)!;
     
-    // 국가 목록 (한국어)
     final countries = [
-      '대한민국',
-      '미국',
-      '중국',
-      '일본',
-      '영국',
-      '프랑스',
-      '독일',
-      '캐나다',
-      '호주',
-      '대만',
-      '홍콩',
-      '싱가포르',
-      '태국',
-      '베트남',
-      '기타',
+      localizations.countrySouthKorea,
+      localizations.countryUSA,
+      localizations.countryChina,
+      localizations.countryJapan,
+      localizations.countryUK,
+      localizations.countryFrance,
+      localizations.countryGermany,
+      localizations.countryCanada,
+      localizations.countryAustralia,
+      localizations.countryTaiwan,
+      localizations.countryHongKong,
+      localizations.countrySingapore,
+      localizations.countryThailand,
+      localizations.countryVietnam,
+      localizations.countryOther,
     ];
 
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 4),
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(10),
+        borderRadius: AppRadius.mdAll,
         border: Border.all(color: AppColors.cardBorder),
       ),
       child: DropdownButtonHideUnderline(
         child: DropdownButton<String>(
           value: _selectedCountry,
           hint: Text(
-            '국가를 선택하세요',
+            localizations.selectCountry,
             style: const TextStyle(color: AppColors.textTertiary),
           ),
           isExpanded: true,
@@ -472,7 +428,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
             width: double.infinity,
             padding: const EdgeInsets.all(15),
             decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(10),
+              borderRadius: AppRadius.mdAll,
               border: Border.all(color: AppColors.cardBorder),
             ),
             child: Text(
@@ -500,7 +456,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
         padding: const EdgeInsets.symmetric(vertical: 12),
         decoration: BoxDecoration(
           color: isSelected ? AppColors.accent : Colors.transparent,
-          borderRadius: BorderRadius.circular(10),
+          borderRadius: AppRadius.mdAll,
           border: Border.all(
             color: isSelected ? AppColors.accent : AppColors.cardBorder,
           ),
@@ -525,7 +481,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
         color: AppColors.cardBackground,
-        borderRadius: BorderRadius.circular(15),
+        borderRadius: AppRadius.lgAll,
         border: Border.all(color: AppColors.cardBorder),
       ),
       child: Column(
@@ -556,7 +512,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
         color: AppColors.cardBackground,
-        borderRadius: BorderRadius.circular(15),
+        borderRadius: AppRadius.lgAll,
         border: Border.all(color: AppColors.cardBorder),
       ),
       child: Column(
@@ -571,28 +527,6 @@ class _ProfileScreenState extends State<ProfileScreen> {
             ),
           ),
           const SizedBox(height: 15),
-          _buildInfoRow(localizations.zodiacSign, profile.zodiacSign ?? ''),
-          _buildInfoRow(localizations.chineseZodiac, profile.chineseZodiac ?? ''),
-          if (profile.fourPillars.isNotEmpty) ...[
-            const SizedBox(height: 10),
-            Text(
-              localizations.fourPillars,
-              style: const TextStyle(
-                color: AppColors.accent,
-                fontSize: 16,
-                fontWeight: FontWeight.bold,
-              ),
-            ),
-            const SizedBox(height: 8),
-            Text(
-              '${profile.fourPillars['year']} ${profile.fourPillars['month']} ${profile.fourPillars['day']} ${profile.fourPillars['hour']}',
-              style: const TextStyle(
-                color: AppColors.textPrimary,
-                fontSize: 16,
-                fontFamily: 'monospace',
-              ),
-            ),
-          ],
         ],
       ),
     );
@@ -605,7 +539,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
         color: AppColors.cardBackground,
-        borderRadius: BorderRadius.circular(15),
+        borderRadius: AppRadius.lgAll,
         border: Border.all(color: AppColors.cardBorder),
       ),
       child: Column(
@@ -652,16 +586,20 @@ class _ProfileScreenState extends State<ProfileScreen> {
           height: 120,
           decoration: BoxDecoration(
             color: AppColors.cardBackground,
-            borderRadius: BorderRadius.circular(10),
+            borderRadius: AppRadius.mdAll,
             border: Border.all(color: AppColors.cardBorder),
           ),
           child: image != null && image.existsSync()
-              ? ClipRRect(
-                  borderRadius: BorderRadius.circular(10),
-                  child: Image.file(
-                    image,
-                    fit: BoxFit.cover,
-                    width: double.infinity,
+              ? Semantics(
+                  label: title,
+                  image: true,
+                  child: ClipRRect(
+                    borderRadius: AppRadius.mdAll,
+                    child: Image.file(
+                      image,
+                      fit: BoxFit.cover,
+                      width: double.infinity,
+                    ),
                   ),
                 )
               : const Center(
@@ -769,7 +707,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
         return AlertDialog(
           backgroundColor: AppColors.surface,
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(20),
+            borderRadius: AppRadius.xlAll,
           ),
           titlePadding: const EdgeInsets.fromLTRB(24, 20, 24, 16),
           title: Text(
@@ -826,7 +764,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 padding: const EdgeInsets.all(8),
                 decoration: BoxDecoration(
                   color: AppColors.accent.withValues(alpha: 0.1),
-                  borderRadius: BorderRadius.circular(8),
+                  borderRadius: AppRadius.smAll,
                 ),
                 child: Icon(
                   icon,
@@ -887,7 +825,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
         return AlertDialog(
           backgroundColor: AppColors.surface,
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(20),
+            borderRadius: AppRadius.xlAll,
           ),
           title: Text(
             localizations.deleteImageTitle,
@@ -911,7 +849,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
                 side: BorderSide(color: AppColors.divider, width: 1),
                 shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(10),
+                  borderRadius: AppRadius.mdAll,
                 ),
               ),
               child: Text(
@@ -930,7 +868,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 backgroundColor: Colors.red.withValues(alpha: 0.1),
                 side: const BorderSide(color: Colors.red, width: 1),
                 shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(10),
+                  borderRadius: AppRadius.mdAll,
                 ),
               ),
               child: Text(
@@ -989,7 +927,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
           foregroundColor: AppColors.textOnPrimary,
           padding: const EdgeInsets.symmetric(vertical: 15),
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(10),
+            borderRadius: AppRadius.mdAll,
           ),
         ),
         child: Text(

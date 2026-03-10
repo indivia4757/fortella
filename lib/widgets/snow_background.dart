@@ -148,7 +148,7 @@ class _SnowPainter extends CustomPainter {
       flake.x += sway;
 
       // Draw
-      paint.color = snowColor.withOpacity(flake.opacity);
+      paint.color = snowColor.withValues(alpha: flake.opacity);
       
       // Convert normalized coordinates to screen coordinates
       double dx = flake.x * size.width;

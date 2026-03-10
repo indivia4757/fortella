@@ -6,7 +6,10 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:intl/intl.dart' as intl;
 
 import 'app_localizations_en.dart';
+import 'app_localizations_hi.dart';
+import 'app_localizations_ja.dart';
 import 'app_localizations_ko.dart';
+import 'app_localizations_vi.dart';
 import 'app_localizations_zh.dart';
 
 // ignore_for_file: type=lint
@@ -96,611 +99,614 @@ abstract class AppLocalizations {
   /// A list of this localizations delegate's supported locales.
   static const List<Locale> supportedLocales = <Locale>[
     Locale('en'),
+    Locale('hi'),
+    Locale('ja'),
     Locale('ko'),
+    Locale('vi'),
     Locale('zh')
   ];
 
-  /// The title of the application
+  /// No description provided for @appTitle.
   ///
   /// In en, this message translates to:
   /// **'Fortella'**
   String get appTitle;
 
-  /// Palm reading menu title
+  /// No description provided for @palmReading.
   ///
   /// In en, this message translates to:
   /// **'Palm Reading'**
   String get palmReading;
 
-  /// Face reading menu title
+  /// No description provided for @faceReading.
   ///
   /// In en, this message translates to:
-  /// **'Face Reading'**
+  /// **'Face Analysis'**
   String get faceReading;
 
-  /// Instruction for palm reading
+  /// No description provided for @palmInstruction.
   ///
   /// In en, this message translates to:
-  /// **'Take photos of your left hand, right hand, or both'**
+  /// **'Discover your destiny through palm lines'**
   String get palmInstruction;
 
-  /// Instruction for face reading
+  /// No description provided for @faceInstruction.
   ///
   /// In en, this message translates to:
   /// **'Take or select a photo of your face'**
   String get faceInstruction;
 
-  /// Description of AI analysis
+  /// No description provided for @aiAnalysisDescription.
   ///
   /// In en, this message translates to:
-  /// **'AI analyzes your photos to provide personalized fortune readings'**
+  /// **'AI analyzes your fortune and delivers a personalized report'**
   String get aiAnalysisDescription;
 
-  /// Description of palm analysis
+  /// No description provided for @palmAnalysisDescription.
   ///
   /// In en, this message translates to:
-  /// **'Analysis is possible with just one hand\nBoth hands provide more accurate results'**
+  /// **'One hand is enough.\nBoth hands improve accuracy'**
   String get palmAnalysisDescription;
 
-  /// Left hand label
+  /// No description provided for @leftHand.
   ///
   /// In en, this message translates to:
   /// **'Left Hand'**
   String get leftHand;
 
-  /// Right hand label
+  /// No description provided for @rightHand.
   ///
   /// In en, this message translates to:
   /// **'Right Hand'**
   String get rightHand;
 
-  /// Left hand description
+  /// No description provided for @leftHandDescription.
   ///
   /// In en, this message translates to:
-  /// **'Innate Fortune'**
+  /// **'Baseline Traits'**
   String get leftHandDescription;
 
-  /// Right hand description
+  /// No description provided for @rightHandDescription.
   ///
   /// In en, this message translates to:
-  /// **'Acquired Fortune'**
+  /// **'Current Tendencies'**
   String get rightHandDescription;
 
-  /// Left hand detailed description
+  /// No description provided for @leftHandDetail.
   ///
   /// In en, this message translates to:
   /// **'Natural personality and abilities'**
   String get leftHandDetail;
 
-  /// Right hand detailed description
+  /// No description provided for @rightHandDetail.
   ///
   /// In en, this message translates to:
   /// **'Current situation and effort results'**
   String get rightHandDetail;
 
-  /// Take photo button
+  /// No description provided for @takePhoto.
   ///
   /// In en, this message translates to:
   /// **'Take Photo'**
   String get takePhoto;
 
-  /// Retake photo button
+  /// No description provided for @retakePhoto.
   ///
   /// In en, this message translates to:
   /// **'Retake'**
   String get retakePhoto;
 
-  /// Camera option
+  /// No description provided for @takeFromCamera.
   ///
   /// In en, this message translates to:
   /// **'Take from Camera'**
   String get takeFromCamera;
 
-  /// Gallery option
+  /// No description provided for @selectFromGallery.
   ///
   /// In en, this message translates to:
   /// **'Select from Gallery'**
   String get selectFromGallery;
 
-  /// Select again button
+  /// No description provided for @selectAgain.
   ///
   /// In en, this message translates to:
   /// **'Select Again'**
   String get selectAgain;
 
-  /// Analyze fortune button
+  /// No description provided for @analyzeFortune.
   ///
   /// In en, this message translates to:
-  /// **'Analyze Fortune'**
+  /// **'See Your Fortune'**
   String get analyzeFortune;
 
-  /// Comprehensive palm analysis button
+  /// No description provided for @comprehensivePalmAnalysis.
   ///
   /// In en, this message translates to:
-  /// **'Comprehensive Palm Analysis'**
+  /// **'Palm Reading Results'**
   String get comprehensivePalmAnalysis;
 
-  /// Left hand analysis button
+  /// No description provided for @leftHandAnalysis.
   ///
   /// In en, this message translates to:
-  /// **'Left Hand Analysis'**
+  /// **'Left Palm Reading'**
   String get leftHandAnalysis;
 
-  /// Right hand analysis button
+  /// No description provided for @rightHandAnalysis.
   ///
   /// In en, this message translates to:
-  /// **'Right Hand Analysis'**
+  /// **'Right Palm Reading'**
   String get rightHandAnalysis;
 
-  /// Loading message during analysis
+  /// No description provided for @analyzingPhoto.
   ///
   /// In en, this message translates to:
   /// **'AI is analyzing your photo...'**
   String get analyzingPhoto;
 
-  /// Error dialog title
+  /// No description provided for @error.
   ///
   /// In en, this message translates to:
   /// **'Error'**
   String get error;
 
-  /// OK button
+  /// No description provided for @ok.
   ///
   /// In en, this message translates to:
   /// **'OK'**
   String get ok;
 
-  /// Image selection error message
+  /// No description provided for @imageSelectionError.
   ///
   /// In en, this message translates to:
   /// **'Image selection error: {error}'**
-  String imageSelectionError(String error);
+  String imageSelectionError(Object error);
 
-  /// Fortune analysis error message
+  /// No description provided for @fortuneAnalysisError.
   ///
   /// In en, this message translates to:
-  /// **'Fortune analysis error: {error}'**
-  String fortuneAnalysisError(String error);
+  /// **'Analysis error: {error}'**
+  String fortuneAnalysisError(Object error);
 
-  /// Comprehensive palm analysis result title
+  /// No description provided for @comprehensivePalmResult.
   ///
   /// In en, this message translates to:
-  /// **'Comprehensive Palm Analysis Result'**
+  /// **'Palm Reading Results'**
   String get comprehensivePalmResult;
 
-  /// Left hand analysis result title
+  /// No description provided for @leftHandResult.
   ///
   /// In en, this message translates to:
-  /// **'Left Hand Analysis Result'**
+  /// **'Left Palm Reading'**
   String get leftHandResult;
 
-  /// Right hand analysis result title
+  /// No description provided for @rightHandResult.
   ///
   /// In en, this message translates to:
-  /// **'Right Hand Analysis Result'**
+  /// **'Right Palm Reading'**
   String get rightHandResult;
 
-  /// Face reading result title
+  /// No description provided for @faceReadingResult.
   ///
   /// In en, this message translates to:
   /// **'Face Reading Result'**
   String get faceReadingResult;
 
-  /// AI fortune description on home screen
+  /// No description provided for @aiFortuneDescription.
   ///
   /// In en, this message translates to:
-  /// **'AI provides your fortune reading'**
+  /// **'AI reveals your personal fortune'**
   String get aiFortuneDescription;
 
-  /// Fortune check description on home screen
+  /// No description provided for @fortuneCheckDescription.
   ///
   /// In en, this message translates to:
-  /// **'Check your unique fortune through palm or face reading'**
+  /// **'Capture your palm and\ndiscover your fortune'**
   String get fortuneCheckDescription;
 
-  /// Left hand section label
+  /// No description provided for @leftHandLabel.
   ///
   /// In en, this message translates to:
-  /// **'Left Hand (Innate Fortune)'**
+  /// **'Left Hand (Baseline)'**
   String get leftHandLabel;
 
-  /// Right hand section label
+  /// No description provided for @rightHandLabel.
   ///
   /// In en, this message translates to:
-  /// **'Right Hand (Acquired Fortune)'**
+  /// **'Right Hand (Current)'**
   String get rightHandLabel;
 
-  /// Comprehensive palm analysis button
+  /// No description provided for @analyzeComprehensivePalm.
   ///
   /// In en, this message translates to:
-  /// **'Comprehensive Palm Analysis'**
+  /// **'Full Palm Reading'**
   String get analyzeComprehensivePalm;
 
-  /// Left hand analysis button
+  /// No description provided for @analyzeLeftHand.
   ///
   /// In en, this message translates to:
-  /// **'Left Hand Analysis'**
+  /// **'Left Palm Reading'**
   String get analyzeLeftHand;
 
-  /// Right hand analysis button
+  /// No description provided for @analyzeRightHand.
   ///
   /// In en, this message translates to:
-  /// **'Right Hand Analysis'**
+  /// **'Right Palm Reading'**
   String get analyzeRightHand;
 
-  /// Loading message during analysis
+  /// No description provided for @analysisInProgress.
   ///
   /// In en, this message translates to:
-  /// **'AI is analyzing your photo...'**
+  /// **'Reading your fortune...'**
   String get analysisInProgress;
 
-  /// Copy result button
+  /// No description provided for @copyResult.
   ///
   /// In en, this message translates to:
   /// **'Copy Result'**
   String get copyResult;
 
-  /// Share result button
+  /// No description provided for @shareResult.
   ///
   /// In en, this message translates to:
   /// **'Share Result'**
   String get shareResult;
 
-  /// Copied to clipboard message
+  /// No description provided for @copiedToClipboard.
   ///
   /// In en, this message translates to:
   /// **'Copied to clipboard'**
   String get copiedToClipboard;
 
-  /// Share title for sharing fortune results
+  /// No description provided for @shareTitle.
   ///
   /// In en, this message translates to:
-  /// **'Fortella - AI Fortune Analysis Result'**
+  /// **'Fortella - Fortune Reading'**
   String get shareTitle;
 
-  /// Couple compatibility menu title
+  /// No description provided for @coupleCompatibility.
   ///
   /// In en, this message translates to:
-  /// **'Couple Compatibility'**
+  /// **'Compatibility'**
   String get coupleCompatibility;
 
-  /// Couple compatibility description
+  /// No description provided for @coupleCompatibilityDescription.
   ///
   /// In en, this message translates to:
-  /// **'Check compatibility with two photos'**
+  /// **'AI analyzes the compatibility between two people'**
   String get coupleCompatibilityDescription;
 
-  /// Couple compatibility analysis page title
+  /// No description provided for @coupleCompatibilityAnalysis.
   ///
   /// In en, this message translates to:
-  /// **'Couple Compatibility Analysis'**
+  /// **'Compatibility Results'**
   String get coupleCompatibilityAnalysis;
 
-  /// Face compatibility analysis description
+  /// No description provided for @faceCompatibilityDescription.
   ///
   /// In en, this message translates to:
-  /// **'Upload photos of two people\'s faces and AI will analyze their compatibility'**
+  /// **'Upload two face photos to\nanalyze compatibility'**
   String get faceCompatibilityDescription;
 
-  /// Palm compatibility analysis description
+  /// No description provided for @palmCompatibilityDescription.
   ///
   /// In en, this message translates to:
-  /// **'Upload palm photos of two people and AI will analyze their palm compatibility'**
+  /// **'Upload palm photos to\nanalyze compatibility'**
   String get palmCompatibilityDescription;
 
-  /// Analysis method selection title
+  /// No description provided for @analysisMethodSelection.
   ///
   /// In en, this message translates to:
   /// **'Select Analysis Method'**
   String get analysisMethodSelection;
 
-  /// Face compatibility option
+  /// No description provided for @faceCompatibility.
   ///
   /// In en, this message translates to:
   /// **'Face Compatibility'**
   String get faceCompatibility;
 
-  /// Face analysis subtitle
+  /// No description provided for @faceAnalysis.
   ///
   /// In en, this message translates to:
-  /// **'Face Analysis'**
+  /// **'Face Reading'**
   String get faceAnalysis;
 
-  /// Palm compatibility option
+  /// No description provided for @palmCompatibility.
   ///
   /// In en, this message translates to:
   /// **'Palm Compatibility'**
   String get palmCompatibility;
 
-  /// Palm analysis subtitle
+  /// No description provided for @palmAnalysis.
   ///
   /// In en, this message translates to:
-  /// **'Palm Analysis'**
+  /// **'Palm Reading'**
   String get palmAnalysis;
 
-  /// First person label
+  /// No description provided for @firstPerson.
   ///
   /// In en, this message translates to:
   /// **'First Person'**
   String get firstPerson;
 
-  /// Second person label
+  /// No description provided for @secondPerson.
   ///
   /// In en, this message translates to:
   /// **'Second Person'**
   String get secondPerson;
 
-  /// Camera button
+  /// No description provided for @camera.
   ///
   /// In en, this message translates to:
   /// **'Camera'**
   String get camera;
 
-  /// Gallery button
+  /// No description provided for @gallery.
   ///
   /// In en, this message translates to:
   /// **'Gallery'**
   String get gallery;
 
-  /// Analyze compatibility button
+  /// No description provided for @analyzeCompatibility.
   ///
   /// In en, this message translates to:
   /// **'Analyze Compatibility'**
   String get analyzeCompatibility;
 
-  /// Analyze palm compatibility button
+  /// No description provided for @analyzePalmCompatibility.
   ///
   /// In en, this message translates to:
   /// **'Analyze Palm Compatibility'**
   String get analyzePalmCompatibility;
 
-  /// Analyzing compatibility loading message
+  /// No description provided for @analyzingCompatibility.
   ///
   /// In en, this message translates to:
   /// **'Analyzing compatibility...'**
   String get analyzingCompatibility;
 
-  /// Analyzing palm compatibility loading message
+  /// No description provided for @analyzingPalmCompatibility.
   ///
   /// In en, this message translates to:
   /// **'Analyzing palm compatibility...'**
   String get analyzingPalmCompatibility;
 
-  /// Compatibility analysis result title
+  /// No description provided for @compatibilityAnalysisResult.
   ///
   /// In en, this message translates to:
-  /// **'Compatibility Analysis Result'**
+  /// **'Compatibility Results'**
   String get compatibilityAnalysisResult;
 
-  /// Palm compatibility analysis result title
+  /// No description provided for @palmCompatibilityAnalysisResult.
   ///
   /// In en, this message translates to:
-  /// **'Palm Compatibility Analysis Result'**
+  /// **'Palm Compatibility Results'**
   String get palmCompatibilityAnalysisResult;
 
-  /// Compatibility analysis error message
+  /// No description provided for @compatibilityAnalysisError.
   ///
   /// In en, this message translates to:
-  /// **'Compatibility analysis error: {error}'**
-  String compatibilityAnalysisError(String error);
+  /// **'Compatibility error: {error}'**
+  String compatibilityAnalysisError(Object error);
 
-  /// Report content button
+  /// No description provided for @reportContent.
   ///
   /// In en, this message translates to:
   /// **'Report Content'**
   String get reportContent;
 
-  /// Report dialog title
+  /// No description provided for @reportTitle.
   ///
   /// In en, this message translates to:
   /// **'Report Inappropriate Content'**
   String get reportTitle;
 
-  /// Report dialog description
+  /// No description provided for @reportDescription.
   ///
   /// In en, this message translates to:
   /// **'If you found inappropriate or offensive content, please let us know.'**
   String get reportDescription;
 
-  /// Report reason input hint
+  /// No description provided for @reportReasonHint.
   ///
   /// In en, this message translates to:
   /// **'Please describe the reason for reporting...'**
   String get reportReasonHint;
 
-  /// Cancel button
+  /// No description provided for @cancel.
   ///
   /// In en, this message translates to:
   /// **'Cancel'**
   String get cancel;
 
-  /// Submit button
+  /// No description provided for @submit.
   ///
   /// In en, this message translates to:
   /// **'Submit'**
   String get submit;
 
-  /// Report submitted success message
+  /// No description provided for @reportSubmitted.
   ///
   /// In en, this message translates to:
   /// **'Report submitted successfully'**
   String get reportSubmitted;
 
-  /// Report submission error message
+  /// No description provided for @reportError.
   ///
   /// In en, this message translates to:
   /// **'Failed to submit report: {error}'**
-  String reportError(String error);
+  String reportError(Object error);
 
-  /// Message when ad is watched and analysis starts
+  /// No description provided for @adWatchedAutoAnalysis.
   ///
   /// In en, this message translates to:
   /// **'Ad watched - starting analysis automatically.'**
   String get adWatchedAutoAnalysis;
 
-  /// Message when ad is skipped for palm reading
+  /// No description provided for @adSkippedPalmMessage.
   ///
   /// In en, this message translates to:
-  /// **'You need to watch the ad to analyze palm reading. Please press the button again.'**
+  /// **'Watch the ad to access palm reading. Please press the button again.'**
   String get adSkippedPalmMessage;
 
-  /// Message when ad is skipped for face reading
+  /// No description provided for @adSkippedFaceMessage.
   ///
   /// In en, this message translates to:
-  /// **'You need to watch the ad to analyze face reading. Please press the button again.'**
+  /// **'Watch the ad to access face reading. Please press the button again.'**
   String get adSkippedFaceMessage;
 
-  /// Message when ad is loading for palm reading
+  /// No description provided for @adLoadingPalmMessage.
   ///
   /// In en, this message translates to:
-  /// **'Loading ad. Please try palm reading analysis again in a moment.'**
+  /// **'Loading ad. Please try palm reading again shortly.'**
   String get adLoadingPalmMessage;
 
-  /// Message when ad is loading for face reading
+  /// No description provided for @adLoadingFaceMessage.
   ///
   /// In en, this message translates to:
-  /// **'Loading ad. Please try face reading analysis again in a moment.'**
+  /// **'Loading ad. Please try face reading again shortly.'**
   String get adLoadingFaceMessage;
 
-  /// Message when ad is not watched
+  /// No description provided for @adNotWatchedMessage.
   ///
   /// In en, this message translates to:
   /// **'Ad not watched. Please press the analysis button again or watch the ad.'**
   String get adNotWatchedMessage;
 
-  /// Message when ad is loading
+  /// No description provided for @adLoadingWaitMessage.
   ///
   /// In en, this message translates to:
   /// **'Loading ad. Please try again in a moment.'**
   String get adLoadingWaitMessage;
 
-  /// Copy failed error message
+  /// No description provided for @copyFailed.
   ///
   /// In en, this message translates to:
   /// **'Copy failed: {error}'**
-  String copyFailed(String error);
+  String copyFailed(Object error);
 
-  /// Share failed error message
+  /// No description provided for @shareFailed.
   ///
   /// In en, this message translates to:
   /// **'Share failed: {error}'**
-  String shareFailed(String error);
+  String shareFailed(Object error);
 
-  /// Report processing message
+  /// No description provided for @reportProcessing.
   ///
   /// In en, this message translates to:
   /// **'Processing report...'**
   String get reportProcessing;
 
-  /// Unknown error message
+  /// No description provided for @unknownError.
   ///
   /// In en, this message translates to:
   /// **'An unknown error occurred.'**
   String get unknownError;
 
-  /// Profile settings screen title
+  /// No description provided for @profileSettings.
   ///
   /// In en, this message translates to:
   /// **'Profile Settings'**
   String get profileSettings;
 
-  /// Name label
+  /// No description provided for @name.
   ///
   /// In en, this message translates to:
   /// **'Name'**
   String get name;
 
-  /// Name input hint
+  /// No description provided for @nameHint.
   ///
   /// In en, this message translates to:
   /// **'Enter your name'**
   String get nameHint;
 
-  /// Birth date label
+  /// No description provided for @birthDate.
   ///
   /// In en, this message translates to:
   /// **'Birth Date'**
   String get birthDate;
 
-  /// Birth date selection hint
+  /// No description provided for @birthDateHint.
   ///
   /// In en, this message translates to:
   /// **'Select your birth date'**
   String get birthDateHint;
 
-  /// Birth time label
+  /// No description provided for @birthTime.
   ///
   /// In en, this message translates to:
   /// **'Birth Time'**
   String get birthTime;
 
-  /// Birth time selection hint
+  /// No description provided for @birthTimeHint.
   ///
   /// In en, this message translates to:
   /// **'Select your birth time'**
   String get birthTimeHint;
 
-  /// Gender label
+  /// No description provided for @gender.
   ///
   /// In en, this message translates to:
   /// **'Gender'**
   String get gender;
 
-  /// Male gender option
+  /// No description provided for @male.
   ///
   /// In en, this message translates to:
   /// **'Male'**
   String get male;
 
-  /// Female gender option
+  /// No description provided for @female.
   ///
   /// In en, this message translates to:
   /// **'Female'**
   String get female;
 
-  /// Profile information section title
+  /// No description provided for @profileInfo.
   ///
   /// In en, this message translates to:
   /// **'Profile Information'**
   String get profileInfo;
 
-  /// Save profile button text
+  /// No description provided for @saveProfile.
   ///
   /// In en, this message translates to:
   /// **'Save Profile'**
   String get saveProfile;
 
-  /// Profile saved success message
+  /// No description provided for @profileSaved.
   ///
   /// In en, this message translates to:
   /// **'Profile saved successfully.'**
   String get profileSaved;
 
-  /// Notification dialog title
+  /// No description provided for @notification.
   ///
   /// In en, this message translates to:
   /// **'Notification'**
   String get notification;
 
-  /// Enter name validation message
+  /// No description provided for @enterName.
   ///
   /// In en, this message translates to:
   /// **'Please enter your name.'**
   String get enterName;
 
-  /// Select birth date validation message
+  /// No description provided for @selectBirthDate.
   ///
   /// In en, this message translates to:
   /// **'Please select your birth date.'**
   String get selectBirthDate;
 
-  /// Select birth time validation message
+  /// No description provided for @selectBirthTime.
   ///
   /// In en, this message translates to:
   /// **'Please select your birth time.'**
   String get selectBirthTime;
 
-  /// Select gender validation message
+  /// No description provided for @selectGender.
   ///
   /// In en, this message translates to:
   /// **'Please select your gender.'**
@@ -727,7 +733,7 @@ abstract class AppLocalizations {
   /// No description provided for @fortuneInfo.
   ///
   /// In en, this message translates to:
-  /// **'Fortune Info'**
+  /// **'Fortune Profile'**
   String get fortuneInfo;
 
   /// No description provided for @zodiacSign.
@@ -853,13 +859,13 @@ abstract class AppLocalizations {
   /// No description provided for @sajuFortune.
   ///
   /// In en, this message translates to:
-  /// **'Saju Fortune'**
+  /// **'Four Pillars Reading'**
   String get sajuFortune;
 
   /// No description provided for @sajuFortuneDescription.
   ///
   /// In en, this message translates to:
-  /// **'Analyze Saju with birth date and time'**
+  /// **'Discover your born destiny through birth data'**
   String get sajuFortuneDescription;
 
   /// No description provided for @biorhythm.
@@ -883,19 +889,19 @@ abstract class AppLocalizations {
   /// No description provided for @biorhythmDescription.
   ///
   /// In en, this message translates to:
-  /// **'Physical, Emotional, Intellectual Rhythm'**
+  /// **'Check your body, mind & brain condition'**
   String get biorhythmDescription;
 
   /// No description provided for @todayFortuneDescription.
   ///
   /// In en, this message translates to:
-  /// **'Today\'s fortune reading'**
+  /// **'Today\'s energy and fortune awaiting you'**
   String get todayFortuneDescription;
 
   /// No description provided for @monthlyFortuneDescription.
   ///
   /// In en, this message translates to:
-  /// **'This month\'s fortune reading'**
+  /// **'This month\'s key trends and lucky timing'**
   String get monthlyFortuneDescription;
 
   /// No description provided for @adRequired.
@@ -919,14 +925,32 @@ abstract class AppLocalizations {
   /// No description provided for @todayFortuneAdRequired.
   ///
   /// In en, this message translates to:
-  /// **'Please watch the ad to view today\'s fortune.'**
+  /// **'Watch the ad to see today\'s fortune.'**
   String get todayFortuneAdRequired;
 
   /// No description provided for @monthlyFortuneAdRequired.
   ///
   /// In en, this message translates to:
-  /// **'Please watch the ad to view monthly fortune.'**
+  /// **'Watch the ad to see monthly fortune.'**
   String get monthlyFortuneAdRequired;
+
+  /// No description provided for @palmAdRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Watch the ad to access palm reading.\nPlease try again.'**
+  String get palmAdRequired;
+
+  /// No description provided for @sajuAdRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Watch the ad to access Four Pillars reading.\nPlease try again.'**
+  String get sajuAdRequired;
+
+  /// No description provided for @compatibilityAdRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Watch the ad to access compatibility reading.\nPlease try again.'**
+  String get compatibilityAdRequired;
 
   /// No description provided for @analyzing.
   ///
@@ -943,49 +967,49 @@ abstract class AppLocalizations {
   /// No description provided for @generatingTodayFortune.
   ///
   /// In en, this message translates to:
-  /// **'AI is analyzing your palm and Saju\nto generate today\'s fortune...'**
+  /// **'Generating today\'s fortune\nbased on your profile...'**
   String get generatingTodayFortune;
 
   /// No description provided for @generatingMonthlyFortune.
   ///
   /// In en, this message translates to:
-  /// **'AI is analyzing your palm and Saju\nto generate this month\'s fortune...'**
+  /// **'Generating monthly fortune\nbased on your profile...'**
   String get generatingMonthlyFortune;
 
   /// No description provided for @analyzeBiorhythm.
   ///
   /// In en, this message translates to:
-  /// **'Analyze Biorhythm'**
+  /// **'Check Biorhythm'**
   String get analyzeBiorhythm;
 
   /// No description provided for @generateTodayFortune.
   ///
   /// In en, this message translates to:
-  /// **'Generate Today\'s Fortune'**
+  /// **'See Today\'s Fortune'**
   String get generateTodayFortune;
 
   /// No description provided for @generateMonthlyFortune.
   ///
   /// In en, this message translates to:
-  /// **'Generate Monthly Fortune'**
+  /// **'See Monthly Fortune'**
   String get generateMonthlyFortune;
 
   /// No description provided for @biorhythmAnalysisDescription.
   ///
   /// In en, this message translates to:
-  /// **'Analyze physical, emotional, and intellectual\nrhythms based on your birth date.'**
+  /// **'Analyze your body, mind, and brain\nrhythms based on your birth date.'**
   String get biorhythmAnalysisDescription;
 
   /// No description provided for @todayFortuneAnalysisDescription.
   ///
   /// In en, this message translates to:
-  /// **'AI analyzes today\'s fortune based on\nyour palm and Saju information.'**
+  /// **'AI generates today\'s fortune\nbased on your profile.'**
   String get todayFortuneAnalysisDescription;
 
   /// No description provided for @monthlyFortuneAnalysisDescription.
   ///
   /// In en, this message translates to:
-  /// **'AI analyzes this month\'s fortune based on\nyour palm and Saju information.'**
+  /// **'AI generates monthly fortune\nbased on your profile.'**
   String get monthlyFortuneAnalysisDescription;
 
   /// No description provided for @profileRequired.
@@ -1009,7 +1033,7 @@ abstract class AppLocalizations {
   /// No description provided for @palmImageRequiredMessage.
   ///
   /// In en, this message translates to:
-  /// **'Please register palm photos\nto view {feature}.'**
+  /// **'Please register palm photos\nto access {feature}.'**
   String palmImageRequiredMessage(Object feature);
 
   /// No description provided for @goToProfileSettings.
@@ -1159,13 +1183,13 @@ abstract class AppLocalizations {
   /// No description provided for @fortuneResult.
   ///
   /// In en, this message translates to:
-  /// **'Fortune Result'**
+  /// **'Fortune Results'**
   String get fortuneResult;
 
   /// No description provided for @fortuneDisclaimer.
   ///
   /// In en, this message translates to:
-  /// **'* This fortune is generated by AI based on palm reading and Saju information, for reference only.'**
+  /// **'* For entertainment and self-reflection only.'**
   String get fortuneDisclaimer;
 
   /// No description provided for @share.
@@ -1180,10 +1204,28 @@ abstract class AppLocalizations {
   /// **'Refresh'**
   String get refresh;
 
+  /// No description provided for @send.
+  ///
+  /// In en, this message translates to:
+  /// **'Send'**
+  String get send;
+
+  /// No description provided for @close.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get close;
+
+  /// No description provided for @profile.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile'**
+  String get profile;
+
   /// No description provided for @viewFortune.
   ///
   /// In en, this message translates to:
-  /// **'View Fortune'**
+  /// **'See Fortune'**
   String get viewFortune;
 
   /// No description provided for @chineseName.
@@ -1240,187 +1282,193 @@ abstract class AppLocalizations {
   /// **'Chinese Zodiac'**
   String get chineseZodiacLabel;
 
-  /// Daily fortune section title
+  /// No description provided for @dailyFortune.
   ///
   /// In en, this message translates to:
-  /// **'Daily Fortune'**
+  /// **'Today\'s Fortune'**
   String get dailyFortune;
 
-  /// Analysis interrupted dialog title
+  /// No description provided for @analysisInterrupted.
   ///
   /// In en, this message translates to:
   /// **'Analysis Interrupted'**
   String get analysisInterrupted;
 
-  /// Analysis interrupted dialog message
+  /// No description provided for @analysisInterruptedMessage.
   ///
   /// In en, this message translates to:
-  /// **'Currently analyzing palm reading.\nDo you want to stop and exit?'**
+  /// **'Currently reading your fortune.\nDo you want to stop and exit?'**
   String get analysisInterruptedMessage;
 
-  /// Continue analysis button
+  /// No description provided for @continueAnalysis.
   ///
   /// In en, this message translates to:
   /// **'Continue Analysis'**
   String get continueAnalysis;
 
-  /// Stop and exit button
+  /// No description provided for @stopAndExit.
   ///
   /// In en, this message translates to:
   /// **'Stop and Exit'**
   String get stopAndExit;
 
-  /// Estimated time message
+  /// No description provided for @estimatedTime.
   ///
   /// In en, this message translates to:
   /// **'Estimated time: about {seconds} seconds'**
-  String estimatedTime(String seconds);
+  String estimatedTime(Object seconds);
 
-  /// Almost done message
+  /// No description provided for @almostDone.
   ///
   /// In en, this message translates to:
   /// **'Almost done...'**
   String get almostDone;
 
-  /// Couple palm compatibility analysis title
+  /// No description provided for @couplePalmCompatibilityAnalysis.
   ///
   /// In en, this message translates to:
-  /// **'Couple Palm Compatibility Analysis'**
+  /// **'Palm Compatibility Reading'**
   String get couplePalmCompatibilityAnalysis;
 
-  /// Message when ad is skipped for compatibility analysis
+  /// No description provided for @adSkippedCompatibilityMessage.
   ///
   /// In en, this message translates to:
   /// **'You need to watch the ad to analyze compatibility. Please press the button again.'**
   String get adSkippedCompatibilityMessage;
 
-  /// Message when ad is loading for compatibility analysis
+  /// No description provided for @adLoadingCompatibilityMessage.
   ///
   /// In en, this message translates to:
   /// **'Loading ad. Please try compatibility analysis again in a moment.'**
   String get adLoadingCompatibilityMessage;
 
-  /// Biorhythm advice when all rhythms are high
+  /// No description provided for @biorhythmAllHigh.
   ///
   /// In en, this message translates to:
   /// **'All rhythms are at their peak! Perfect time for important decisions or new challenges.'**
   String get biorhythmAllHigh;
 
-  /// Biorhythm advice when all rhythms are low
+  /// No description provided for @biorhythmAllLow.
   ///
   /// In en, this message translates to:
   /// **'All rhythms are low. Focus on rest and recharging today.'**
   String get biorhythmAllLow;
 
-  /// Biorhythm advice when physical rhythm is high
+  /// No description provided for @biorhythmPhysicalHigh.
   ///
   /// In en, this message translates to:
   /// **'Physical rhythm is active. Good time for exercise or active tasks.'**
   String get biorhythmPhysicalHigh;
 
-  /// Biorhythm advice when emotional rhythm is high
+  /// No description provided for @biorhythmEmotionalHigh.
   ///
   /// In en, this message translates to:
   /// **'Emotional rhythm is good. Focus on creative activities or communication.'**
   String get biorhythmEmotionalHigh;
 
-  /// Biorhythm advice when intellectual rhythm is high
+  /// No description provided for @biorhythmIntellectualHigh.
   ///
   /// In en, this message translates to:
   /// **'Intellectual rhythm is excellent. Great day for learning or solving complex problems.'**
   String get biorhythmIntellectualHigh;
 
-  /// Biorhythm advice when rhythms are stable
+  /// No description provided for @biorhythmStable.
   ///
   /// In en, this message translates to:
   /// **'Today is stable. Maintain routine activities and find balance.'**
   String get biorhythmStable;
 
-  /// Profile information title with name
+  /// No description provided for @profileInfoTitle.
   ///
   /// In en, this message translates to:
   /// **'{name}\'s Information'**
-  String profileInfoTitle(String name);
+  String profileInfoTitle(Object name);
 
-  /// Saju analysis title
+  /// No description provided for @sajuAnalysisTitle.
   ///
   /// In en, this message translates to:
-  /// **'Saju Fortune Analysis'**
+  /// **'Four Pillars Reading'**
   String get sajuAnalysisTitle;
 
-  /// Saju analysis description
+  /// No description provided for @sajuAnalysisDescription.
   ///
   /// In en, this message translates to:
-  /// **'AI analyzes your Saju and fortune in detail based on your birth date and time.\nEntering your Chinese name includes Five Elements analysis.'**
+  /// **'AI generates Four Pillars reading from your birth data.\nChinese name adds Five Elements analysis.'**
   String get sajuAnalysisDescription;
 
-  /// Message when profile is incomplete for Saju
+  /// No description provided for @sajuProfileRequiredMessage.
   ///
   /// In en, this message translates to:
-  /// **'To view Saju fortune, please enter your name, birth date, birth time, and gender in your profile first.'**
+  /// **'Complete your profile to see Four Pillars reading.'**
   String get sajuProfileRequiredMessage;
 
-  /// Button to view Saju fortune
+  /// No description provided for @viewSajuFortune.
   ///
   /// In en, this message translates to:
-  /// **'View Saju Fortune'**
+  /// **'See Four Pillars Reading'**
   String get viewSajuFortune;
 
-  /// Loading message for Saju analysis
+  /// No description provided for @analyzingSaju.
   ///
   /// In en, this message translates to:
-  /// **'Analyzing Saju...'**
+  /// **'Generating Four Pillars reading...'**
   String get analyzingSaju;
 
-  /// Title for Saju analysis result
+  /// No description provided for @sajuResultTitle.
   ///
   /// In en, this message translates to:
-  /// **'Saju Fortune Analysis Result'**
+  /// **'Four Pillars Reading'**
   String get sajuResultTitle;
 
-  /// Message when ad is skipped for Saju
+  /// No description provided for @adSkippedSajuMessage.
   ///
   /// In en, this message translates to:
-  /// **'You didn\'t watch the ad. Please watch the ad to the end to view Saju analysis.'**
+  /// **'Please watch the ad to view Four Pillars reading.'**
   String get adSkippedSajuMessage;
 
-  /// Error message for fortune generation
+  /// No description provided for @fortuneGenerationError.
   ///
   /// In en, this message translates to:
   /// **'Error generating fortune: {error}'**
-  String fortuneGenerationError(String error);
+  String fortuneGenerationError(Object error);
 
-  /// Title for sharing Saju fortune
+  /// No description provided for @shareSajuTitle.
   ///
   /// In en, this message translates to:
-  /// **'My Saju Fortune'**
+  /// **'My Four Pillars Reading'**
   String get shareSajuTitle;
 
-  /// Footer text for shared content
+  /// No description provided for @shareAppFooter.
   ///
   /// In en, this message translates to:
-  /// **'- Generated by Fortella AI Fortune App'**
+  /// **'- Fortella Fortune Reading'**
   String get shareAppFooter;
 
-  /// Title for sharing today's fortune
+  /// No description provided for @shareTodayFortuneTitle.
   ///
   /// In en, this message translates to:
   /// **'{name}\'s Today\'s Fortune ({date})'**
-  String shareTodayFortuneTitle(String name, String date);
+  String shareTodayFortuneTitle(Object date, Object name);
 
-  /// Title for sharing monthly fortune
+  /// No description provided for @shareMonthlyFortuneTitle.
   ///
   /// In en, this message translates to:
   /// **'{name}\'s {month} Fortune'**
-  String shareMonthlyFortuneTitle(String name, String month);
+  String shareMonthlyFortuneTitle(Object month, Object name);
 
-  /// My profile title
+  /// No description provided for @myProfile.
   ///
   /// In en, this message translates to:
   /// **'My Profile'**
   String get myProfile;
 
-  /// Title for profile required dialog
+  /// No description provided for @partnerProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Partner'**
+  String get partnerProfile;
+
+  /// No description provided for @profileRequiredTitle.
   ///
   /// In en, this message translates to:
   /// **'Profile Information Required'**
@@ -1435,7 +1483,7 @@ abstract class AppLocalizations {
   /// No description provided for @findDestinyMatch.
   ///
   /// In en, this message translates to:
-  /// **'Find Destiny Match'**
+  /// **'Find Your Match'**
   String get findDestinyMatch;
 
   /// No description provided for @chatList.
@@ -1447,7 +1495,7 @@ abstract class AppLocalizations {
   /// No description provided for @searchingDestiny.
   ///
   /// In en, this message translates to:
-  /// **'Searching for your destiny...'**
+  /// **'Finding compatible matches...'**
   String get searchingDestiny;
 
   /// No description provided for @noMatchesFound.
@@ -1483,7 +1531,7 @@ abstract class AppLocalizations {
   /// No description provided for @compatibilityAnalysis.
   ///
   /// In en, this message translates to:
-  /// **'Analysis'**
+  /// **'Compatibility Results'**
   String get compatibilityAnalysis;
 
   /// No description provided for @matchRequest.
@@ -1531,7 +1579,7 @@ abstract class AppLocalizations {
   /// No description provided for @sajuCompatibility.
   ///
   /// In en, this message translates to:
-  /// **'Saju'**
+  /// **'Four Pillars'**
   String get sajuCompatibility;
 
   /// No description provided for @ageCompatibility.
@@ -1549,7 +1597,7 @@ abstract class AppLocalizations {
   /// No description provided for @sajuBasedCompatibility.
   ///
   /// In en, this message translates to:
-  /// **'Saju-based compatibility details'**
+  /// **'Four Pillars compatibility'**
   String get sajuBasedCompatibility;
 
   /// No description provided for @totalAdvice.
@@ -1567,7 +1615,7 @@ abstract class AppLocalizations {
   /// No description provided for @goodMatch.
   ///
   /// In en, this message translates to:
-  /// **'Good Match'**
+  /// **'High Fit'**
   String get goodMatch;
 
   /// No description provided for @averageMatch.
@@ -1627,7 +1675,7 @@ abstract class AppLocalizations {
   /// No description provided for @sajuFourPillars.
   ///
   /// In en, this message translates to:
-  /// **'Saju (Four Pillars)'**
+  /// **'Four Pillars (四柱) Reading'**
   String get sajuFourPillars;
 
   /// No description provided for @dayPillar.
@@ -1657,25 +1705,25 @@ abstract class AppLocalizations {
   /// No description provided for @spouseDestiny.
   ///
   /// In en, this message translates to:
-  /// **'Spouse destiny'**
+  /// **'Partner traits'**
   String get spouseDestiny;
 
   /// No description provided for @ancestorDestiny.
   ///
   /// In en, this message translates to:
-  /// **'Ancestor destiny'**
+  /// **'Family background'**
   String get ancestorDestiny;
 
   /// No description provided for @parentDestiny.
   ///
   /// In en, this message translates to:
-  /// **'Parent destiny'**
+  /// **'Upbringing'**
   String get parentDestiny;
 
   /// No description provided for @childDestiny.
   ///
   /// In en, this message translates to:
-  /// **'Child destiny'**
+  /// **'Later-life focus'**
   String get childDestiny;
 
   /// No description provided for @zodiacCompatibilityTitle.
@@ -1693,7 +1741,7 @@ abstract class AppLocalizations {
   /// No description provided for @ageCompatibilityTitle.
   ///
   /// In en, this message translates to:
-  /// **'Age Compatibility'**
+  /// **'Age Analysis'**
   String get ageCompatibilityTitle;
 
   /// No description provided for @heavenlyStem.
@@ -1711,7 +1759,7 @@ abstract class AppLocalizations {
   /// No description provided for @analyzingSajuInfo.
   ///
   /// In en, this message translates to:
-  /// **'Analyzing Saju information...'**
+  /// **'Analyzing Birth Profile information...'**
   String get analyzingSajuInfo;
 
   /// No description provided for @loadingDetailInfo.
@@ -1723,19 +1771,19 @@ abstract class AppLocalizations {
   /// No description provided for @gradeDescriptionPerfect.
   ///
   /// In en, this message translates to:
-  /// **'A destined encounter! You complement each other perfectly.'**
+  /// **'Very high fit. You complement each other well.'**
   String get gradeDescriptionPerfect;
 
   /// No description provided for @gradeDescriptionGood.
   ///
   /// In en, this message translates to:
-  /// **'Good compatibility. You have many matching aspects.'**
+  /// **'High fit. You have many matching aspects.'**
   String get gradeDescriptionGood;
 
   /// No description provided for @gradeDescriptionAverage.
   ///
   /// In en, this message translates to:
-  /// **'Average compatibility. With effort, you can build a good relationship.'**
+  /// **'Moderate fit. With effort, you can build a good relationship.'**
   String get gradeDescriptionAverage;
 
   /// No description provided for @gradeDescriptionChallenge.
@@ -1747,37 +1795,37 @@ abstract class AppLocalizations {
   /// No description provided for @gradeDescriptionDifficult.
   ///
   /// In en, this message translates to:
-  /// **'Opposing relationship. But love can overcome it.'**
+  /// **'Conflicting tendencies. Understanding and patience can help.'**
   String get gradeDescriptionDifficult;
 
   /// No description provided for @advicePerfect.
   ///
   /// In en, this message translates to:
-  /// **'A match made in heaven! You complement each other like puzzle pieces. With many naturally connecting aspects, you can maintain a comfortable relationship. Cherish this connection!'**
+  /// **'Fit is very high. Highlight each other\'s strengths to keep the relationship stable.'**
   String get advicePerfect;
 
   /// No description provided for @adviceGood.
   ///
   /// In en, this message translates to:
-  /// **'You have good compatibility. You can highlight each other\'s strengths and compensate for weaknesses. Open communication can deepen your relationship.'**
+  /// **'Fit is good. Open communication deepens understanding.'**
   String get adviceGood;
 
   /// No description provided for @adviceAverage.
   ///
   /// In en, this message translates to:
-  /// **'While average compatibility, relationships are built through effort. Recognizing and respecting differences can create a great relationship. Communication and consideration are key.'**
+  /// **'Fit is moderate. Respecting differences helps the relationship grow.'**
   String get adviceAverage;
 
   /// No description provided for @adviceChallenge.
   ///
   /// In en, this message translates to:
-  /// **'A challenging combination, but not impossible. Understanding and accepting differences is needed. Resolve conflicts through dialogue and appreciate the small things.'**
+  /// **'A challenging combination, but not impossible. Understanding differences is key.'**
   String get adviceChallenge;
 
   /// No description provided for @adviceDifficult.
   ///
   /// In en, this message translates to:
-  /// **'Astrologically challenging, but love transcends destiny. Deep understanding and patience are required. Overcoming difficulties together will strengthen your bond.'**
+  /// **'A challenging combination. Patience and care can strengthen the bond.'**
   String get adviceDifficult;
 
   /// No description provided for @bornYear.
@@ -1789,7 +1837,7 @@ abstract class AppLocalizations {
   /// No description provided for @findDestinyMatchDescription.
   ///
   /// In en, this message translates to:
-  /// **'Find someone who matches you well'**
+  /// **'Find someone destined for you'**
   String get findDestinyMatchDescription;
 
   /// No description provided for @chatListDescription.
@@ -1951,7 +1999,7 @@ abstract class AppLocalizations {
   /// No description provided for @relationSameElement.
   ///
   /// In en, this message translates to:
-  /// **'Same Element (Best Match)'**
+  /// **'Same Element (High Fit)'**
   String get relationSameElement;
 
   /// No description provided for @relationCompatible.
@@ -2005,7 +2053,7 @@ abstract class AppLocalizations {
   /// No description provided for @zodiacDescNoInfo.
   ///
   /// In en, this message translates to:
-  /// **'Zodiac information is insufficient for accurate analysis.'**
+  /// **'Zodiac sign information insufficient for accurate analysis.'**
   String get zodiacDescNoInfo;
 
   /// No description provided for @noInfo.
@@ -2017,55 +2065,55 @@ abstract class AppLocalizations {
   /// No description provided for @chineseZodiacRelationSamhap.
   ///
   /// In en, this message translates to:
-  /// **'Samhap (三合) - Best Match'**
+  /// **'High Alignment'**
   String get chineseZodiacRelationSamhap;
 
   /// No description provided for @chineseZodiacRelationYukhap.
   ///
   /// In en, this message translates to:
-  /// **'Yukhap (六合) - Good Match'**
+  /// **'Steady Alignment'**
   String get chineseZodiacRelationYukhap;
 
   /// No description provided for @chineseZodiacRelationSangchung.
   ///
   /// In en, this message translates to:
-  /// **'Sangchung (相沖) - Caution Needed'**
+  /// **'Potential Tension'**
   String get chineseZodiacRelationSangchung;
 
   /// No description provided for @chineseZodiacRelationNormal.
   ///
   /// In en, this message translates to:
-  /// **'Normal Relationship'**
+  /// **'Neutral Alignment'**
   String get chineseZodiacRelationNormal;
 
   /// No description provided for @chineseZodiacDescSamhap.
   ///
   /// In en, this message translates to:
-  /// **'{zodiacA} and {zodiacB} are in a Samhap relationship - the best compatibility! Your energies harmonize perfectly, creating great synergy. Together, you can succeed in anything.'**
+  /// **'{zodiacA} and {zodiacB} show a high alignment pattern. Your energies align well and create synergy.'**
   String chineseZodiacDescSamhap(Object zodiacA, Object zodiacB);
 
   /// No description provided for @chineseZodiacDescYukhap.
   ///
   /// In en, this message translates to:
-  /// **'{zodiacA} and {zodiacB} are in a Yukhap relationship - very good compatibility. You are naturally drawn to each other and become close easily.'**
+  /// **'{zodiacA} and {zodiacB} show a steady alignment pattern that supports closeness.'**
   String chineseZodiacDescYukhap(Object zodiacA, Object zodiacB);
 
   /// No description provided for @chineseZodiacDescSangchung.
   ///
   /// In en, this message translates to:
-  /// **'{zodiacA} and {zodiacB} are in a Sangchung relationship, which may cause conflicts. Different temperaments can lead to disagreements, but understanding and consideration can overcome this.'**
+  /// **'{zodiacA} and {zodiacB} may have conflicting tendencies. With understanding and consideration, you can still build a good relationship.'**
   String chineseZodiacDescSangchung(Object zodiacA, Object zodiacB);
 
   /// No description provided for @chineseZodiacDescNormal.
   ///
   /// In en, this message translates to:
-  /// **'{zodiacA} and {zodiacB} have neither particularly good nor bad relationship. With mutual effort, you can build a good relationship.'**
+  /// **'{zodiacA} and {zodiacB} show a neutral alignment pattern. With mutual effort, you can build a good relationship.'**
   String chineseZodiacDescNormal(Object zodiacA, Object zodiacB);
 
   /// No description provided for @chineseZodiacDescNoInfo.
   ///
   /// In en, this message translates to:
-  /// **'Chinese zodiac information is insufficient for accurate analysis.'**
+  /// **'Chinese zodiac information insufficient for accurate analysis.'**
   String get chineseZodiacDescNoInfo;
 
   /// No description provided for @ageRelationPeers.
@@ -2131,55 +2179,55 @@ abstract class AppLocalizations {
   /// No description provided for @sajuDescExcellent.
   ///
   /// In en, this message translates to:
-  /// **'Excellent Saju compatibility! Especially with matching Day Pillars, you are destined partners. Your energies harmonize to create a happy family.'**
+  /// **'Excellent Four Pillars compatibility. Your energies align for a stable relationship.'**
   String get sajuDescExcellent;
 
   /// No description provided for @sajuDescGood.
   ///
   /// In en, this message translates to:
-  /// **'Good Saju compatibility. Many aspects match well, and with effort, you can maintain a good relationship.'**
+  /// **'Good Four Pillars compatibility. With effort, a strong relationship is possible.'**
   String get sajuDescGood;
 
   /// No description provided for @sajuDescAverage.
   ///
   /// In en, this message translates to:
-  /// **'Average Saju compatibility. There are both matching and non-matching aspects, so acknowledging differences and being considerate is important.'**
+  /// **'Average Four Pillars compatibility. Acknowledging differences is key.'**
   String get sajuDescAverage;
 
   /// No description provided for @sajuDescChallenging.
   ///
   /// In en, this message translates to:
-  /// **'A challenging Saju combination. However, Saju is just a reference - love and effort can overcome anything.'**
+  /// **'A challenging Four Pillars match. But it\'s just a guide — love and effort overcome all.'**
   String get sajuDescChallenging;
 
   /// No description provided for @sajuDescNoInfo.
   ///
   /// In en, this message translates to:
-  /// **'Saju information is insufficient for accurate analysis.'**
+  /// **'Four Pillars data insufficient for accurate analysis.'**
   String get sajuDescNoInfo;
 
   /// No description provided for @pillarDayImportance.
   ///
   /// In en, this message translates to:
-  /// **'The Day Pillar represents your essence and spouse destiny - the most important pillar.'**
+  /// **'The Day Pillar represents core traits and partner dynamics.'**
   String get pillarDayImportance;
 
   /// No description provided for @pillarYearImportance.
   ///
   /// In en, this message translates to:
-  /// **'The Year Pillar represents ancestral fortune and childhood environment.'**
+  /// **'The Year Pillar represents family background and early environment.'**
   String get pillarYearImportance;
 
   /// No description provided for @pillarMonthImportance.
   ///
   /// In en, this message translates to:
-  /// **'The Month Pillar represents parental fortune and young adult destiny.'**
+  /// **'The Month Pillar represents upbringing and early adult patterns.'**
   String get pillarMonthImportance;
 
   /// No description provided for @pillarHourImportance.
   ///
   /// In en, this message translates to:
-  /// **'The Hour Pillar represents children\'s fortune and later life destiny.'**
+  /// **'The Hour Pillar represents later-life patterns.'**
   String get pillarHourImportance;
 
   /// No description provided for @pillarDescExcellent.
@@ -2373,6 +2421,864 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Accepted'**
   String get acceptedNotifications;
+
+  /// No description provided for @tabHome.
+  ///
+  /// In en, this message translates to:
+  /// **'Home'**
+  String get tabHome;
+
+  /// No description provided for @tabReadings.
+  ///
+  /// In en, this message translates to:
+  /// **'Fortune'**
+  String get tabReadings;
+
+  /// No description provided for @tabMatching.
+  ///
+  /// In en, this message translates to:
+  /// **'Matching'**
+  String get tabMatching;
+
+  /// No description provided for @tabChat.
+  ///
+  /// In en, this message translates to:
+  /// **'Chat'**
+  String get tabChat;
+
+  /// No description provided for @tabProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile'**
+  String get tabProfile;
+
+  /// No description provided for @readingsHubTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Fortune Menu'**
+  String get readingsHubTitle;
+
+  /// No description provided for @readingsSectionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Menu'**
+  String get readingsSectionTitle;
+
+  /// No description provided for @dailyInsightsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily Fortune'**
+  String get dailyInsightsTitle;
+
+  /// No description provided for @relationshipInsightsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Compatibility'**
+  String get relationshipInsightsTitle;
+
+  /// No description provided for @connectSectionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Connections'**
+  String get connectSectionTitle;
+
+  /// No description provided for @homeGreetingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Hello'**
+  String get homeGreetingTitle;
+
+  /// No description provided for @homeGreetingSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your fortune for today.'**
+  String get homeGreetingSubtitle;
+
+  /// No description provided for @startInsight.
+  ///
+  /// In en, this message translates to:
+  /// **'See Fortune'**
+  String get startInsight;
+
+  /// No description provided for @noActiveChats.
+  ///
+  /// In en, this message translates to:
+  /// **'No active chats yet'**
+  String get noActiveChats;
+
+  /// No description provided for @chatStartPrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Start a conversation'**
+  String get chatStartPrompt;
+
+  /// No description provided for @chatInputHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Write a message...'**
+  String get chatInputHint;
+
+  /// No description provided for @handInsightTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Palm Reading'**
+  String get handInsightTitle;
+
+  /// No description provided for @handInsightSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Capture your palm and let AI read your lines.'**
+  String get handInsightSubtitle;
+
+  /// No description provided for @handInsightCaptureTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Capture Hand Photo'**
+  String get handInsightCaptureTitle;
+
+  /// No description provided for @handInsightCaptureHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Use a clear, well-lit photo of your palm.'**
+  String get handInsightCaptureHint;
+
+  /// No description provided for @handInsightSideTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Select Hand Side'**
+  String get handInsightSideTitle;
+
+  /// No description provided for @handInsightAnalyze.
+  ///
+  /// In en, this message translates to:
+  /// **'Read My Palm'**
+  String get handInsightAnalyze;
+
+  /// No description provided for @handInsightResultTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Palm Reading Report'**
+  String get handInsightResultTitle;
+
+  /// No description provided for @handInsightEducationNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Educational overlays based on visible hand structures and cultural references. No future prediction.'**
+  String get handInsightEducationNote;
+
+  /// No description provided for @handInsightSummaryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Summary'**
+  String get handInsightSummaryTitle;
+
+  /// No description provided for @handInsightExploreTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Explore Lines'**
+  String get handInsightExploreTitle;
+
+  /// No description provided for @handInsightDetailTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Line Details'**
+  String get handInsightDetailTitle;
+
+  /// No description provided for @lineCardAnatomyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Anatomy'**
+  String get lineCardAnatomyTitle;
+
+  /// No description provided for @lineCardHistoryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'History & Culture'**
+  String get lineCardHistoryTitle;
+
+  /// No description provided for @lineCardPracticeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reflection Practice'**
+  String get lineCardPracticeTitle;
+
+  /// No description provided for @summaryCard1Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Observation Focus'**
+  String get summaryCard1Title;
+
+  /// No description provided for @summaryCard1Body.
+  ///
+  /// In en, this message translates to:
+  /// **'Notice overall palm shape, skin texture, and major creases before reading details.'**
+  String get summaryCard1Body;
+
+  /// No description provided for @summaryCard2Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Line Variation'**
+  String get summaryCard2Title;
+
+  /// No description provided for @summaryCard2Body.
+  ///
+  /// In en, this message translates to:
+  /// **'Line depth and continuity vary naturally; differences often reflect movement, work, and habits.'**
+  String get summaryCard2Body;
+
+  /// No description provided for @summaryCard3Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Context Matters'**
+  String get summaryCard3Title;
+
+  /// No description provided for @summaryCard3Body.
+  ///
+  /// In en, this message translates to:
+  /// **'Cultural interpretations differ by region and era; treat them as stories, not facts.'**
+  String get summaryCard3Body;
+
+  /// No description provided for @summaryCard4Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Self-Reflection'**
+  String get summaryCard4Title;
+
+  /// No description provided for @summaryCard4Body.
+  ///
+  /// In en, this message translates to:
+  /// **'Use overlays to reflect on habits, stress, and communication style.'**
+  String get summaryCard4Body;
+
+  /// No description provided for @summaryCard5Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Care & Awareness'**
+  String get summaryCard5Title;
+
+  /// No description provided for @summaryCard5Body.
+  ///
+  /// In en, this message translates to:
+  /// **'If you notice irritation or pain, prioritize care and consult professionals when needed.'**
+  String get summaryCard5Body;
+
+  /// No description provided for @lineLifeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Life Line'**
+  String get lineLifeTitle;
+
+  /// No description provided for @lineLifeSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'A prominent arc near the thumb. Often used to discuss vitality in cultural readings.'**
+  String get lineLifeSummary;
+
+  /// No description provided for @lifeAnatomyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This line follows natural flexion creases created by thumb movement and grip.'**
+  String get lifeAnatomyBody;
+
+  /// No description provided for @lifeHistoryBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Many traditions link it to vitality; modern views treat it as symbolic storytelling.'**
+  String get lifeHistoryBody;
+
+  /// No description provided for @lifePracticeBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Check rest, movement, and routines that support steady energy.'**
+  String get lifePracticeBody;
+
+  /// No description provided for @lineHeadTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Head Line'**
+  String get lineHeadTitle;
+
+  /// No description provided for @lineHeadSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'A horizontal line across the center. Culturally linked to thinking style.'**
+  String get lineHeadSummary;
+
+  /// No description provided for @headAnatomyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Formed by repeated palm flexion, especially during grasping and tool use.'**
+  String get headAnatomyBody;
+
+  /// No description provided for @headHistoryBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Used in classical texts to discuss focus and thinking style, varying by culture.'**
+  String get headHistoryBody;
+
+  /// No description provided for @headPracticeBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Consider how you learn best and where you need clarity or structure.'**
+  String get headPracticeBody;
+
+  /// No description provided for @lineHeartTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Heart Line'**
+  String get lineHeartTitle;
+
+  /// No description provided for @lineHeartSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Upper line below the fingers. Often associated with emotion in folklore.'**
+  String get lineHeartSummary;
+
+  /// No description provided for @heartAnatomyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'A crease shaped by finger flexion and palm tension near the base of the fingers.'**
+  String get heartAnatomyBody;
+
+  /// No description provided for @heartHistoryBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Appears in many traditions as a symbol of empathy and connection.'**
+  String get heartHistoryBody;
+
+  /// No description provided for @heartPracticeBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Reflect on recent moments of connection and boundaries in relationships.'**
+  String get heartPracticeBody;
+
+  /// No description provided for @lineFateTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Fate Line'**
+  String get lineFateTitle;
+
+  /// No description provided for @lineFateSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Vertical line rising from the palm base. Linked to life direction in stories.'**
+  String get lineFateSummary;
+
+  /// No description provided for @fateAnatomyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Not everyone has a clear vertical crease; variation is common.'**
+  String get fateAnatomyBody;
+
+  /// No description provided for @fateHistoryBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Some traditions interpret it as work or purpose, others ignore it.'**
+  String get fateHistoryBody;
+
+  /// No description provided for @fatePracticeBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Think about long-term projects and how you measure progress.'**
+  String get fatePracticeBody;
+
+  /// No description provided for @lineSunTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sun Line'**
+  String get lineSunTitle;
+
+  /// No description provided for @lineSunSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Line under the ring finger, tied to expression and creativity in lore.'**
+  String get lineSunSummary;
+
+  /// No description provided for @sunAnatomyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Subtle creases can appear here due to repetitive finger motion.'**
+  String get sunAnatomyBody;
+
+  /// No description provided for @sunHistoryBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Often described as a sign of recognition or artistry in older texts.'**
+  String get sunHistoryBody;
+
+  /// No description provided for @sunPracticeBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Note where you feel most expressive and what nurtures confidence.'**
+  String get sunPracticeBody;
+
+  /// No description provided for @lineHealthTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Health Line'**
+  String get lineHealthTitle;
+
+  /// No description provided for @lineHealthSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Diagonal line toward the little finger. Interpreted cautiously.'**
+  String get lineHealthSummary;
+
+  /// No description provided for @healthAnatomyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'May reflect muscle tension and habitual palm pressure.'**
+  String get healthAnatomyBody;
+
+  /// No description provided for @healthHistoryBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Some cultures link it to wellbeing; modern views avoid medical claims.'**
+  String get healthHistoryBody;
+
+  /// No description provided for @healthPracticeBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Use it as a cue to check stress, sleep, and hydration.'**
+  String get healthPracticeBody;
+
+  /// No description provided for @lineMarriageTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Marriage Line'**
+  String get lineMarriageTitle;
+
+  /// No description provided for @lineMarriageSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Short lines on the outer edge below the little finger.'**
+  String get lineMarriageSummary;
+
+  /// No description provided for @marriageAnatomyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Small creases from skin folding near the side of the palm.'**
+  String get marriageAnatomyBody;
+
+  /// No description provided for @marriageHistoryBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Historically linked to partnership timing, now seen as symbolic.'**
+  String get marriageHistoryBody;
+
+  /// No description provided for @marriagePracticeBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Reflect on how you communicate needs and commitments.'**
+  String get marriagePracticeBody;
+
+  /// No description provided for @lineTravelTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Travel Line'**
+  String get lineTravelTitle;
+
+  /// No description provided for @lineTravelSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Short lines on the lower outer palm.'**
+  String get lineTravelSummary;
+
+  /// No description provided for @travelAnatomyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Creases created by wrist rotation and palm stretching.'**
+  String get travelAnatomyBody;
+
+  /// No description provided for @travelHistoryBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Folklore connects them with movement and life changes.'**
+  String get travelHistoryBody;
+
+  /// No description provided for @travelPracticeBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Consider how new environments affect your energy and perspective.'**
+  String get travelPracticeBody;
+
+  /// No description provided for @lineIntuitionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Intuition Line'**
+  String get lineIntuitionTitle;
+
+  /// No description provided for @lineIntuitionSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Curved line along the outer palm, associated with sensitivity.'**
+  String get lineIntuitionSummary;
+
+  /// No description provided for @intuitionAnatomyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Often a fine crease from habitual hand positioning.'**
+  String get intuitionAnatomyBody;
+
+  /// No description provided for @intuitionHistoryBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Used to describe intuition in some traditions, absent in others.'**
+  String get intuitionHistoryBody;
+
+  /// No description provided for @intuitionPracticeBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Notice how you pick up subtle cues and when to verify them.'**
+  String get intuitionPracticeBody;
+
+  /// No description provided for @handInsightTapHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a line or a chip to open details.'**
+  String get handInsightTapHint;
+
+  /// No description provided for @insightHeroTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your Personal Fortune'**
+  String get insightHeroTitle;
+
+  /// No description provided for @insightHeroDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'AI reads your fortune from profile data and palm images.'**
+  String get insightHeroDescription;
+
+  /// No description provided for @handInsightAnalysisError.
+  ///
+  /// In en, this message translates to:
+  /// **'Palm reading error: {error}'**
+  String handInsightAnalysisError(Object error);
+
+  /// No description provided for @overviewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Overview'**
+  String get overviewTitle;
+
+  /// No description provided for @scoreExcellent.
+  ///
+  /// In en, this message translates to:
+  /// **'Excellent'**
+  String get scoreExcellent;
+
+  /// No description provided for @scoreVeryGood.
+  ///
+  /// In en, this message translates to:
+  /// **'Very Good'**
+  String get scoreVeryGood;
+
+  /// No description provided for @scoreGood.
+  ///
+  /// In en, this message translates to:
+  /// **'Good'**
+  String get scoreGood;
+
+  /// No description provided for @scoreFair.
+  ///
+  /// In en, this message translates to:
+  /// **'Fair'**
+  String get scoreFair;
+
+  /// No description provided for @scoreNeedsAttention.
+  ///
+  /// In en, this message translates to:
+  /// **'Needs Attention'**
+  String get scoreNeedsAttention;
+
+  /// No description provided for @viewOtherRecommendations.
+  ///
+  /// In en, this message translates to:
+  /// **'View other recommendations'**
+  String get viewOtherRecommendations;
+
+  /// No description provided for @tabExplore.
+  ///
+  /// In en, this message translates to:
+  /// **'Fortune'**
+  String get tabExplore;
+
+  /// No description provided for @tabMyReports.
+  ///
+  /// In en, this message translates to:
+  /// **'History'**
+  String get tabMyReports;
+
+  /// No description provided for @exploreTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Fortune Menu'**
+  String get exploreTitle;
+
+  /// No description provided for @exploreAiAnalysis.
+  ///
+  /// In en, this message translates to:
+  /// **'AI Fortune'**
+  String get exploreAiAnalysis;
+
+  /// No description provided for @exploreDailyInsights.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily Fortune'**
+  String get exploreDailyInsights;
+
+  /// No description provided for @myReportsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'My History'**
+  String get myReportsTitle;
+
+  /// No description provided for @myReportsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No saved results yet'**
+  String get myReportsEmpty;
+
+  /// No description provided for @myReportsEmptyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Your fortune results will be saved here'**
+  String get myReportsEmptyHint;
+
+  /// No description provided for @myReportsViewAll.
+  ///
+  /// In en, this message translates to:
+  /// **'View All'**
+  String get myReportsViewAll;
+
+  /// No description provided for @myReportsRecent.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent Results'**
+  String get myReportsRecent;
+
+  /// No description provided for @myReportsDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get myReportsDelete;
+
+  /// No description provided for @myReportsDeleteConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this result?'**
+  String get myReportsDeleteConfirm;
+
+  /// No description provided for @myReportsDeleteDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Result deleted'**
+  String get myReportsDeleteDone;
+
+  /// No description provided for @myReportsClearAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear All'**
+  String get myReportsClearAll;
+
+  /// No description provided for @myReportsClearConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete all results?'**
+  String get myReportsClearConfirm;
+
+  /// No description provided for @myReportsSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get myReportsSettings;
+
+  /// No description provided for @reportTypePalm.
+  ///
+  /// In en, this message translates to:
+  /// **'Palm'**
+  String get reportTypePalm;
+
+  /// No description provided for @reportTypeCouple.
+  ///
+  /// In en, this message translates to:
+  /// **'Compatibility'**
+  String get reportTypeCouple;
+
+  /// No description provided for @reportTypeSaju.
+  ///
+  /// In en, this message translates to:
+  /// **'Four Pillars'**
+  String get reportTypeSaju;
+
+  /// No description provided for @reportTypeToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s Fortune'**
+  String get reportTypeToday;
+
+  /// No description provided for @reportTypeMonthly.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly Fortune'**
+  String get reportTypeMonthly;
+
+  /// No description provided for @reportTypeBiorhythm.
+  ///
+  /// In en, this message translates to:
+  /// **'Biorhythm'**
+  String get reportTypeBiorhythm;
+
+  /// No description provided for @featureNew.
+  ///
+  /// In en, this message translates to:
+  /// **'NEW'**
+  String get featureNew;
+
+  /// No description provided for @exploreStartAnalysis.
+  ///
+  /// In en, this message translates to:
+  /// **'See Fortune'**
+  String get exploreStartAnalysis;
+
+  /// No description provided for @onboardingTitle1.
+  ///
+  /// In en, this message translates to:
+  /// **'AI Fortune Reading'**
+  String get onboardingTitle1;
+
+  /// No description provided for @onboardingDesc1.
+  ///
+  /// In en, this message translates to:
+  /// **'From Saju to palm reading and biorhythm,\nAI reads your destiny'**
+  String get onboardingDesc1;
+
+  /// No description provided for @onboardingTitle2.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily Personal Fortune'**
+  String get onboardingTitle2;
+
+  /// No description provided for @onboardingDesc2.
+  ///
+  /// In en, this message translates to:
+  /// **'Set up your profile to receive\nyour daily personalized fortune'**
+  String get onboardingDesc2;
+
+  /// No description provided for @onboardingTitle3.
+  ///
+  /// In en, this message translates to:
+  /// **'Get Started Now'**
+  String get onboardingTitle3;
+
+  /// No description provided for @onboardingDesc3.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your fortune for free\nand save your results'**
+  String get onboardingDesc3;
+
+  /// No description provided for @onboardingSetupProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Set Up Profile'**
+  String get onboardingSetupProfile;
+
+  /// No description provided for @onboardingSkip.
+  ///
+  /// In en, this message translates to:
+  /// **'Maybe Later'**
+  String get onboardingSkip;
+
+  /// No description provided for @onboardingNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get onboardingNext;
+
+  /// No description provided for @tarotReading.
+  ///
+  /// In en, this message translates to:
+  /// **'Tarot Cards'**
+  String get tarotReading;
+
+  /// No description provided for @tarotDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'AI draws and interprets your personal tarot cards'**
+  String get tarotDescription;
+
+  /// No description provided for @tarotInstruction.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a spread and optionally enter a question\nfor an AI-powered tarot reading'**
+  String get tarotInstruction;
+
+  /// No description provided for @selectSpread.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose Spread'**
+  String get selectSpread;
+
+  /// No description provided for @threeCardSpread.
+  ///
+  /// In en, this message translates to:
+  /// **'Three Card (Past · Present · Future)'**
+  String get threeCardSpread;
+
+  /// No description provided for @fiveCardSpread.
+  ///
+  /// In en, this message translates to:
+  /// **'Five Card (Situation · Obstacle · Advice · Outcome · Potential)'**
+  String get fiveCardSpread;
+
+  /// No description provided for @celticCrossSpread.
+  ///
+  /// In en, this message translates to:
+  /// **'Celtic Cross (10-card comprehensive reading)'**
+  String get celticCrossSpread;
+
+  /// No description provided for @tarotQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Question (optional)'**
+  String get tarotQuestion;
+
+  /// No description provided for @tarotQuestionHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter what\'s on your mind'**
+  String get tarotQuestionHint;
+
+  /// No description provided for @startTarotReading.
+  ///
+  /// In en, this message translates to:
+  /// **'Draw Cards'**
+  String get startTarotReading;
+
+  /// No description provided for @generatingTarot.
+  ///
+  /// In en, this message translates to:
+  /// **'Drawing your tarot cards...'**
+  String get generatingTarot;
+
+  /// No description provided for @tarotAdRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Please watch a short video\nto unlock your tarot reading'**
+  String get tarotAdRequired;
+
+  /// No description provided for @tarotDisclaimer.
+  ///
+  /// In en, this message translates to:
+  /// **'AI tarot is for fun and self-reflection,\nnot a substitute for professional advice'**
+  String get tarotDisclaimer;
+
+  /// No description provided for @shareTarotTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}\'s Tarot Reading ({date})'**
+  String shareTarotTitle(String name, String date);
 }
 
 class _AppLocalizationsDelegate
@@ -2385,8 +3291,14 @@ class _AppLocalizationsDelegate
   }
 
   @override
-  bool isSupported(Locale locale) =>
-      <String>['en', 'ko', 'zh'].contains(locale.languageCode);
+  bool isSupported(Locale locale) => <String>[
+        'en',
+        'hi',
+        'ja',
+        'ko',
+        'vi',
+        'zh'
+      ].contains(locale.languageCode);
 
   @override
   bool shouldReload(_AppLocalizationsDelegate old) => false;
@@ -2397,8 +3309,14 @@ AppLocalizations lookupAppLocalizations(Locale locale) {
   switch (locale.languageCode) {
     case 'en':
       return AppLocalizationsEn();
+    case 'hi':
+      return AppLocalizationsHi();
+    case 'ja':
+      return AppLocalizationsJa();
     case 'ko':
       return AppLocalizationsKo();
+    case 'vi':
+      return AppLocalizationsVi();
     case 'zh':
       return AppLocalizationsZh();
   }

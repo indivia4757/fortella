@@ -39,7 +39,7 @@
         <!-- AdMob App ID (실제 앱 ID) -->
         <meta-data
             android:name="com.google.android.gms.ads.APPLICATION_ID"
-            android:value="ca-app-pub-5533174363400065~3001627265"/>
+            android:value="ca-app-pub-5533174363400065~7026100352"/>
         
         <!-- Don't delete the meta-data below.
              This is used by the Flutter tool to generate GeneratedPluginRegistrant.java -->

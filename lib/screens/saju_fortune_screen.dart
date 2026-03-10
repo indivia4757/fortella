@@ -8,8 +8,16 @@ import '../services/ad_service.dart';
 import '../services/report_service.dart';
 import '../services/user_profile_service.dart';
 import '../config/app_colors.dart';
+import '../config/app_theme.dart';
 import '../l10n/app_localizations.dart';
+import '../widgets/common_states.dart';
+import '../models/fortune_result.dart';
+import '../widgets/fortune_result_view.dart';
+import '../models/report_history.dart';
+import '../services/report_history_service.dart';
+import '../services/feature_usage_service.dart';
 import 'profile_screen.dart';
+import '../utils/page_transitions.dart';
 
 class SajuFortuneScreen extends StatefulWidget {
   const SajuFortuneScreen({super.key});
@@ -19,7 +27,7 @@ class SajuFortuneScreen extends StatefulWidget {
 }
 
 class _SajuFortuneScreenState extends State<SajuFortuneScreen> {
-  String? _fortuneResult;
+  FortuneResult? _fortuneResult;
   bool _isLoading = false;
   final ScrollController _scrollController = ScrollController();
   final AdService _adService = AdService();
@@ -27,13 +35,12 @@ class _SajuFortuneScreenState extends State<SajuFortuneScreen> {
   @override
   void initState() {
     super.initState();
-    _adService.loadInterstitialAd();
+    _adService.loadRewardedAd();
   }
 
   @override
   void dispose() {
     _scrollController.dispose();
-    _adService.dispose();
     super.dispose();
   }
 
@@ -42,7 +49,7 @@ class _SajuFortuneScreenState extends State<SajuFortuneScreen> {
       if (_scrollController.hasClients) {
         _scrollController.animateTo(
           _scrollController.position.maxScrollExtent,
-          duration: const Duration(milliseconds: 500),
+          duration: AppDurations.slow,
           curve: Curves.easeInOut,
         );
       }
@@ -52,26 +59,24 @@ class _SajuFortuneScreenState extends State<SajuFortuneScreen> {
   Future<void> _showAdAndAnalyze() async {
     _adService.resetAdWatchedStatus();
 
-    if (_adService.isInterstitialAdReady) {
-      await _adService.showInterstitialAd(
+    if (_adService.isRewardedAdReady) {
+      await _adService.showRewardedAd(
         onAdWatched: () async {
-          final localizations = AppLocalizations.of(context)!;
-          print(localizations.adWatchedAutoAnalysis);
           await _performSajuAnalysis();
         },
         onAdClosed: () {
           if (!_adService.wasAdWatched) {
-            final localizations = AppLocalizations.of(context)!;
-            print(localizations.adNotWatchedMessage);
             _showAdSkippedMessage();
           }
         },
       );
     } else {
-      final localizations = AppLocalizations.of(context)!;
-      print(localizations.adLoadingWaitMessage);
-      _showAdLoadingMessage();
-      _adService.loadInterstitialAd();
+      await _adService.loadRewardedAd();
+      if (_adService.isRewardedAdReady) {
+        _showAdAndAnalyze();
+      } else {
+        _showAdLoadingMessage();
+      }
     }
   }
 
@@ -103,65 +108,29 @@ class _SajuFortuneScreenState extends State<SajuFortuneScreen> {
         _fortuneResult = result;
         _isLoading = false;
       });
-
-      _adService.loadInterstitialAd();
+      _saveReport(result);
+      _adService.loadRewardedAd();
     } catch (e) {
       setState(() {
         _isLoading = false;
       });
       _showErrorDialog('${AppLocalizations.of(context)!.error}: $e');
 
-      _adService.loadInterstitialAd();
+      _adService.loadRewardedAd();
     }
   }
 
+  void _saveReport(FortuneResult result) {
+    context.read<ReportHistoryService>().save(
+          type: ReportType.saju,
+          result: result,
+        );
+    context.read<FeatureUsageService>().recordUsage(ReportType.saju);
+  }
+
   void _showErrorDialog(String message) {
-    showDialog(
-      context: context,
-      barrierDismissible: true,
-      builder: (context) => AlertDialog(
-        backgroundColor: AppColors.surface,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(20),
-        ),
-        title: Text(
-          AppLocalizations.of(context)!.error,
-          style: const TextStyle(
-            color: AppColors.textPrimary,
-            fontSize: 16,
-            fontWeight: FontWeight.bold,
-          ),
-        ),
-        content: Text(
-          message,
-          style: const TextStyle(
-            color: AppColors.textSecondary,
-            fontSize: 15,
-          ),
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context),
-            style: TextButton.styleFrom(
-              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
-              backgroundColor: AppColors.accent.withValues(alpha: 0.1),
-              side: BorderSide(color: AppColors.accent, width: 1),
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(10),
-              ),
-            ),
-            child: Text(
-              AppLocalizations.of(context)!.ok,
-              style: const TextStyle(
-                color: AppColors.accent,
-                fontSize: 15,
-                fontWeight: FontWeight.bold,
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
+    final l10n = AppLocalizations.of(context)!;
+    showAppErrorDialog(context, title: l10n.error, message: message, buttonText: l10n.ok);
   }
 
   void _showAdSkippedMessage() {
@@ -213,7 +182,7 @@ class _SajuFortuneScreenState extends State<SajuFortuneScreen> {
   Future<void> _copyResult() async {
     if (_fortuneResult != null) {
       try {
-        await Clipboard.setData(ClipboardData(text: _fortuneResult!));
+        await Clipboard.setData(ClipboardData(text: _fortuneResult!.toShareText()));
 
         if (mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
@@ -240,7 +209,7 @@ class _SajuFortuneScreenState extends State<SajuFortuneScreen> {
     if (_fortuneResult != null) {
       try {
         await Share.share(
-          '${AppLocalizations.of(context)!.shareSajuTitle}\n\n$_fortuneResult\n\n${AppLocalizations.of(context)!.shareAppFooter}',
+          '${AppLocalizations.of(context)!.shareSajuTitle}\n\n${_fortuneResult!.toShareText()}\n\n${AppLocalizations.of(context)!.shareAppFooter}',
           subject: AppLocalizations.of(context)!.shareSajuTitle,
         );
       } catch (e) {
@@ -261,7 +230,7 @@ class _SajuFortuneScreenState extends State<SajuFortuneScreen> {
       builder: (context) => AlertDialog(
         backgroundColor: AppColors.surface,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(20),
+          borderRadius: AppRadius.xlAll,
         ),
         title: Text(
           localizations.reportTitle,
@@ -293,11 +262,11 @@ class _SajuFortuneScreenState extends State<SajuFortuneScreen> {
                 filled: true,
                 fillColor: AppColors.cardBackground,
                 border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(8),
+                  borderRadius: AppRadius.smAll,
                   borderSide: BorderSide.none,
                 ),
                 focusedBorder: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(8),
+                  borderRadius: AppRadius.smAll,
                   borderSide: const BorderSide(color: AppColors.accent),
                 ),
               ),
@@ -360,7 +329,7 @@ class _SajuFortuneScreenState extends State<SajuFortuneScreen> {
         ),
       );
 
-      final success = await ReportService.submitReport(reason, _fortuneResult ?? '');
+      final success = await ReportService.submitReport(reason, _fortuneResult?.toShareText() ?? '');
 
       if (mounted) {
         Navigator.pop(context);
@@ -410,7 +379,7 @@ class _SajuFortuneScreenState extends State<SajuFortuneScreen> {
             fontWeight: FontWeight.bold,
           ),
         ),
-        backgroundColor: AppColors.surface,
+        backgroundColor: Colors.transparent,
         elevation: 0,
         iconTheme: const IconThemeData(color: AppColors.primary),
       ),
@@ -453,7 +422,7 @@ class _SajuFortuneScreenState extends State<SajuFortuneScreen> {
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
         color: AppColors.cardBackground,
-        borderRadius: BorderRadius.circular(15),
+        borderRadius: AppRadius.lgAll,
         border: Border.all(color: AppColors.cardBorder),
       ),
       child: Column(
@@ -493,7 +462,7 @@ class _SajuFortuneScreenState extends State<SajuFortuneScreen> {
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
         color: AppColors.cardBackground,
-        borderRadius: BorderRadius.circular(15),
+        borderRadius: AppRadius.lgAll,
         border: Border.all(color: AppColors.cardBorder),
       ),
       child: Column(
@@ -577,7 +546,7 @@ class _SajuFortuneScreenState extends State<SajuFortuneScreen> {
       padding: const EdgeInsets.all(30),
       decoration: BoxDecoration(
         color: AppColors.cardBackground,
-        borderRadius: BorderRadius.circular(15),
+        borderRadius: AppRadius.lgAll,
         border: Border.all(color: AppColors.cardBorder),
       ),
       child: Column(
@@ -611,9 +580,7 @@ class _SajuFortuneScreenState extends State<SajuFortuneScreen> {
             onPressed: () {
               Navigator.push(
                 context,
-                MaterialPageRoute(
-                  builder: (context) => const ProfileScreen(),
-                ),
+                SlideUpRoute(page: const ProfileScreen()),
               );
             },
             icon: const Icon(Icons.arrow_forward, size: 20),
@@ -626,7 +593,7 @@ class _SajuFortuneScreenState extends State<SajuFortuneScreen> {
               foregroundColor: AppColors.textOnPrimary,
               padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 14),
               shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(10),
+                borderRadius: AppRadius.mdAll,
               ),
             ),
           ),
@@ -643,7 +610,7 @@ class _SajuFortuneScreenState extends State<SajuFortuneScreen> {
         gradient: const LinearGradient(
           colors: [AppColors.accent, AppColors.accentLight],
         ),
-        borderRadius: BorderRadius.circular(15),
+        borderRadius: AppRadius.lgAll,
         boxShadow: [
           BoxShadow(
             color: AppColors.accent.withValues(alpha: 0.3),
@@ -655,7 +622,7 @@ class _SajuFortuneScreenState extends State<SajuFortuneScreen> {
       child: Material(
         color: Colors.transparent,
         child: InkWell(
-          borderRadius: BorderRadius.circular(15),
+          borderRadius: AppRadius.lgAll,
           onTap: _showAdAndAnalyze,
           child: Row(
             mainAxisAlignment: MainAxisAlignment.center,
@@ -678,126 +645,70 @@ class _SajuFortuneScreenState extends State<SajuFortuneScreen> {
   }
 
   Widget _buildLoadingWidget(AppLocalizations localizations) {
-    return Container(
-      padding: const EdgeInsets.all(30),
-      decoration: BoxDecoration(
-        color: AppColors.cardBackground,
-        borderRadius: BorderRadius.circular(15),
-      ),
-      child: Column(
-        children: [
-          const CircularProgressIndicator(
-            valueColor: AlwaysStoppedAnimation<Color>(AppColors.accent),
-          ),
-          const SizedBox(height: 20),
-          Text(
-            localizations.analyzingSaju,
-            style: const TextStyle(
-              color: AppColors.textPrimary,
-              fontSize: 16,
-            ),
-          ),
-        ],
-      ),
-    );
+    return AppLoadingWidget(message: localizations.analyzingSaju);
   }
 
   Widget _buildFortuneResult() {
-    return Container(
-      width: double.infinity,
-      padding: const EdgeInsets.all(20),
-      decoration: BoxDecoration(
-        color: AppColors.cardBackground,
-        borderRadius: BorderRadius.circular(15),
-        border: Border.all(color: AppColors.cardBorder),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              const Icon(
-                Icons.auto_awesome,
-                color: AppColors.accent,
-                size: 24,
-              ),
-              const SizedBox(width: 10),
-              Expanded(
-                child: Text(
-                  AppLocalizations.of(context)!.sajuResultTitle,
-                  style: const TextStyle(
-                    color: AppColors.textPrimary,
-                    fontSize: 18,
-                    fontWeight: FontWeight.bold,
+    return Column(
+      children: [
+        FortuneResultView(
+          result: _fortuneResult!,
+          onShare: _shareResult,
+        ),
+        const SizedBox(height: 16),
+        Row(
+          children: [
+            Expanded(
+              child: ElevatedButton.icon(
+                onPressed: () => _copyResult(),
+                icon: const Icon(Icons.copy, size: 18),
+                label: Text(AppLocalizations.of(context)!.copyResult),
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: AppColors.surfaceLight,
+                  foregroundColor: AppColors.textOnPrimary,
+                  padding: const EdgeInsets.symmetric(vertical: 12),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: AppRadius.smAll,
                   ),
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 15),
-          Text(
-            _fortuneResult!,
-            style: const TextStyle(
-              color: AppColors.textPrimary,
-              fontSize: 16,
-              height: 1.6,
-            ),
-          ),
-          const SizedBox(height: 20),
-          Row(
-            children: [
-              Expanded(
-                child: ElevatedButton.icon(
-                  onPressed: () => _copyResult(),
-                  icon: const Icon(Icons.copy, size: 18),
-                  label: Text(AppLocalizations.of(context)!.copyResult),
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: AppColors.surfaceLight,
-                    foregroundColor: AppColors.textOnPrimary,
-                    padding: const EdgeInsets.symmetric(vertical: 12),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(8),
-                    ),
-                  ),
-                ),
-              ),
-              const SizedBox(width: 10),
-              Expanded(
-                child: ElevatedButton.icon(
-                  onPressed: () => _shareResult(),
-                  icon: const Icon(Icons.share, size: 18),
-                  label: Text(AppLocalizations.of(context)!.shareResult),
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: AppColors.accent,
-                    foregroundColor: AppColors.textOnPrimary,
-                    padding: const EdgeInsets.symmetric(vertical: 12),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(8),
-                    ),
-                  ),
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 10),
-          SizedBox(
-            width: double.infinity,
-            child: ElevatedButton.icon(
-              onPressed: () => _showReportDialog(),
-              icon: const Icon(Icons.report, size: 18),
-              label: Text(AppLocalizations.of(context)!.reportContent),
-              style: ElevatedButton.styleFrom(
-                backgroundColor: Colors.grey.shade700,
-                foregroundColor: Colors.white,
-                padding: const EdgeInsets.symmetric(vertical: 12),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(8),
                 ),
               ),
             ),
+            const SizedBox(width: 10),
+            Expanded(
+              child: ElevatedButton.icon(
+                onPressed: () => _shareResult(),
+                icon: const Icon(Icons.share, size: 18),
+                label: Text(AppLocalizations.of(context)!.shareResult),
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: AppColors.accent,
+                  foregroundColor: AppColors.textOnPrimary,
+                  padding: const EdgeInsets.symmetric(vertical: 12),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: AppRadius.smAll,
+                  ),
+                ),
+              ),
+            ),
+          ],
+        ),
+        const SizedBox(height: 10),
+        SizedBox(
+          width: double.infinity,
+          child: ElevatedButton.icon(
+            onPressed: () => _showReportDialog(),
+            icon: const Icon(Icons.report, size: 18),
+            label: Text(AppLocalizations.of(context)!.reportContent),
+            style: ElevatedButton.styleFrom(
+              backgroundColor: Colors.grey.shade700,
+              foregroundColor: Colors.white,
+              padding: const EdgeInsets.symmetric(vertical: 12),
+              shape: RoundedRectangleBorder(
+                borderRadius: AppRadius.smAll,
+              ),
+            ),
           ),
-        ],
-      ),
+        ),
+      ],
     );
   }
 }

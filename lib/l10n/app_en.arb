@@ -1,468 +1,109 @@
 {
   "appTitle": "Fortella",
-  "@appTitle": {
-    "description": "The title of the application"
-  },
   "palmReading": "Palm Reading",
-  "@palmReading": {
-    "description": "Palm reading menu title"
-  },
-  "faceReading": "Face Reading",
-  "@faceReading": {
-    "description": "Face reading menu title"
-  },
-  "palmInstruction": "Take photos of your left hand, right hand, or both",
-  "@palmInstruction": {
-    "description": "Instruction for palm reading"
-  },
+  "faceReading": "Face Analysis",
+  "palmInstruction": "Discover your destiny through palm lines",
   "faceInstruction": "Take or select a photo of your face",
-  "@faceInstruction": {
-    "description": "Instruction for face reading"
-  },
-  "aiAnalysisDescription": "AI analyzes your photos to provide personalized fortune readings",
-  "@aiAnalysisDescription": {
-    "description": "Description of AI analysis"
-  },
-  "palmAnalysisDescription": "Analysis is possible with just one hand\nBoth hands provide more accurate results",
-  "@palmAnalysisDescription": {
-    "description": "Description of palm analysis"
-  },
+  "aiAnalysisDescription": "AI analyzes your fortune and delivers a personalized report",
+  "palmAnalysisDescription": "One hand is enough.\nBoth hands improve accuracy",
   "leftHand": "Left Hand",
-  "@leftHand": {
-    "description": "Left hand label"
-  },
-  "rightHand": "Right Hand", 
-  "@rightHand": {
-    "description": "Right hand label"
-  },
-  "leftHandDescription": "Innate Fortune",
-  "@leftHandDescription": {
-    "description": "Left hand description"
-  },
-  "rightHandDescription": "Acquired Fortune",
-  "@rightHandDescription": {
-    "description": "Right hand description"
-  },
+  "rightHand": "Right Hand",
+  "leftHandDescription": "Baseline Traits",
+  "rightHandDescription": "Current Tendencies",
   "leftHandDetail": "Natural personality and abilities",
-  "@leftHandDetail": {
-    "description": "Left hand detailed description"
-  },
   "rightHandDetail": "Current situation and effort results",
-  "@rightHandDetail": {
-    "description": "Right hand detailed description"
-  },
   "takePhoto": "Take Photo",
-  "@takePhoto": {
-    "description": "Take photo button"
-  },
-  "retakePhoto": "Retake Photo", 
-  "@retakePhoto": {
-    "description": "Retake photo button"
-  },
-  "takeFromCamera": "Take from Camera",
-  "@takeFromCamera": {
-    "description": "Camera option"
-  },
-  "selectFromGallery": "Select from Gallery",
-  "@selectFromGallery": {
-    "description": "Gallery option"
-  },
-  "selectAgain": "Select Again",
-  "@selectAgain": {
-    "description": "Select again button"
-  },
-  "analyzeFortune": "Analyze Fortune",
-  "@analyzeFortune": {
-    "description": "Analyze fortune button"
-  },
-  "comprehensivePalmAnalysis": "Comprehensive Palm Analysis",
-  "@comprehensivePalmAnalysis": {
-    "description": "Comprehensive palm analysis button"
-  },
-  "leftHandAnalysis": "Left Hand Analysis",
-  "@leftHandAnalysis": {
-    "description": "Left hand analysis button"
-  },
-  "rightHandAnalysis": "Right Hand Analysis",
-  "@rightHandAnalysis": {
-    "description": "Right hand analysis button"
-  },
-  "analyzingPhoto": "AI is analyzing your photo...",
-  "@analyzingPhoto": {
-    "description": "Loading message during analysis"
-  },
-  "error": "Error",
-  "@error": {
-    "description": "Error dialog title"
-  },
-  "ok": "OK",
-  "@ok": {
-    "description": "OK button"
-  },
-  "imageSelectionError": "Image selection error: {error}",
-  "@imageSelectionError": {
-    "description": "Image selection error message",
-    "placeholders": {
-      "error": {
-        "type": "String"
-      }
-    }
-  },
-  "fortuneAnalysisError": "Fortune analysis error: {error}",
-  "@fortuneAnalysisError": {
-    "description": "Fortune analysis error message", 
-    "placeholders": {
-      "error": {
-        "type": "String"
-      }
-    }
-  },
-  "comprehensivePalmResult": "Comprehensive Palm Analysis Result",
-  "@comprehensivePalmResult": {
-    "description": "Comprehensive palm analysis result title"
-  },
-  "leftHandResult": "Left Hand Analysis Result",
-  "@leftHandResult": {
-    "description": "Left hand analysis result title"
-  },
-  "rightHandResult": "Right Hand Analysis Result", 
-  "@rightHandResult": {
-    "description": "Right hand analysis result title"
-  },
-  "faceReadingResult": "Face Reading Result",
-  "@faceReadingResult": {
-    "description": "Face reading result title"
-  },
-  "aiFortuneDescription": "AI provides your fortune reading",
-  "@aiFortuneDescription": {
-    "description": "AI fortune description on home screen"
-  },
-  "fortuneCheckDescription": "Check your unique fortune through palm or face reading",
-  "@fortuneCheckDescription": {
-    "description": "Fortune check description on home screen"
-  },
-  "leftHandLabel": "Left Hand (Innate Fortune)",
-  "@leftHandLabel": {
-    "description": "Left hand section label"
-  },
-  "rightHandLabel": "Right Hand (Acquired Fortune)",
-  "@rightHandLabel": {
-    "description": "Right hand section label"
-  },
-  "retakePhoto": "Retake Photo",
-  "@retakePhoto": {
-    "description": "Retake photo button"
-  },
-  "imageSelectionError": "Image selection error: {error}",
-  "@imageSelectionError": {
-    "description": "Image selection error message",
-    "placeholders": {
-      "error": {
-        "type": "String"
-      }
-    }
-  },
-  "fortuneAnalysisError": "Fortune analysis error: {error}",
-  "@fortuneAnalysisError": {
-    "description": "Fortune analysis error message",
-    "placeholders": {
-      "error": {
-        "type": "String"
-      }
-    }
-  },
-  "analyzeComprehensivePalm": "Comprehensive Palm Analysis",
-  "@analyzeComprehensivePalm": {
-    "description": "Comprehensive palm analysis button"
-  },
-  "analyzeLeftHand": "Left Hand Analysis",
-  "@analyzeLeftHand": {
-    "description": "Left hand analysis button"
-  },
-  "analyzeRightHand": "Right Hand Analysis",
-  "@analyzeRightHand": {
-    "description": "Right hand analysis button"
-  },
-  "analysisInProgress": "AI is analyzing your photo...",
-  "@analysisInProgress": {
-    "description": "Loading message during analysis"
-  },
-  "copyResult": "Copy Result",
-  "@copyResult": {
-    "description": "Copy result button"
-  },
-  "shareResult": "Share Result",
-  "@shareResult": {
-    "description": "Share result button"
-  },
-  "copiedToClipboard": "Copied to clipboard",
-  "@copiedToClipboard": {
-    "description": "Copied to clipboard message"
-  },
-  "shareTitle": "Fortella - AI Fortune Analysis Result",
-  "@shareTitle": {
-    "description": "Share title for sharing fortune results"
-  },
-  "coupleCompatibility": "Couple Compatibility",
-  "@coupleCompatibility": {
-    "description": "Couple compatibility menu title"
-  },
-  "coupleCompatibilityDescription": "Check compatibility with two photos",
-  "@coupleCompatibilityDescription": {
-    "description": "Couple compatibility description"
-  },
-  "coupleCompatibilityAnalysis": "Couple Compatibility Analysis",
-  "@coupleCompatibilityAnalysis": {
-    "description": "Couple compatibility analysis page title"
-  },
-  "faceCompatibilityDescription": "Upload photos of two people's faces and AI will analyze their compatibility",
-  "@faceCompatibilityDescription": {
-    "description": "Face compatibility analysis description"
-  },
-  "palmCompatibilityDescription": "Upload palm photos of two people and AI will analyze their palm compatibility",
-  "@palmCompatibilityDescription": {
-    "description": "Palm compatibility analysis description"
-  },
-  "analysisMethodSelection": "Select Analysis Method",
-  "@analysisMethodSelection": {
-    "description": "Analysis method selection title"
-  },
-  "faceCompatibility": "Face Compatibility",
-  "@faceCompatibility": {
-    "description": "Face compatibility option"
-  },
-  "faceAnalysis": "Face Analysis",
-  "@faceAnalysis": {
-    "description": "Face analysis subtitle"
-  },
-  "palmCompatibility": "Palm Compatibility",
-  "@palmCompatibility": {
-    "description": "Palm compatibility option"
-  },
-  "palmAnalysis": "Palm Analysis",
-  "@palmAnalysis": {
-    "description": "Palm analysis subtitle"
-  },
-  "firstPerson": "First Person",
-  "@firstPerson": {
-    "description": "First person label"
-  },
-  "secondPerson": "Second Person",
-  "@secondPerson": {
-    "description": "Second person label"
-  },
-  "camera": "Camera",
-  "@camera": {
-    "description": "Camera button"
-  },
-  "gallery": "Gallery",
-  "@gallery": {
-    "description": "Gallery button"
-  },
   "retakePhoto": "Retake",
-  "@retakePhoto": {
-    "description": "Retake photo button"
-  },
+  "takeFromCamera": "Take from Camera",
+  "selectFromGallery": "Select from Gallery",
+  "selectAgain": "Select Again",
+  "analyzeFortune": "See Your Fortune",
+  "comprehensivePalmAnalysis": "Palm Reading Results",
+  "leftHandAnalysis": "Left Palm Reading",
+  "rightHandAnalysis": "Right Palm Reading",
+  "analyzingPhoto": "AI is analyzing your photo...",
+  "error": "Error",
+  "ok": "OK",
+  "imageSelectionError": "Image selection error: {error}",
+  "fortuneAnalysisError": "Analysis error: {error}",
+  "comprehensivePalmResult": "Palm Reading Results",
+  "leftHandResult": "Left Palm Reading",
+  "rightHandResult": "Right Palm Reading",
+  "faceReadingResult": "Face Reading Result",
+  "aiFortuneDescription": "AI reveals your personal fortune",
+  "fortuneCheckDescription": "Capture your palm and\ndiscover your fortune",
+  "leftHandLabel": "Left Hand (Baseline)",
+  "rightHandLabel": "Right Hand (Current)",
+  "analyzeComprehensivePalm": "Full Palm Reading",
+  "analyzeLeftHand": "Left Palm Reading",
+  "analyzeRightHand": "Right Palm Reading",
+  "analysisInProgress": "Reading your fortune...",
+  "copyResult": "Copy Result",
+  "shareResult": "Share Result",
+  "copiedToClipboard": "Copied to clipboard",
+  "shareTitle": "Fortella - Fortune Reading",
+  "coupleCompatibility": "Compatibility",
+  "coupleCompatibilityDescription": "AI analyzes the compatibility between two people",
+  "coupleCompatibilityAnalysis": "Compatibility Results",
+  "faceCompatibilityDescription": "Upload two face photos to\nanalyze compatibility",
+  "palmCompatibilityDescription": "Upload palm photos to\nanalyze compatibility",
+  "analysisMethodSelection": "Select Analysis Method",
+  "faceCompatibility": "Face Compatibility",
+  "faceAnalysis": "Face Reading",
+  "palmCompatibility": "Palm Compatibility",
+  "palmAnalysis": "Palm Reading",
+  "firstPerson": "First Person",
+  "secondPerson": "Second Person",
+  "camera": "Camera",
+  "gallery": "Gallery",
   "analyzeCompatibility": "Analyze Compatibility",
-  "@analyzeCompatibility": {
-    "description": "Analyze compatibility button"
-  },
-  "analyzePalmCompatibility": "Analyze Palm Compatibility", 
-  "@analyzePalmCompatibility": {
-    "description": "Analyze palm compatibility button"
-  },
+  "analyzePalmCompatibility": "Analyze Palm Compatibility",
   "analyzingCompatibility": "Analyzing compatibility...",
-  "@analyzingCompatibility": {
-    "description": "Analyzing compatibility loading message"
-  },
   "analyzingPalmCompatibility": "Analyzing palm compatibility...",
-  "@analyzingPalmCompatibility": {
-    "description": "Analyzing palm compatibility loading message"
-  },
-  "compatibilityAnalysisResult": "Compatibility Analysis Result",
-  "@compatibilityAnalysisResult": {
-    "description": "Compatibility analysis result title"
-  },
-  "palmCompatibilityAnalysisResult": "Palm Compatibility Analysis Result",
-  "@palmCompatibilityAnalysisResult": {
-    "description": "Palm compatibility analysis result title"
-  },
-  "compatibilityAnalysisError": "Compatibility analysis error: {error}",
-  "@compatibilityAnalysisError": {
-    "description": "Compatibility analysis error message",
-    "placeholders": {
-      "error": {
-        "type": "String"
-      }
-    }
-  },
+  "compatibilityAnalysisResult": "Compatibility Results",
+  "palmCompatibilityAnalysisResult": "Palm Compatibility Results",
+  "compatibilityAnalysisError": "Compatibility error: {error}",
   "reportContent": "Report Content",
-  "@reportContent": {
-    "description": "Report content button"
-  },
   "reportTitle": "Report Inappropriate Content",
-  "@reportTitle": {
-    "description": "Report dialog title"
-  },
   "reportDescription": "If you found inappropriate or offensive content, please let us know.",
-  "@reportDescription": {
-    "description": "Report dialog description"
-  },
   "reportReasonHint": "Please describe the reason for reporting...",
-  "@reportReasonHint": {
-    "description": "Report reason input hint"
-  },
   "cancel": "Cancel",
-  "@cancel": {
-    "description": "Cancel button"
-  },
   "submit": "Submit",
-  "@submit": {
-    "description": "Submit button"
-  },
   "reportSubmitted": "Report submitted successfully",
-  "@reportSubmitted": {
-    "description": "Report submitted success message"
-  },
   "reportError": "Failed to submit report: {error}",
-  "@reportError": {
-    "description": "Report submission error message",
-    "placeholders": {
-      "error": {
-        "type": "String"
-      }
-    }
-  },
   "adWatchedAutoAnalysis": "Ad watched - starting analysis automatically.",
-  "@adWatchedAutoAnalysis": {
-    "description": "Message when ad is watched and analysis starts"
-  },
-  "adSkippedPalmMessage": "You need to watch the ad to analyze palm reading. Please press the button again.",
-  "@adSkippedPalmMessage": {
-    "description": "Message when ad is skipped for palm reading"
-  },
-  "adSkippedFaceMessage": "You need to watch the ad to analyze face reading. Please press the button again.",
-  "@adSkippedFaceMessage": {
-    "description": "Message when ad is skipped for face reading"
-  },
-  "adLoadingPalmMessage": "Loading ad. Please try palm reading analysis again in a moment.",
-  "@adLoadingPalmMessage": {
-    "description": "Message when ad is loading for palm reading"
-  },
-  "adLoadingFaceMessage": "Loading ad. Please try face reading analysis again in a moment.",
-  "@adLoadingFaceMessage": {
-    "description": "Message when ad is loading for face reading"
-  },
+  "adSkippedPalmMessage": "Watch the ad to access palm reading. Please press the button again.",
+  "adSkippedFaceMessage": "Watch the ad to access face reading. Please press the button again.",
+  "adLoadingPalmMessage": "Loading ad. Please try palm reading again shortly.",
+  "adLoadingFaceMessage": "Loading ad. Please try face reading again shortly.",
   "adNotWatchedMessage": "Ad not watched. Please press the analysis button again or watch the ad.",
-  "@adNotWatchedMessage": {
-    "description": "Message when ad is not watched"
-  },
   "adLoadingWaitMessage": "Loading ad. Please try again in a moment.",
-  "@adLoadingWaitMessage": {
-    "description": "Message when ad is loading"
-  },
   "copyFailed": "Copy failed: {error}",
-  "@copyFailed": {
-    "description": "Copy failed error message",
-    "placeholders": {
-      "error": {
-        "type": "String"
-      }
-    }
-  },
   "shareFailed": "Share failed: {error}",
-  "@shareFailed": {
-    "description": "Share failed error message",
-    "placeholders": {
-      "error": {
-        "type": "String"
-      }
-    }
-  },
   "reportProcessing": "Processing report...",
-  "@reportProcessing": {
-    "description": "Report processing message"
-  },
   "unknownError": "An unknown error occurred.",
-  "@unknownError": {
-    "description": "Unknown error message"
-  },
   "profileSettings": "Profile Settings",
-  "@profileSettings": {
-    "description": "Profile settings screen title"
-  },
   "name": "Name",
-  "@name": {
-    "description": "Name label"
-  },
   "nameHint": "Enter your name",
-  "@nameHint": {
-    "description": "Name input hint"
-  },
   "birthDate": "Birth Date",
-  "@birthDate": {
-    "description": "Birth date label"
-  },
   "birthDateHint": "Select your birth date",
-  "@birthDateHint": {
-    "description": "Birth date selection hint"
-  },
   "birthTime": "Birth Time",
-  "@birthTime": {
-    "description": "Birth time label"
-  },
   "birthTimeHint": "Select your birth time",
-  "@birthTimeHint": {
-    "description": "Birth time selection hint"
-  },
   "gender": "Gender",
-  "@gender": {
-    "description": "Gender label"
-  },
   "male": "Male",
-  "@male": {
-    "description": "Male gender option"
-  },
   "female": "Female",
-  "@female": {
-    "description": "Female gender option"
-  },
   "profileInfo": "Profile Information",
-  "@profileInfo": {
-    "description": "Profile information section title"
-  },
   "saveProfile": "Save Profile",
-  "@saveProfile": {
-    "description": "Save profile button text"
-  },
   "profileSaved": "Profile saved successfully.",
-  "@profileSaved": {
-    "description": "Profile saved success message"
-  },
   "notification": "Notification",
-  "@notification": {
-    "description": "Notification dialog title"
-  },
   "enterName": "Please enter your name.",
-  "@enterName": {
-    "description": "Enter name validation message"
-  },
   "selectBirthDate": "Please select your birth date.",
-  "@selectBirthDate": {
-    "description": "Select birth date validation message"
-  },
   "selectBirthTime": "Please select your birth time.",
-  "@selectBirthTime": {
-    "description": "Select birth time validation message"
-  },
   "selectGender": "Please select your gender.",
-  "@selectGender": {
-    "description": "Select gender validation message"
-  },
   "age": "Age",
   "ageYears": "{age} years old",
   "birthTimeLabel": "Birth Time",
-  "fortuneInfo": "Fortune Information",
+  "fortuneInfo": "Fortune Profile",
   "zodiacSign": "Zodiac Sign",
   "chineseZodiac": "Chinese Zodiac",
   "fourPillars": "Four Pillars",
@@ -483,33 +124,36 @@
   "selectImageMethod": "Select Image Method",
   "useProfileImage": "Use Profile Image",
   "noProfileImage": "No {hand} image saved in profile.",
-  "sajuFortune": "Saju Fortune",
-  "sajuFortuneDescription": "Analyze Saju with birth date and time",
+  "sajuFortune": "Four Pillars Reading",
+  "sajuFortuneDescription": "Discover your born destiny through birth data",
   "biorhythm": "Biorhythm",
   "todayFortune": "Today's Fortune",
   "monthlyFortune": "Monthly Fortune",
-  "biorhythmDescription": "Physical, Emotional, Intellectual Rhythm",
-  "todayFortuneDescription": "Today's fortune reading",
-  "monthlyFortuneDescription": "This month's fortune reading",
+  "biorhythmDescription": "Check your body, mind & brain condition",
+  "todayFortuneDescription": "Today's energy and fortune awaiting you",
+  "monthlyFortuneDescription": "This month's key trends and lucky timing",
   "adRequired": "Ad Required",
   "adRequiredMessage": "Ad not fully watched.\nPlease watch the ad to access {feature}.",
   "biorhythmAdRequired": "Please watch the ad to view biorhythm.",
-  "todayFortuneAdRequired": "Please watch the ad to view today's fortune.",
-  "monthlyFortuneAdRequired": "Please watch the ad to view monthly fortune.",
-  "analyzing": "Analyzing...",
+  "todayFortuneAdRequired": "Watch the ad to see today's fortune.",
+  "monthlyFortuneAdRequired": "Watch the ad to see monthly fortune.",
+  "palmAdRequired": "Watch the ad to access palm reading.\nPlease try again.",
+  "sajuAdRequired": "Watch the ad to access Four Pillars reading.\nPlease try again.",
+  "compatibilityAdRequired": "Watch the ad to access compatibility reading.\nPlease try again.",
+  "analyzing": "Analyzing",
   "calculatingBiorhythm": "Calculating biorhythm...",
-  "generatingTodayFortune": "AI is analyzing your palm and Saju\nto generate today's fortune...",
-  "generatingMonthlyFortune": "AI is analyzing your palm and Saju\nto generate this month's fortune...",
-  "analyzeBiorhythm": "Analyze Biorhythm",
-  "generateTodayFortune": "Generate Today's Fortune",
-  "generateMonthlyFortune": "Generate Monthly Fortune",
-  "biorhythmAnalysisDescription": "Analyze physical, emotional, and intellectual\nrhythms based on your birth date.",
-  "todayFortuneAnalysisDescription": "AI analyzes today's fortune based on\nyour palm and Saju information.",
-  "monthlyFortuneAnalysisDescription": "AI analyzes this month's fortune based on\nyour palm and Saju information.",
+  "generatingTodayFortune": "Generating today's fortune\nbased on your profile...",
+  "generatingMonthlyFortune": "Generating monthly fortune\nbased on your profile...",
+  "analyzeBiorhythm": "Check Biorhythm",
+  "generateTodayFortune": "See Today's Fortune",
+  "generateMonthlyFortune": "See Monthly Fortune",
+  "biorhythmAnalysisDescription": "Analyze your body, mind, and brain\nrhythms based on your birth date.",
+  "todayFortuneAnalysisDescription": "AI generates today's fortune\nbased on your profile.",
+  "monthlyFortuneAnalysisDescription": "AI generates monthly fortune\nbased on your profile.",
   "profileRequired": "Profile Required",
   "palmImageRequired": "Palm Image Required",
   "profileRequiredMessage": "Please complete your profile\nto view {feature}.",
-  "palmImageRequiredMessage": "Please register palm photos\nto view {feature}.",
+  "palmImageRequiredMessage": "Please register palm photos\nto access {feature}.",
   "goToProfileSettings": "Go to Profile Settings",
   "dateSelection": "Date Selection",
   "monthSelection": "Month Selection",
@@ -534,11 +178,14 @@
   "high": "High",
   "medium": "Medium",
   "low": "Low",
-  "fortuneResult": "Fortune Result",
-  "fortuneDisclaimer": "* This fortune is generated by AI based on palm reading and Saju information, for reference only.",
+  "fortuneResult": "Fortune Results",
+  "fortuneDisclaimer": "* For entertainment and self-reflection only.",
   "share": "Share",
   "refresh": "Refresh",
-  "viewFortune": "View Fortune",
+  "send": "Send",
+  "close": "Close",
+  "profile": "Profile",
+  "viewFortune": "See Fortune",
   "chineseName": "Chinese Name",
   "chineseNameOptional": "Chinese Name (Optional)",
   "chineseNameHint": "e.g., 金英熙",
@@ -548,171 +195,48 @@
   "genderLabel": "Gender",
   "zodiacSignLabel": "Zodiac Sign",
   "chineseZodiacLabel": "Chinese Zodiac",
-  "dailyFortune": "Daily Fortune",
-  "@dailyFortune": {
-    "description": "Daily fortune section title"
-  },
+  "dailyFortune": "Today's Fortune",
   "analysisInterrupted": "Analysis Interrupted",
-  "@analysisInterrupted": {
-    "description": "Analysis interrupted dialog title"
-  },
-  "analysisInterruptedMessage": "Currently analyzing palm reading.\nDo you want to stop and exit?",
-  "@analysisInterruptedMessage": {
-    "description": "Analysis interrupted dialog message"
-  },
+  "analysisInterruptedMessage": "Currently reading your fortune.\nDo you want to stop and exit?",
   "continueAnalysis": "Continue Analysis",
-  "@continueAnalysis": {
-    "description": "Continue analysis button"
-  },
   "stopAndExit": "Stop and Exit",
-  "@stopAndExit": {
-    "description": "Stop and exit button"
-  },
   "estimatedTime": "Estimated time: about {seconds} seconds",
-  "@estimatedTime": {
-    "description": "Estimated time message",
-    "placeholders": {
-      "seconds": {
-        "type": "String"
-      }
-    }
-  },
   "almostDone": "Almost done...",
-  "@almostDone": {
-    "description": "Almost done message"
-  },
-  "couplePalmCompatibilityAnalysis": "Couple Palm Compatibility Analysis",
-  "@couplePalmCompatibilityAnalysis": {
-    "description": "Couple palm compatibility analysis title"
-  },
+  "couplePalmCompatibilityAnalysis": "Palm Compatibility Reading",
   "adSkippedCompatibilityMessage": "You need to watch the ad to analyze compatibility. Please press the button again.",
-  "@adSkippedCompatibilityMessage": {
-    "description": "Message when ad is skipped for compatibility analysis"
-  },
   "adLoadingCompatibilityMessage": "Loading ad. Please try compatibility analysis again in a moment.",
-  "@adLoadingCompatibilityMessage": {
-    "description": "Message when ad is loading for compatibility analysis"
-  },
   "biorhythmAllHigh": "All rhythms are at their peak! Perfect time for important decisions or new challenges.",
-  "@biorhythmAllHigh": {
-    "description": "Biorhythm advice when all rhythms are high"
-  },
   "biorhythmAllLow": "All rhythms are low. Focus on rest and recharging today.",
-  "@biorhythmAllLow": {
-    "description": "Biorhythm advice when all rhythms are low"
-  },
   "biorhythmPhysicalHigh": "Physical rhythm is active. Good time for exercise or active tasks.",
-  "@biorhythmPhysicalHigh": {
-    "description": "Biorhythm advice when physical rhythm is high"
-  },
   "biorhythmEmotionalHigh": "Emotional rhythm is good. Focus on creative activities or communication.",
-  "@biorhythmEmotionalHigh": {
-    "description": "Biorhythm advice when emotional rhythm is high"
-  },
   "biorhythmIntellectualHigh": "Intellectual rhythm is excellent. Great day for learning or solving complex problems.",
-  "@biorhythmIntellectualHigh": {
-    "description": "Biorhythm advice when intellectual rhythm is high"
-  },
   "biorhythmStable": "Today is stable. Maintain routine activities and find balance.",
-  "@biorhythmStable": {
-    "description": "Biorhythm advice when rhythms are stable"
-  },
   "profileInfoTitle": "{name}'s Information",
-  "@profileInfoTitle": {
-    "description": "Profile information title with name",
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "sajuAnalysisTitle": "Saju Fortune Analysis",
-  "@sajuAnalysisTitle": {
-    "description": "Saju analysis title"
-  },
-  "sajuAnalysisDescription": "AI analyzes your Saju and fortune in detail based on your birth date and time.\nEntering your Chinese name includes Five Elements analysis.",
-  "@sajuAnalysisDescription": {
-    "description": "Saju analysis description"
-  },
-  "sajuProfileRequiredMessage": "To view Saju fortune, please enter your name, birth date, birth time, and gender in your profile first.",
-  "@sajuProfileRequiredMessage": {
-    "description": "Message when profile is incomplete for Saju"
-  },
-  "viewSajuFortune": "View Saju Fortune",
-  "@viewSajuFortune": {
-    "description": "Button to view Saju fortune"
-  },
-  "analyzingSaju": "Analyzing Saju...",
-  "@analyzingSaju": {
-    "description": "Loading message for Saju analysis"
-  },
-  "sajuResultTitle": "Saju Fortune Analysis Result",
-  "@sajuResultTitle": {
-    "description": "Title for Saju analysis result"
-  },
-  "adSkippedSajuMessage": "You didn't watch the ad. Please watch the ad to the end to view Saju analysis.",
-  "@adSkippedSajuMessage": {
-    "description": "Message when ad is skipped for Saju"
-  },
+  "sajuAnalysisTitle": "Four Pillars Reading",
+  "sajuAnalysisDescription": "AI generates Four Pillars reading from your birth data.\nChinese name adds Five Elements analysis.",
+  "sajuProfileRequiredMessage": "Complete your profile to see Four Pillars reading.",
+  "viewSajuFortune": "See Four Pillars Reading",
+  "analyzingSaju": "Generating Four Pillars reading...",
+  "sajuResultTitle": "Four Pillars Reading",
+  "adSkippedSajuMessage": "Please watch the ad to view Four Pillars reading.",
   "fortuneGenerationError": "Error generating fortune: {error}",
-  "@fortuneGenerationError": {
-    "description": "Error message for fortune generation",
-    "placeholders": {
-      "error": {
-        "type": "String"
-      }
-    }
-  },
-  "shareSajuTitle": "My Saju Fortune",
-  "@shareSajuTitle": {
-    "description": "Title for sharing Saju fortune"
-  },
-  "shareAppFooter": "- Generated by Fortella AI Fortune App",
-  "@shareAppFooter": {
-    "description": "Footer text for shared content"
-  },
+  "shareSajuTitle": "My Four Pillars Reading",
+  "shareAppFooter": "- Fortella Fortune Reading",
   "shareTodayFortuneTitle": "{name}'s Today's Fortune ({date})",
-  "@shareTodayFortuneTitle": {
-    "description": "Title for sharing today's fortune",
-    "placeholders": {
-      "name": {
-        "type": "String"
-      },
-      "date": {
-        "type": "String"
-      }
-    }
-  },
   "shareMonthlyFortuneTitle": "{name}'s {month} Fortune",
-  "@shareMonthlyFortuneTitle": {
-    "description": "Title for sharing monthly fortune",
-    "placeholders": {
-      "name": {
-        "type": "String"
-      },
-      "month": {
-        "type": "String"
-      }
-    }
-  },
   "myProfile": "My Profile",
-  "@myProfile": {
-    "description": "My profile title"
-  },
+  "partnerProfile": "Partner",
   "profileRequiredTitle": "Profile Information Required",
-  "@profileRequiredTitle": {
-    "description": "Title for profile required dialog"
-  },
   "destinyMatch": "Destiny Match",
-  "findDestinyMatch": "Find Destiny Match",
+  "findDestinyMatch": "Find Your Match",
   "chatList": "Chat List",
-  "searchingDestiny": "Searching for your destiny...",
+  "searchingDestiny": "Finding compatible matches...",
   "noMatchesFound": "No matches found",
   "tryAgainLater": "Please try again later",
   "completeProfileFirst": "Please complete your profile first",
   "profileRequiredInfoMatching": "Name, birth date, birth time, and gender\nare required.",
   "goBack": "Go Back",
-  "compatibilityAnalysis": "Analysis",
+  "compatibilityAnalysis": "Compatibility Results",
   "matchRequest": "Match Request",
   "matchRequestSent": "Match request sent to {name}!",
   "matchRequestFailed": "Match request failed. Please try again.",
@@ -720,13 +244,13 @@
   "retry": "Retry",
   "zodiacCompatibility": "Zodiac",
   "chineseZodiacCompatibility": "Chinese Zodiac",
-  "sajuCompatibility": "Saju",
+  "sajuCompatibility": "Four Pillars",
   "ageCompatibility": "Age",
   "compatibilityAnalysisFor": "Compatibility with {name}",
-  "sajuBasedCompatibility": "Saju-based compatibility details",
+  "sajuBasedCompatibility": "Four Pillars compatibility",
   "totalAdvice": "Overall Advice",
   "perfectMatch": "Perfect Match",
-  "goodMatch": "Good Match",
+  "goodMatch": "High Fit",
   "averageMatch": "Average",
   "needsEffort": "Needs Effort",
   "notCompatible": "Not Compatible",
@@ -735,36 +259,35 @@
   "scoreOutOf": "{score}/{max} pts",
   "me": "Me",
   "partner": "Partner",
-  "analyzing": "Analyzing",
   "cannotAnalyze": "Cannot analyze",
-  "sajuFourPillars": "Saju (Four Pillars)",
+  "sajuFourPillars": "Four Pillars (四柱) Reading",
   "dayPillar": "Day Pillar",
   "yearPillar": "Year Pillar",
   "monthPillar": "Month Pillar",
   "hourPillar": "Hour Pillar",
-  "spouseDestiny": "Spouse destiny",
-  "ancestorDestiny": "Ancestor destiny",
-  "parentDestiny": "Parent destiny",
-  "childDestiny": "Child destiny",
+  "spouseDestiny": "Partner traits",
+  "ancestorDestiny": "Family background",
+  "parentDestiny": "Upbringing",
+  "childDestiny": "Later-life focus",
   "zodiacCompatibilityTitle": "Zodiac Compatibility",
   "chineseZodiacCompatibilityTitle": "Chinese Zodiac Compatibility",
-  "ageCompatibilityTitle": "Age Compatibility",
+  "ageCompatibilityTitle": "Age Analysis",
   "heavenlyStem": "Heavenly Stem",
   "earthlyBranch": "Earthly Branch",
-  "analyzingSajuInfo": "Analyzing Saju information...",
+  "analyzingSajuInfo": "Analyzing Birth Profile information...",
   "loadingDetailInfo": "Loading detailed information...",
-  "gradeDescriptionPerfect": "A destined encounter! You complement each other perfectly.",
-  "gradeDescriptionGood": "Good compatibility. You have many matching aspects.",
-  "gradeDescriptionAverage": "Average compatibility. With effort, you can build a good relationship.",
+  "gradeDescriptionPerfect": "Very high fit. You complement each other well.",
+  "gradeDescriptionGood": "High fit. You have many matching aspects.",
+  "gradeDescriptionAverage": "Moderate fit. With effort, you can build a good relationship.",
   "gradeDescriptionChallenge": "A challenging combination. Understanding each other requires effort.",
-  "gradeDescriptionDifficult": "Opposing relationship. But love can overcome it.",
-  "advicePerfect": "A match made in heaven! You complement each other like puzzle pieces. With many naturally connecting aspects, you can maintain a comfortable relationship. Cherish this connection!",
-  "adviceGood": "You have good compatibility. You can highlight each other's strengths and compensate for weaknesses. Open communication can deepen your relationship.",
-  "adviceAverage": "While average compatibility, relationships are built through effort. Recognizing and respecting differences can create a great relationship. Communication and consideration are key.",
-  "adviceChallenge": "A challenging combination, but not impossible. Understanding and accepting differences is needed. Resolve conflicts through dialogue and appreciate the small things.",
-  "adviceDifficult": "Astrologically challenging, but love transcends destiny. Deep understanding and patience are required. Overcoming difficulties together will strengthen your bond.",
+  "gradeDescriptionDifficult": "Conflicting tendencies. Understanding and patience can help.",
+  "advicePerfect": "Fit is very high. Highlight each other's strengths to keep the relationship stable.",
+  "adviceGood": "Fit is good. Open communication deepens understanding.",
+  "adviceAverage": "Fit is moderate. Respecting differences helps the relationship grow.",
+  "adviceChallenge": "A challenging combination, but not impossible. Understanding differences is key.",
+  "adviceDifficult": "A challenging combination. Patience and care can strengthen the bond.",
   "bornYear": "born",
-  "findDestinyMatchDescription": "Find someone who matches you well",
+  "findDestinyMatchDescription": "Find someone destined for you",
   "chatListDescription": "Chat with your matched partners",
   "chineseZodiacSuffix": "",
   "genderMale": "Male",
@@ -786,36 +309,31 @@
   "countryThailand": "Thailand",
   "countryVietnam": "Vietnam",
   "countryOther": "Other",
-
   "elementFire": "Fire",
   "elementEarth": "Earth",
   "elementAir": "Air",
   "elementWater": "Water",
   "elementUnknown": "Unknown",
-
-  "relationSameElement": "Same Element (Best Match)",
+  "relationSameElement": "Same Element (High Fit)",
   "relationCompatible": "Compatible",
   "relationConflicting": "Conflicting",
   "relationNeutral": "Neutral",
   "relationCannotAnalyze": "Cannot Analyze",
-
   "zodiacDescSameElement": "Both of you share the {element} element, meaning your personalities and values align well. You can form deep bonds and understand each other intuitively.",
   "zodiacDescCompatible": "{elementA} and {elementB} complement each other. You can bring out each other's strengths and fill in the gaps.",
   "zodiacDescConflicting": "{elementA} and {elementB} may clash. Different tendencies can cause conflicts, but with effort, you can find balance.",
   "zodiacDescNeutral": "{elementA} and {elementB} have a neutral relationship. Neither particularly good nor bad, your relationship can grow with mutual effort.",
-  "zodiacDescNoInfo": "Zodiac information is insufficient for accurate analysis.",
+  "zodiacDescNoInfo": "Zodiac sign information insufficient for accurate analysis.",
   "noInfo": "No Info",
-
-  "chineseZodiacRelationSamhap": "Samhap (三合) - Best Match",
-  "chineseZodiacRelationYukhap": "Yukhap (六合) - Good Match",
-  "chineseZodiacRelationSangchung": "Sangchung (相沖) - Caution Needed",
-  "chineseZodiacRelationNormal": "Normal Relationship",
-  "chineseZodiacDescSamhap": "{zodiacA} and {zodiacB} are in a Samhap relationship - the best compatibility! Your energies harmonize perfectly, creating great synergy. Together, you can succeed in anything.",
-  "chineseZodiacDescYukhap": "{zodiacA} and {zodiacB} are in a Yukhap relationship - very good compatibility. You are naturally drawn to each other and become close easily.",
-  "chineseZodiacDescSangchung": "{zodiacA} and {zodiacB} are in a Sangchung relationship, which may cause conflicts. Different temperaments can lead to disagreements, but understanding and consideration can overcome this.",
-  "chineseZodiacDescNormal": "{zodiacA} and {zodiacB} have neither particularly good nor bad relationship. With mutual effort, you can build a good relationship.",
-  "chineseZodiacDescNoInfo": "Chinese zodiac information is insufficient for accurate analysis.",
-
+  "chineseZodiacRelationSamhap": "High Alignment",
+  "chineseZodiacRelationYukhap": "Steady Alignment",
+  "chineseZodiacRelationSangchung": "Potential Tension",
+  "chineseZodiacRelationNormal": "Neutral Alignment",
+  "chineseZodiacDescSamhap": "{zodiacA} and {zodiacB} show a high alignment pattern. Your energies align well and create synergy.",
+  "chineseZodiacDescYukhap": "{zodiacA} and {zodiacB} show a steady alignment pattern that supports closeness.",
+  "chineseZodiacDescSangchung": "{zodiacA} and {zodiacB} may have conflicting tendencies. With understanding and consideration, you can still build a good relationship.",
+  "chineseZodiacDescNormal": "{zodiacA} and {zodiacB} show a neutral alignment pattern. With mutual effort, you can build a good relationship.",
+  "chineseZodiacDescNoInfo": "Chinese zodiac information insufficient for accurate analysis.",
   "ageRelationPeers": "Peers (Optimal)",
   "ageRelationModerate": "Moderate Difference",
   "ageRelationSomeDiff": "Some Difference",
@@ -826,31 +344,26 @@
   "ageDescLargeDiff": "{diff} year difference is significant. There may be generational value differences, but mutual respect and understanding can overcome this.",
   "ageDescNoInfo": "Age information is insufficient for accurate analysis.",
   "ageYearsOld": "{age} years old",
-
-  "sajuDescExcellent": "Excellent Saju compatibility! Especially with matching Day Pillars, you are destined partners. Your energies harmonize to create a happy family.",
-  "sajuDescGood": "Good Saju compatibility. Many aspects match well, and with effort, you can maintain a good relationship.",
-  "sajuDescAverage": "Average Saju compatibility. There are both matching and non-matching aspects, so acknowledging differences and being considerate is important.",
-  "sajuDescChallenging": "A challenging Saju combination. However, Saju is just a reference - love and effort can overcome anything.",
-  "sajuDescNoInfo": "Saju information is insufficient for accurate analysis.",
-
-  "pillarDayImportance": "The Day Pillar represents your essence and spouse destiny - the most important pillar.",
-  "pillarYearImportance": "The Year Pillar represents ancestral fortune and childhood environment.",
-  "pillarMonthImportance": "The Month Pillar represents parental fortune and young adult destiny.",
-  "pillarHourImportance": "The Hour Pillar represents children's fortune and later life destiny.",
-
+  "sajuDescExcellent": "Excellent Four Pillars compatibility. Your energies align for a stable relationship.",
+  "sajuDescGood": "Good Four Pillars compatibility. With effort, a strong relationship is possible.",
+  "sajuDescAverage": "Average Four Pillars compatibility. Acknowledging differences is key.",
+  "sajuDescChallenging": "A challenging Four Pillars match. But it's just a guide — love and effort overcome all.",
+  "sajuDescNoInfo": "Four Pillars data insufficient for accurate analysis.",
+  "pillarDayImportance": "The Day Pillar represents core traits and partner dynamics.",
+  "pillarYearImportance": "The Year Pillar represents family background and early environment.",
+  "pillarMonthImportance": "The Month Pillar represents upbringing and early adult patterns.",
+  "pillarHourImportance": "The Hour Pillar represents later-life patterns.",
   "pillarDescExcellent": "{pillar} matches excellently! Both Heavenly Stem and Earthly Branch are harmonious. {importance}",
   "pillarDescGood": "{pillar} is reasonably good. {importance}",
   "pillarDescSomeConflict": "{pillar} has some conflicts. {importance}",
   "pillarDescConflict": "{pillar} has conflicts requiring attention. But this can be overcome with effort. {importance}",
   "pillarDescNoInfo": "{pillar} information is insufficient. {importance}",
-
   "stemRelationHap": "Heavenly Stem Harmony - Attracted to each other",
   "stemRelationChung": "Heavenly Stem Clash - Conflicting",
   "stemRelationNormal": "Normal Relationship",
   "branchRelationHap": "Earthly Branch Harmony - Harmonious",
   "branchRelationChung": "Earthly Branch Clash - Conflicting",
   "branchRelationNormal": "Normal Relationship",
-
   "matchRequests": "Match Requests",
   "matchRequestsDescription": "Check incoming match requests",
   "noMatchRequests": "No match requests received",
@@ -863,15 +376,164 @@
   "matchActionFailed": "Action failed. Please try again",
   "userProfile": "Profile",
   "basicInfo": "Basic Info",
-  "fortuneInfo": "Fortune Info",
   "requestedAt": "Requested at",
   "noProfileData": "No profile data available",
-
   "acceptedMatches": "Accepted Matches",
   "acceptedMatchesDescription": "People who accepted your requests",
   "noAcceptedMatches": "No accepted matches yet",
   "matchAcceptedBy": "{name} accepted your match request",
   "acceptedAt": "Accepted at",
   "incomingRequests": "Incoming",
-  "acceptedNotifications": "Accepted"
-} 
+  "acceptedNotifications": "Accepted",
+  "tabHome": "Home",
+  "tabReadings": "Fortune",
+  "tabMatching": "Matching",
+  "tabChat": "Chat",
+  "tabProfile": "Profile",
+  "readingsHubTitle": "Fortune Menu",
+  "readingsSectionTitle": "Menu",
+  "dailyInsightsTitle": "Daily Fortune",
+  "relationshipInsightsTitle": "Compatibility",
+  "connectSectionTitle": "Connections",
+  "homeGreetingTitle": "Hello",
+  "homeGreetingSubtitle": "Check your fortune for today.",
+  "startInsight": "See Fortune",
+  "noActiveChats": "No active chats yet",
+  "chatStartPrompt": "Start a conversation",
+  "chatInputHint": "Write a message...",
+  "handInsightTitle": "Palm Reading",
+  "handInsightSubtitle": "Capture your palm and let AI read your lines.",
+  "handInsightCaptureTitle": "Capture Hand Photo",
+  "handInsightCaptureHint": "Use a clear, well-lit photo of your palm.",
+  "handInsightSideTitle": "Select Hand Side",
+  "handInsightAnalyze": "Read My Palm",
+  "handInsightResultTitle": "Palm Reading Report",
+  "handInsightEducationNote": "Educational overlays based on visible hand structures and cultural references. No future prediction.",
+  "handInsightSummaryTitle": "Summary",
+  "handInsightExploreTitle": "Explore Lines",
+  "handInsightDetailTitle": "Line Details",
+  "lineCardAnatomyTitle": "Anatomy",
+  "lineCardHistoryTitle": "History & Culture",
+  "lineCardPracticeTitle": "Reflection Practice",
+  "summaryCard1Title": "Observation Focus",
+  "summaryCard1Body": "Notice overall palm shape, skin texture, and major creases before reading details.",
+  "summaryCard2Title": "Line Variation",
+  "summaryCard2Body": "Line depth and continuity vary naturally; differences often reflect movement, work, and habits.",
+  "summaryCard3Title": "Context Matters",
+  "summaryCard3Body": "Cultural interpretations differ by region and era; treat them as stories, not facts.",
+  "summaryCard4Title": "Self-Reflection",
+  "summaryCard4Body": "Use overlays to reflect on habits, stress, and communication style.",
+  "summaryCard5Title": "Care & Awareness",
+  "summaryCard5Body": "If you notice irritation or pain, prioritize care and consult professionals when needed.",
+  "lineLifeTitle": "Life Line",
+  "lineLifeSummary": "A prominent arc near the thumb. Often used to discuss vitality in cultural readings.",
+  "lifeAnatomyBody": "This line follows natural flexion creases created by thumb movement and grip.",
+  "lifeHistoryBody": "Many traditions link it to vitality; modern views treat it as symbolic storytelling.",
+  "lifePracticeBody": "Check rest, movement, and routines that support steady energy.",
+  "lineHeadTitle": "Head Line",
+  "lineHeadSummary": "A horizontal line across the center. Culturally linked to thinking style.",
+  "headAnatomyBody": "Formed by repeated palm flexion, especially during grasping and tool use.",
+  "headHistoryBody": "Used in classical texts to discuss focus and thinking style, varying by culture.",
+  "headPracticeBody": "Consider how you learn best and where you need clarity or structure.",
+  "lineHeartTitle": "Heart Line",
+  "lineHeartSummary": "Upper line below the fingers. Often associated with emotion in folklore.",
+  "heartAnatomyBody": "A crease shaped by finger flexion and palm tension near the base of the fingers.",
+  "heartHistoryBody": "Appears in many traditions as a symbol of empathy and connection.",
+  "heartPracticeBody": "Reflect on recent moments of connection and boundaries in relationships.",
+  "lineFateTitle": "Fate Line",
+  "lineFateSummary": "Vertical line rising from the palm base. Linked to life direction in stories.",
+  "fateAnatomyBody": "Not everyone has a clear vertical crease; variation is common.",
+  "fateHistoryBody": "Some traditions interpret it as work or purpose, others ignore it.",
+  "fatePracticeBody": "Think about long-term projects and how you measure progress.",
+  "lineSunTitle": "Sun Line",
+  "lineSunSummary": "Line under the ring finger, tied to expression and creativity in lore.",
+  "sunAnatomyBody": "Subtle creases can appear here due to repetitive finger motion.",
+  "sunHistoryBody": "Often described as a sign of recognition or artistry in older texts.",
+  "sunPracticeBody": "Note where you feel most expressive and what nurtures confidence.",
+  "lineHealthTitle": "Health Line",
+  "lineHealthSummary": "Diagonal line toward the little finger. Interpreted cautiously.",
+  "healthAnatomyBody": "May reflect muscle tension and habitual palm pressure.",
+  "healthHistoryBody": "Some cultures link it to wellbeing; modern views avoid medical claims.",
+  "healthPracticeBody": "Use it as a cue to check stress, sleep, and hydration.",
+  "lineMarriageTitle": "Marriage Line",
+  "lineMarriageSummary": "Short lines on the outer edge below the little finger.",
+  "marriageAnatomyBody": "Small creases from skin folding near the side of the palm.",
+  "marriageHistoryBody": "Historically linked to partnership timing, now seen as symbolic.",
+  "marriagePracticeBody": "Reflect on how you communicate needs and commitments.",
+  "lineTravelTitle": "Travel Line",
+  "lineTravelSummary": "Short lines on the lower outer palm.",
+  "travelAnatomyBody": "Creases created by wrist rotation and palm stretching.",
+  "travelHistoryBody": "Folklore connects them with movement and life changes.",
+  "travelPracticeBody": "Consider how new environments affect your energy and perspective.",
+  "lineIntuitionTitle": "Intuition Line",
+  "lineIntuitionSummary": "Curved line along the outer palm, associated with sensitivity.",
+  "intuitionAnatomyBody": "Often a fine crease from habitual hand positioning.",
+  "intuitionHistoryBody": "Used to describe intuition in some traditions, absent in others.",
+  "intuitionPracticeBody": "Notice how you pick up subtle cues and when to verify them.",
+  "handInsightTapHint": "Tap a line or a chip to open details.",
+  "insightHeroTitle": "Your Personal Fortune",
+  "insightHeroDescription": "AI reads your fortune from profile data and palm images.",
+  "handInsightAnalysisError": "Palm reading error: {error}",
+  "overviewTitle": "Overview",
+  "scoreExcellent": "Excellent",
+  "scoreVeryGood": "Very Good",
+  "scoreGood": "Good",
+  "scoreFair": "Fair",
+  "scoreNeedsAttention": "Needs Attention",
+  "viewOtherRecommendations": "View other recommendations",
+  "tabExplore": "Fortune",
+  "tabMyReports": "History",
+  "exploreTitle": "Fortune Menu",
+  "exploreAiAnalysis": "AI Fortune",
+  "exploreDailyInsights": "Daily Fortune",
+  "myReportsTitle": "My History",
+  "myReportsEmpty": "No saved results yet",
+  "myReportsEmptyHint": "Your fortune results will be saved here",
+  "myReportsViewAll": "View All",
+  "myReportsRecent": "Recent Results",
+  "myReportsDelete": "Delete",
+  "myReportsDeleteConfirm": "Delete this result?",
+  "myReportsDeleteDone": "Result deleted",
+  "myReportsClearAll": "Clear All",
+  "myReportsClearConfirm": "Delete all results?",
+  "myReportsSettings": "Settings",
+  "reportTypePalm": "Palm",
+  "reportTypeCouple": "Compatibility",
+  "reportTypeSaju": "Four Pillars",
+  "reportTypeToday": "Today's Fortune",
+  "reportTypeMonthly": "Monthly Fortune",
+  "reportTypeBiorhythm": "Biorhythm",
+  "profileRequired": "Profile Required",
+  "featureNew": "NEW",
+  "exploreStartAnalysis": "See Fortune",
+  "onboardingTitle1": "AI Fortune Reading",
+  "onboardingDesc1": "From Saju to palm reading and biorhythm,\nAI reads your destiny",
+  "onboardingTitle2": "Daily Personal Fortune",
+  "onboardingDesc2": "Set up your profile to receive\nyour daily personalized fortune",
+  "onboardingTitle3": "Get Started Now",
+  "onboardingDesc3": "Check your fortune for free\nand save your results",
+  "onboardingSetupProfile": "Set Up Profile",
+  "onboardingSkip": "Maybe Later",
+  "onboardingNext": "Next",
+
+  "tarotReading": "Tarot Cards",
+  "tarotDescription": "AI draws and interprets your personal tarot cards",
+  "tarotInstruction": "Choose a spread and optionally enter a question\nfor an AI-powered tarot reading",
+  "selectSpread": "Choose Spread",
+  "threeCardSpread": "Three Card (Past · Present · Future)",
+  "fiveCardSpread": "Five Card (Situation · Obstacle · Advice · Outcome · Potential)",
+  "celticCrossSpread": "Celtic Cross (10-card comprehensive reading)",
+  "tarotQuestion": "Question (optional)",
+  "tarotQuestionHint": "Enter what's on your mind",
+  "startTarotReading": "Draw Cards",
+  "generatingTarot": "Drawing your tarot cards...",
+  "tarotAdRequired": "Please watch a short video\nto unlock your tarot reading",
+  "tarotDisclaimer": "AI tarot is for fun and self-reflection,\nnot a substitute for professional advice",
+  "shareTarotTitle": "{name}'s Tarot Reading ({date})",
+  "@shareTarotTitle": {
+    "placeholders": {
+      "name": {"type": "String"},
+      "date": {"type": "String"}
+    }
+  }
+}

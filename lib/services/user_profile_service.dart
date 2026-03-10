@@ -3,6 +3,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'dart:convert';
 import 'supabase_service.dart';
 import 'dart:io';
+import 'dart:math' as math;
 import 'package:path_provider/path_provider.dart';
 
 class TimeOfDay {
@@ -242,9 +243,13 @@ class UserProfile {
     const emotionalCycle = 28;
     const intellectualCycle = 33;
     
-    final physical = (daysSinceBirth % physicalCycle) / physicalCycle * 2 * 3.14159;
-    final emotional = (daysSinceBirth % emotionalCycle) / emotionalCycle * 2 * 3.14159;
-    final intellectual = (daysSinceBirth % intellectualCycle) / intellectualCycle * 2 * 3.14159;
+    final physicalAngle = (daysSinceBirth % physicalCycle) / physicalCycle * 2 * math.pi;
+    final emotionalAngle = (daysSinceBirth % emotionalCycle) / emotionalCycle * 2 * math.pi;
+    final intellectualAngle = (daysSinceBirth % intellectualCycle) / intellectualCycle * 2 * math.pi;
+
+    final physical = math.sin(physicalAngle);
+    final emotional = math.sin(emotionalAngle);
+    final intellectual = math.sin(intellectualAngle);
     
     return {
       'physical': (physical.isNaN ? 0 : physical * 100).roundToDouble() / 100,
@@ -389,13 +394,6 @@ class UserProfileService extends ChangeNotifier {
       parts.add('성별: ${_currentProfile!.gender}');
     }
 
-    if (_currentProfile!.zodiacSign != null) {
-      parts.add('별자리: ${_currentProfile!.zodiacSign}');
-    }
-
-    if (_currentProfile!.chineseZodiac != null) {
-      parts.add('띠: ${_currentProfile!.chineseZodiac}');
-    }
 
     if (_currentProfile!.birthTime != null) {
       parts.add('출생시간: ${_currentProfile!.birthTime!.format()}');
@@ -422,9 +420,6 @@ class UserProfileService extends ChangeNotifier {
       parts.add('${localizations.genderLabel}: ${_currentProfile!.gender}');
     }
 
-    if (_currentProfile!.zodiacSign != null) {
-      parts.add('${localizations.zodiacSignLabel}: ${_currentProfile!.zodiacSign}');
-    }
 
     if (_currentProfile!.chineseZodiac != null) {
       parts.add('${localizations.chineseZodiacLabel}: ${_currentProfile!.chineseZodiac}');

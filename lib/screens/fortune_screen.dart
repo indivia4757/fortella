@@ -4,7 +4,6 @@ import 'package:flutter/services.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:provider/provider.dart';
 import 'package:share_plus/share_plus.dart';
-// import 'package:google_mobile_ads/google_mobile_ads.dart';
 import '../services/image_service.dart';
 import '../services/chatgpt_service.dart';
 import '../services/language_service.dart';
@@ -12,7 +11,14 @@ import '../services/ad_service.dart';
 import '../services/report_service.dart';
 import '../services/user_profile_service.dart';
 import '../config/app_colors.dart';
+import '../config/app_theme.dart';
 import '../l10n/app_localizations.dart';
+import '../models/fortune_result.dart';
+import '../models/report_history.dart';
+import '../services/report_history_service.dart';
+import '../services/feature_usage_service.dart';
+import '../widgets/fortune_result_view.dart';
+import '../widgets/common_states.dart';
 
 enum FortuneType { palm }
 
@@ -26,10 +32,9 @@ class FortuneScreen extends StatefulWidget {
 }
 
 class _FortuneScreenState extends State<FortuneScreen> {
-  File? _selectedImage; // 관상 보기용
   File? _leftHandImage; // 왼손 이미지
   File? _rightHandImage; // 오른손 이미지
-  String? _fortuneResult;
+  FortuneResult? _fortuneResult;
   bool _isLoading = false;
   DateTime? _analysisStartTime;
   int _estimatedSeconds = 0;
@@ -55,7 +60,7 @@ class _FortuneScreenState extends State<FortuneScreen> {
   void initState() {
     super.initState();
     // 전면 광고 미리 로드
-    _adService.loadInterstitialAd();
+    _adService.loadRewardedAd();
     // 배너 광고 생성 및 로드 (임시 주석 처리)
     // _bannerAd = _adService.createBannerAd()..load();
   }
@@ -64,7 +69,6 @@ class _FortuneScreenState extends State<FortuneScreen> {
   void dispose() {
     _scrollController.dispose();
     // _bannerAd.dispose();
-    _adService.dispose();
     super.dispose();
   }
 
@@ -73,7 +77,7 @@ class _FortuneScreenState extends State<FortuneScreen> {
       if (_scrollController.hasClients) {
         _scrollController.animateTo(
           _scrollController.position.maxScrollExtent,
-          duration: const Duration(milliseconds: 500),
+          duration: AppDurations.slow,
           curve: Curves.easeInOut,
         );
       }
@@ -81,34 +85,26 @@ class _FortuneScreenState extends State<FortuneScreen> {
   }
 
   Future<void> _showAdAndAnalyze(Function analysisFunction) async {
-    // 현재 광고 시청 상태 초기화
     _adService.resetAdWatchedStatus();
-    
-    // 광고가 준비되었으면 표시
-    if (_adService.isInterstitialAdReady) {
-      await _adService.showInterstitialAd(
+
+    if (_adService.isRewardedAdReady) {
+      await _adService.showRewardedAd(
         onAdWatched: () async {
-          // 광고를 실제로 시청한 경우에만 자동으로 분석 시작
-          final localizations = AppLocalizations.of(context)!;
-          print(localizations.adWatchedAutoAnalysis);
           await analysisFunction();
         },
         onAdClosed: () {
-          // 광고가 닫혔지만 시청하지 않은 경우 사용자가 직접 분석 버튼을 눌러야 함
           if (!_adService.wasAdWatched) {
-            final localizations = AppLocalizations.of(context)!;
-            print(localizations.adNotWatchedMessage);
             _showAdSkippedMessage();
           }
         },
       );
     } else {
-      // 광고가 준비되지 않았으면 광고 로딩을 기다리고 다시 시도하도록 안내
-      final localizations = AppLocalizations.of(context)!;
-      print(localizations.adLoadingWaitMessage);
-      _showAdLoadingMessage();
-      // 광고 다시 로드 시도
-      _adService.loadInterstitialAd();
+      await _adService.loadRewardedAd();
+      if (_adService.isRewardedAdReady) {
+        _showAdAndAnalyze(analysisFunction);
+      } else {
+        _showAdLoadingMessage();
+      }
     }
   }
 
@@ -125,7 +121,7 @@ class _FortuneScreenState extends State<FortuneScreen> {
       builder: (context) => AlertDialog(
         backgroundColor: AppColors.surface,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(20),
+          borderRadius: AppRadius.xlAll,
         ),
         title: Text(
           localizations.analysisInterrupted,
@@ -163,7 +159,7 @@ class _FortuneScreenState extends State<FortuneScreen> {
               backgroundColor: AppColors.accent.withValues(alpha: 0.1),
               side: const BorderSide(color: AppColors.accent, width: 1),
               shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(10),
+                borderRadius: AppRadius.mdAll,
               ),
             ),
             child: Text(
@@ -188,7 +184,7 @@ class _FortuneScreenState extends State<FortuneScreen> {
 
     return PopScope(
       canPop: !_isLoading,
-      onPopInvoked: (didPop) async {
+      onPopInvokedWithResult: (didPop, result) async {
         if (didPop) return;
         final shouldPop = await _onWillPop();
         if (shouldPop && context.mounted) {
@@ -205,7 +201,7 @@ class _FortuneScreenState extends State<FortuneScreen> {
               fontWeight: FontWeight.bold,
             ),
           ),
-          backgroundColor: AppColors.surface,
+          backgroundColor: Colors.transparent,
           elevation: 0,
           iconTheme: const IconThemeData(color: AppColors.primary),
         ),
@@ -257,7 +253,7 @@ class _FortuneScreenState extends State<FortuneScreen> {
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
         color: AppColors.cardBackground,
-        borderRadius: BorderRadius.circular(15),
+        borderRadius: AppRadius.lgAll,
         border: Border.all(color: AppColors.cardBorder),
       ),
       child: Column(
@@ -321,7 +317,7 @@ class _FortuneScreenState extends State<FortuneScreen> {
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         color: AppColors.cardBackground,
-        borderRadius: BorderRadius.circular(15),
+        borderRadius: AppRadius.lgAll,
         border: Border.all(color: AppColors.cardBorder),
       ),
       child: Column(
@@ -371,13 +367,17 @@ class _FortuneScreenState extends State<FortuneScreen> {
               width: double.infinity,
               height: 120,
               decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(10),
+                borderRadius: AppRadius.mdAll,
               ),
-              child: ClipRRect(
-                borderRadius: BorderRadius.circular(10),
-                child: Image.file(
-                  image,
-                  fit: BoxFit.cover,
+              child: Semantics(
+                label: AppLocalizations.of(context)!.palmImages,
+                image: true,
+                child: ClipRRect(
+                  borderRadius: AppRadius.mdAll,
+                  child: Image.file(
+                    image,
+                    fit: BoxFit.cover,
+                  ),
                 ),
               ),
             ),
@@ -411,7 +411,7 @@ class _FortuneScreenState extends State<FortuneScreen> {
         gradient: const LinearGradient(
           colors: [AppColors.accent, AppColors.accentLight],
         ),
-        borderRadius: BorderRadius.circular(15),
+        borderRadius: AppRadius.lgAll,
         boxShadow: [
           BoxShadow(
             color: AppColors.accent.withValues(alpha: 0.3),
@@ -423,7 +423,7 @@ class _FortuneScreenState extends State<FortuneScreen> {
       child: Material(
         color: Colors.transparent,
         child: InkWell(
-          borderRadius: BorderRadius.circular(15),
+          borderRadius: AppRadius.lgAll,
           onTap: _analyzePalmFortune,
           child: Row(
             mainAxisAlignment: MainAxisAlignment.center,
@@ -445,24 +445,6 @@ class _FortuneScreenState extends State<FortuneScreen> {
     );
   }
 
-  Widget _buildImagePickerButtons() {
-    return Column(
-      children: [
-        _buildPickerButton(
-          AppLocalizations.of(context)!.takeFromCamera,
-          Icons.camera_alt,
-          () => _pickImage(ImageSource.camera),
-        ),
-        const SizedBox(height: 15),
-        _buildPickerButton(
-          AppLocalizations.of(context)!.selectFromGallery,
-          Icons.photo_library,
-          () => _pickImage(ImageSource.gallery),
-        ),
-      ],
-    );
-  }
-
   Widget _buildPickerButton(String text, IconData icon, VoidCallback onTap) {
     return Container(
       width: double.infinity,
@@ -471,7 +453,7 @@ class _FortuneScreenState extends State<FortuneScreen> {
         gradient: const LinearGradient(
           colors: [AppColors.accent, AppColors.accentLight],
         ),
-        borderRadius: BorderRadius.circular(15),
+        borderRadius: AppRadius.lgAll,
         boxShadow: [
           BoxShadow(
             color: AppColors.accent.withValues(alpha: 0.3),
@@ -483,7 +465,7 @@ class _FortuneScreenState extends State<FortuneScreen> {
       child: Material(
         color: Colors.transparent,
         child: InkWell(
-          borderRadius: BorderRadius.circular(15),
+          borderRadius: AppRadius.lgAll,
           onTap: onTap,
           child: Row(
             mainAxisAlignment: MainAxisAlignment.center,
@@ -505,51 +487,6 @@ class _FortuneScreenState extends State<FortuneScreen> {
     );
   }
 
-  Widget _buildImagePreview() {
-    return Container(
-      width: double.infinity,
-      height: 300,
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(15),
-        border: Border.all(color: AppColors.cardBorder),
-      ),
-      child: ClipRRect(
-        borderRadius: BorderRadius.circular(15),
-        child: Image.file(
-          _selectedImage!,
-          fit: BoxFit.cover,
-        ),
-      ),
-    );
-  }
-
-  Widget _buildAnalyzeButton() {
-    return Row(
-      children: [
-        Expanded(
-          child: _buildPickerButton(
-            AppLocalizations.of(context)!.selectAgain,
-            Icons.refresh,
-            () {
-              setState(() {
-                _selectedImage = null;
-                _fortuneResult = null;
-              });
-            },
-          ),
-        ),
-        const SizedBox(width: 15),
-        Expanded(
-          child: _buildPickerButton(
-            AppLocalizations.of(context)!.analyzeFortune,
-            Icons.auto_awesome,
-            _analyzeFortune,
-          ),
-        ),
-      ],
-    );
-  }
-
   Widget _buildLoadingWidget(AppLocalizations localizations) {
     return StreamBuilder(
       stream: Stream.periodic(const Duration(seconds: 1)),
@@ -564,7 +501,7 @@ class _FortuneScreenState extends State<FortuneScreen> {
           padding: const EdgeInsets.all(30),
           decoration: BoxDecoration(
             color: AppColors.cardBackground,
-            borderRadius: BorderRadius.circular(15),
+            borderRadius: AppRadius.lgAll,
             border: Border.all(color: AppColors.cardBorder),
           ),
           child: Column(
@@ -628,123 +565,66 @@ class _FortuneScreenState extends State<FortuneScreen> {
   }
 
   Widget _buildFortuneResult() {
-    return Container(
-      width: double.infinity,
-      padding: const EdgeInsets.all(20),
-      decoration: BoxDecoration(
-        color: AppColors.cardBackground,
-        borderRadius: BorderRadius.circular(15),
-        border: Border.all(color: AppColors.cardBorder),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              const Icon(
-                Icons.auto_awesome,
-                color: AppColors.accent,
-                size: 24,
-              ),
-              const SizedBox(width: 10),
-              Expanded(
-                child: Text(
-                  _getResultTitle(AppLocalizations.of(context)!),
-                  style: const TextStyle(
-                    color: AppColors.textPrimary,
-                    fontSize: 20,
-                    fontWeight: FontWeight.bold,
-                  ),
-                ),
-              ),
-              // 복사 버튼
-              IconButton(
+    return Column(
+      children: [
+        FortuneResultView(
+          result: _fortuneResult!,
+          onShare: _shareResult,
+        ),
+        const SizedBox(height: 16),
+        Row(
+          children: [
+            Expanded(
+              child: ElevatedButton.icon(
                 onPressed: () => _copyResult(),
-                icon: const Icon(
-                  Icons.copy,
-                  color: AppColors.textSecondary,
-                  size: 20,
+                icon: const Icon(Icons.copy, size: 18),
+                label: Text(AppLocalizations.of(context)!.copyResult),
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: AppColors.surfaceLight,
+                  foregroundColor: AppColors.textOnPrimary,
+                  padding: const EdgeInsets.symmetric(vertical: 12),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: AppRadius.smAll,
+                  ),
                 ),
-                tooltip: AppLocalizations.of(context)!.copyResult,
               ),
-              // 공유 버튼
-              IconButton(
+            ),
+            const SizedBox(width: 10),
+            Expanded(
+              child: ElevatedButton.icon(
                 onPressed: () => _shareResult(),
-                icon: const Icon(
-                  Icons.share,
-                  color: AppColors.textSecondary,
-                  size: 20,
-                ),
-                tooltip: AppLocalizations.of(context)!.shareResult,
-              ),
-            ],
-          ),
-          const SizedBox(height: 15),
-          Text(
-            _fortuneResult!,
-            style: const TextStyle(
-              color: AppColors.textPrimary,
-              fontSize: 16,
-              height: 1.6,
-            ),
-          ),
-          const SizedBox(height: 20),
-          // 복사/공유 버튼 행
-          Row(
-            children: [
-              Expanded(
-                child: ElevatedButton.icon(
-                  onPressed: () => _copyResult(),
-                  icon: const Icon(Icons.copy, size: 18),
-                  label: Text(AppLocalizations.of(context)!.copyResult),
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: AppColors.surfaceLight,
-                    foregroundColor: AppColors.textOnPrimary,
-                    padding: const EdgeInsets.symmetric(vertical: 12),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(8),
-                    ),
+                icon: const Icon(Icons.share, size: 18),
+                label: Text(AppLocalizations.of(context)!.shareResult),
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: AppColors.accent,
+                  foregroundColor: AppColors.textOnPrimary,
+                  padding: const EdgeInsets.symmetric(vertical: 12),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: AppRadius.smAll,
                   ),
                 ),
               ),
-              const SizedBox(width: 10),
-              Expanded(
-                child: ElevatedButton.icon(
-                  onPressed: () => _shareResult(),
-                  icon: const Icon(Icons.share, size: 18),
-                  label: Text(AppLocalizations.of(context)!.shareResult),
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: AppColors.accent,
-                    foregroundColor: AppColors.textOnPrimary,
-                    padding: const EdgeInsets.symmetric(vertical: 12),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(8),
-                    ),
-                  ),
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 10),
-          // 신고 버튼 추가
-          SizedBox(
-            width: double.infinity,
-            child: ElevatedButton.icon(
-              onPressed: () => _showReportDialog(),
-              icon: const Icon(Icons.report, size: 18),
-              label: Text(AppLocalizations.of(context)!.reportContent),
-              style: ElevatedButton.styleFrom(
-                backgroundColor: Colors.grey.shade700,
-                foregroundColor: Colors.white,
-                padding: const EdgeInsets.symmetric(vertical: 12),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(8),
-                ),
+            ),
+          ],
+        ),
+        const SizedBox(height: 10),
+        SizedBox(
+          width: double.infinity,
+          child: ElevatedButton.icon(
+            onPressed: () => _showReportDialog(),
+            icon: const Icon(Icons.report, size: 18),
+            label: Text(AppLocalizations.of(context)!.reportContent),
+            style: ElevatedButton.styleFrom(
+              backgroundColor: Colors.grey.shade700,
+              foregroundColor: Colors.white,
+              padding: const EdgeInsets.symmetric(vertical: 12),
+              shape: RoundedRectangleBorder(
+                borderRadius: AppRadius.smAll,
               ),
             ),
           ),
-        ],
-      ),
+        ),
+      ],
     );
   }
 
@@ -823,7 +703,7 @@ class _FortuneScreenState extends State<FortuneScreen> {
         return AlertDialog(
           backgroundColor: AppColors.surface,
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(20),
+            borderRadius: AppRadius.xlAll,
           ),
           titlePadding: const EdgeInsets.fromLTRB(24, 20, 24, 16),
           title: Text(
@@ -886,7 +766,7 @@ class _FortuneScreenState extends State<FortuneScreen> {
                 padding: const EdgeInsets.all(8),
                 decoration: BoxDecoration(
                   color: AppColors.accent.withValues(alpha: 0.1),
-                  borderRadius: BorderRadius.circular(8),
+                  borderRadius: AppRadius.smAll,
                 ),
                 child: Icon(
                   icon,
@@ -914,26 +794,6 @@ class _FortuneScreenState extends State<FortuneScreen> {
         ),
       ),
     );
-  }
-
-  Future<void> _pickImage(ImageSource source) async {
-    try {
-      File? image;
-      if (source == ImageSource.camera) {
-        image = await ImageService.pickImageFromCamera();
-      } else {
-        image = await ImageService.pickImageFromGallery();
-      }
-
-      if (image != null) {
-        setState(() {
-          _selectedImage = image;
-          _fortuneResult = null;
-        });
-      }
-    } catch (e) {
-      _showErrorDialog('${AppLocalizations.of(context)!.error}: $e');
-    }
   }
 
   Future<void> _analyzePalmFortune() async {
@@ -973,8 +833,8 @@ class _FortuneScreenState extends State<FortuneScreen> {
       final languageService = Provider.of<LanguageService>(context, listen: false);
       final currentLanguage = languageService.currentLocale.languageCode;
 
-      final leftHandBase64 = _leftHandImage != null ? ImageService.convertToBase64(_leftHandImage!) : null;
-      final rightHandBase64 = _rightHandImage != null ? ImageService.convertToBase64(_rightHandImage!) : null;
+      final leftHandBase64 = _leftHandImage != null ? await ImageService.convertToBase64(_leftHandImage!) : null;
+      final rightHandBase64 = _rightHandImage != null ? await ImageService.convertToBase64(_rightHandImage!) : null;
 
       // 프로필 기반 개선된 분석 사용
       final result = await ChatGPTService.analyzeFortuneWithProfile(
@@ -989,9 +849,9 @@ class _FortuneScreenState extends State<FortuneScreen> {
         _isLoading = false;
         _analysisStartTime = null;
       });
-
+      _saveReport(result);
       // 분석 완료 후 즉시 새로운 광고 로드
-      _adService.loadInterstitialAd();
+      _adService.loadRewardedAd();
     } catch (e) {
       setState(() {
         _isLoading = false;
@@ -1000,103 +860,21 @@ class _FortuneScreenState extends State<FortuneScreen> {
       _showErrorDialog('${AppLocalizations.of(context)!.error}: $e');
 
       // 오류 발생 시에도 새로운 광고 로드
-      _adService.loadInterstitialAd();
+      _adService.loadRewardedAd();
     }
   }
 
-  Future<void> _analyzeFortune() async {
-    if (_selectedImage == null) return;
-
-    // 광고 표시 후 분석 진행
-    await _showAdAndAnalyze(_performFaceAnalysis);
-  }
-
-  Future<void> _performFaceAnalysis() async {
-    setState(() {
-      _isLoading = true;
-    });
-
-    // 스크롤을 아래로 이동
-    _scrollToBottom();
-
-    try {
-      final languageService = Provider.of<LanguageService>(context, listen: false);
-      final currentLanguage = languageService.currentLocale.languageCode;
-      
-      final base64Image = ImageService.convertToBase64(_selectedImage!);
-      
-      // 프로필 기반 개선된 분석 사용
-      final result = await ChatGPTService.analyzeFortuneWithProfile(
-        faceImage: base64Image,
-        fortuneType: 'face',
-        language: currentLanguage,
-      );
-
-      setState(() {
-        _fortuneResult = result;
-        _isLoading = false;
-      });
-      
-      // 분석 완료 후 즉시 새로운 광고 로드
-      _adService.loadInterstitialAd();
-    } catch (e) {
-      setState(() {
-        _isLoading = false;
-      });
-      _showErrorDialog('${AppLocalizations.of(context)!.error}: $e');
-      
-      // 오류 발생 시에도 새로운 광고 로드
-      _adService.loadInterstitialAd();
-    }
+  void _saveReport(FortuneResult result) {
+    context.read<ReportHistoryService>().save(
+          type: ReportType.palm,
+          result: result,
+        );
+    context.read<FeatureUsageService>().recordUsage(ReportType.palm);
   }
 
   void _showErrorDialog(String message) {
-    showDialog(
-      context: context,
-      barrierDismissible: true,
-      builder: (context) => AlertDialog(
-        backgroundColor: AppColors.surface,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(20),
-        ),
-        title: Text(
-          AppLocalizations.of(context)!.error,
-          style: const TextStyle(
-            color: AppColors.textPrimary,
-            fontSize: 16,
-            fontWeight: FontWeight.bold,
-          ),
-        ),
-        content: Text(
-          message,
-          style: const TextStyle(
-            color: AppColors.textSecondary,
-            fontSize: 15,
-          ),
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context),
-            style: TextButton.styleFrom(
-              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
-              backgroundColor: AppColors.accent.withValues(alpha: 0.1),
-              side: BorderSide(color: AppColors.accent, width: 1),
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(10),
-              ),
-            ),
-            child: Text(
-              AppLocalizations.of(context)!.ok,
-              style: const TextStyle(
-                color: AppColors.accent,
-                fontSize: 15,
-                fontWeight: FontWeight.bold,
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
+    final l10n = AppLocalizations.of(context)!;
+    showAppErrorDialog(context, title: l10n.error, message: message, buttonText: l10n.ok);
   }
 
   void _showAdSkippedMessage() {
@@ -1109,15 +887,15 @@ class _FortuneScreenState extends State<FortuneScreen> {
       builder: (context) => AlertDialog(
         backgroundColor: AppColors.surface,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(20),
+          borderRadius: AppRadius.xlAll,
         ),
-        title: const Row(
+        title: Row(
           children: [
-            Icon(Icons.warning_amber_rounded, color: AppColors.accent, size: 28),
-            SizedBox(width: 10),
+            const Icon(Icons.warning_amber_rounded, color: AppColors.accent, size: 28),
+            const SizedBox(width: 10),
             Text(
-              '광고 시청 필요',
-              style: TextStyle(
+              localizations.adRequired,
+              style: const TextStyle(
                 color: AppColors.textPrimary,
                 fontSize: 16,
                 fontWeight: FontWeight.bold,
@@ -1125,9 +903,9 @@ class _FortuneScreenState extends State<FortuneScreen> {
             ),
           ],
         ),
-        content: const Text(
-          '광고를 끝까지 시청하지 않았습니다.\n\n손금 분석을 이용하려면 광고를 끝까지 시청해야 합니다.\n다시 시도해주세요.',
-          style: TextStyle(
+        content: Text(
+          localizations.palmAdRequired,
+          style: const TextStyle(
             color: AppColors.textSecondary,
             fontSize: 15,
             height: 1.5,
@@ -1141,12 +919,12 @@ class _FortuneScreenState extends State<FortuneScreen> {
               backgroundColor: AppColors.accent.withValues(alpha: 0.1),
               side: const BorderSide(color: AppColors.accent, width: 1),
               shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(10),
+                borderRadius: AppRadius.mdAll,
               ),
             ),
-            child: const Text(
-              '확인',
-              style: TextStyle(
+            child: Text(
+              localizations.ok,
+              style: const TextStyle(
                 color: AppColors.accent,
                 fontSize: 15,
                 fontWeight: FontWeight.bold,
@@ -1188,8 +966,8 @@ class _FortuneScreenState extends State<FortuneScreen> {
     if (_fortuneResult != null) {
       try {
         final title = _getResultTitle(AppLocalizations.of(context)!);
-        final fullResult = '$title\n\n$_fortuneResult';
-        
+        final fullResult = '$title\n\n${_fortuneResult!.toShareText()}';
+
         await Clipboard.setData(ClipboardData(text: fullResult));
         
         if (mounted) {
@@ -1226,7 +1004,7 @@ class _FortuneScreenState extends State<FortuneScreen> {
       try {
         final title = _getResultTitle(AppLocalizations.of(context)!);
         final shareTitle = AppLocalizations.of(context)!.shareTitle;
-        final fullResult = '$shareTitle\n\n$title\n\n$_fortuneResult\n\n--- Fortella ---';
+        final fullResult = '$shareTitle\n\n$title\n\n${_fortuneResult!.toShareText()}\n\n--- Fortella ---';
 
         await Share.share(
           fullResult,
@@ -1272,11 +1050,11 @@ class _FortuneScreenState extends State<FortuneScreen> {
                 filled: true,
                 fillColor: AppColors.cardBackground,
                 border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(8),
+                  borderRadius: AppRadius.smAll,
                   borderSide: BorderSide.none,
                 ),
                 focusedBorder: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(8),
+                  borderRadius: AppRadius.smAll,
                   borderSide: const BorderSide(color: AppColors.accent),
                 ),
               ),
@@ -1335,7 +1113,7 @@ class _FortuneScreenState extends State<FortuneScreen> {
       );
 
       // 신고 내용과 함께 제출
-      final success = await ReportService.submitReport(reason, _fortuneResult ?? '');
+      final success = await ReportService.submitReport(reason, _fortuneResult?.toShareText() ?? '');
       
       // 로딩 다이얼로그 닫기
       if (mounted) {

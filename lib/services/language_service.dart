@@ -51,5 +51,8 @@ class LanguageService extends ChangeNotifier {
     {'code': 'ko', 'name': '한국어', 'flag': '🇰🇷'}, // 기본 언어
     {'code': 'en', 'name': 'English', 'flag': '🇺🇸'},
     {'code': 'zh', 'name': '中文', 'flag': '🇨🇳'},
+    {'code': 'ja', 'name': '日本語', 'flag': '🇯🇵'},
+    {'code': 'vi', 'name': 'Tiếng Việt', 'flag': '🇻🇳'},
+    {'code': 'hi', 'name': 'हिन्दी', 'flag': '🇮🇳'},
   ];
 } 

@@ -6,14 +6,19 @@ import 'screens/splash_screen.dart';
 import 'services/language_service.dart';
 import 'services/ad_service.dart';
 import 'services/user_profile_service.dart';
-import 'services/report_service.dart';
 import 'services/supabase_service.dart';
+import 'services/report_history_service.dart';
+import 'services/feature_usage_service.dart';
+import 'config/app_colors.dart';
+import 'config/app_theme.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   
   // AdMob 초기화
   await AdService.initialize();
+  // 리워드 광고 미리 로드
+  AdService().loadRewardedAd();
   
   // Supabase 초기화 (신고 기능용)
   // Supabase 초기화
@@ -29,12 +34,20 @@ void main() async {
   // UserProfile 서비스 초기화
   final userProfileService = UserProfileService();
   await userProfileService.initialize();
-  
+
+  // ReportHistory & FeatureUsage 서비스 초기화
+  final reportHistoryService = ReportHistoryService();
+  await reportHistoryService.load();
+  final featureUsageService = FeatureUsageService();
+  await featureUsageService.load();
+
   runApp(
     MultiProvider(
       providers: [
         ChangeNotifierProvider.value(value: languageService),
         ChangeNotifierProvider.value(value: userProfileService),
+        ChangeNotifierProvider.value(value: reportHistoryService),
+        ChangeNotifierProvider.value(value: featureUsageService),
       ],
       child: const MyApp(),
     ),
@@ -48,12 +61,79 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return Consumer<LanguageService>(
       builder: (context, languageService, child) {
-        print('MyApp: building with locale ${languageService.currentLocale.languageCode}');
         return MaterialApp(
           title: 'Fortella',
           theme: ThemeData(
-            primarySwatch: Colors.red,
-            fontFamily: 'NotoSans',
+            brightness: Brightness.dark,
+            fontFamily: AppTypography.fontFamily,
+            scaffoldBackgroundColor: AppColors.background,
+            primaryColor: AppColors.primary,
+            colorScheme: const ColorScheme.dark(
+              primary: AppColors.primary,
+              secondary: AppColors.accent,
+              surface: AppColors.surface,
+              onPrimary: AppColors.textOnPrimary,
+              onSurface: AppColors.textPrimary,
+            ),
+            textTheme: const TextTheme(
+              headlineLarge: AppTypography.headingLarge,
+              headlineMedium: AppTypography.headingMedium,
+              headlineSmall: AppTypography.headingSmall,
+              bodyLarge: AppTypography.bodyLarge,
+              bodyMedium: AppTypography.bodyMedium,
+              bodySmall: AppTypography.bodySmall,
+              labelLarge: AppTypography.labelLarge,
+              labelMedium: AppTypography.labelMedium,
+              labelSmall: AppTypography.labelSmall,
+            ).apply(
+              bodyColor: AppColors.textPrimary,
+              displayColor: AppColors.textPrimary,
+            ),
+            appBarTheme: const AppBarTheme(
+              backgroundColor: Colors.transparent,
+              elevation: 0,
+              foregroundColor: AppColors.textPrimary,
+            ),
+            bottomNavigationBarTheme: const BottomNavigationBarThemeData(
+              backgroundColor: AppColors.surface,
+              selectedItemColor: AppColors.primary,
+              unselectedItemColor: AppColors.textTertiary,
+            ),
+            snackBarTheme: SnackBarThemeData(
+              backgroundColor: AppColors.surfaceLight,
+              contentTextStyle: const TextStyle(
+                color: AppColors.textPrimary,
+                fontSize: 14,
+              ),
+              shape: RoundedRectangleBorder(
+                borderRadius: AppRadius.mdAll,
+              ),
+              behavior: SnackBarBehavior.floating,
+            ),
+            dialogTheme: DialogThemeData(
+              backgroundColor: AppColors.surface,
+              shape: RoundedRectangleBorder(
+                borderRadius: AppRadius.xlAll,
+              ),
+              titleTextStyle: AppTypography.headingSmall.copyWith(
+                color: AppColors.textPrimary,
+              ),
+              contentTextStyle: AppTypography.bodyLarge.copyWith(
+                color: AppColors.textSecondary,
+              ),
+            ),
+            inputDecorationTheme: InputDecorationTheme(
+              labelStyle: const TextStyle(color: AppColors.textSecondary),
+              hintStyle: const TextStyle(color: AppColors.textTertiary),
+              enabledBorder: OutlineInputBorder(
+                borderRadius: AppRadius.mdAll,
+                borderSide: const BorderSide(color: AppColors.cardBorder),
+              ),
+              focusedBorder: OutlineInputBorder(
+                borderRadius: AppRadius.mdAll,
+                borderSide: const BorderSide(color: AppColors.accent),
+              ),
+            ),
           ),
           // Internationalization settings
           locale: languageService.currentLocale,
@@ -67,6 +147,9 @@ class MyApp extends StatelessWidget {
             Locale('ko', ''), // Korean (기본)
             Locale('en', ''), // English
             Locale('zh', ''), // Chinese (Simplified)
+            Locale('ja', ''), // Japanese
+            Locale('vi', ''), // Vietnamese
+            Locale('hi', ''), // Hindi
           ],
           localeResolutionCallback: (locale, supportedLocales) {
             // 사용자가 설정한 언어가 있으면 그것을 우선 사용
