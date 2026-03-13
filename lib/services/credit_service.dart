@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:flutter/foundation.dart';
 import 'package:in_app_purchase/in_app_purchase.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'credit_sync_service.dart';
 
 /// 크레딧 기반 과금 서비스
 /// 분석 1회당 크레딧 1개 소모
@@ -10,6 +11,10 @@ class CreditService extends ChangeNotifier {
   static const String _creditsKey = 'user_credits';
   static const String _initialGrantKey = 'initial_credits_granted';
   static const int freeInitialCredits = 3;
+
+  final CreditSyncService? creditSyncService;
+
+  CreditService({this.creditSyncService});
 
   // IAP Product IDs (App Store / Play Store에 등록 필요)
   static const String productFiveCredits = 'credit_5';
@@ -75,6 +80,9 @@ class CreditService extends ChangeNotifier {
 
     _isLoaded = true;
     notifyListeners();
+
+    // 클라우드 동기화 (인증된 사용자인 경우)
+    _syncOnLoad();
 
     // IAP 초기화 (비동기, 실패해도 앱 동작에 영향 없음)
     _initializeIAP();
@@ -188,6 +196,22 @@ class CreditService extends ChangeNotifier {
     }
   }
 
+  /// 로드 시 클라우드와 동기화
+  Future<void> _syncOnLoad() async {
+    if (creditSyncService == null) return;
+    try {
+      final merged = await creditSyncService!.mergeCredits(_credits);
+      if (merged != _credits) {
+        _credits = merged;
+        final prefs = await SharedPreferences.getInstance();
+        await prefs.setInt(_creditsKey, _credits);
+        notifyListeners();
+      }
+    } catch (e) {
+      debugPrint('CreditService: Sync on load failed: $e');
+    }
+  }
+
   /// 크레딧 1개 사용. 성공 시 true 반환.
   Future<bool> useCredit() async {
     if (_credits <= 0) return false;
@@ -196,6 +220,8 @@ class CreditService extends ChangeNotifier {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setInt(_creditsKey, _credits);
     notifyListeners();
+    // 비동기 클라우드 push
+    creditSyncService?.syncToCloud(_credits);
     return true;
   }
 
@@ -205,6 +231,8 @@ class CreditService extends ChangeNotifier {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setInt(_creditsKey, _credits);
     notifyListeners();
+    // 비동기 클라우드 push
+    creditSyncService?.syncToCloud(_credits);
   }
 
   /// 리워드 광고 시청 시 크레딧 1개 지급

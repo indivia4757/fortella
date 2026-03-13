@@ -10,28 +10,30 @@ import 'services/supabase_service.dart';
 import 'services/report_history_service.dart';
 import 'services/feature_usage_service.dart';
 import 'services/credit_service.dart';
+import 'services/auth_service.dart';
+import 'services/credit_sync_service.dart';
+import 'services/streak_service.dart';
 import 'config/app_colors.dart';
 import 'config/app_theme.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  
+
   // AdMob 초기화
   await AdService.initialize();
   // 리워드 광고 미리 로드
   AdService().loadRewardedAd();
-  
-  // Supabase 초기화 (신고 기능용)
+
   // Supabase 초기화
   await SupabaseService.initialize();
-  await SupabaseService.signInAnonymously();
-  
-  // ReportService는 이제 SupabaseService를 통해 초기화된 클라이언트를 사용할 수 있음 (별도 초기화 불필요하거나 수정 필요)
-  // ReportService.initialize() 내부 로직 확인 필요하지만, 일단 유지
-  
+
+  // AuthService 초기화 (기존 SupabaseService.signInAnonymously() 대체)
+  final authService = AuthService();
+  await authService.initialize();
+
   final languageService = LanguageService();
   await languageService.loadLanguage();
-  
+
   // UserProfile 서비스 초기화
   final userProfileService = UserProfileService();
   await userProfileService.initialize();
@@ -41,8 +43,15 @@ void main() async {
   await reportHistoryService.load();
   final featureUsageService = FeatureUsageService();
   await featureUsageService.load();
-  final creditService = CreditService();
+
+  // CreditService + CreditSyncService
+  final creditSyncService = CreditSyncService(authService);
+  final creditService = CreditService(creditSyncService: creditSyncService);
   await creditService.load();
+
+  // StreakService 초기화
+  final streakService = StreakService();
+  await streakService.load();
 
   runApp(
     MultiProvider(
@@ -52,6 +61,8 @@ void main() async {
         ChangeNotifierProvider.value(value: reportHistoryService),
         ChangeNotifierProvider.value(value: featureUsageService),
         ChangeNotifierProvider.value(value: creditService),
+        ChangeNotifierProvider.value(value: authService),
+        ChangeNotifierProvider.value(value: streakService),
       ],
       child: const MyApp(),
     ),

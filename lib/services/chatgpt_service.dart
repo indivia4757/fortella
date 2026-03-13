@@ -6,7 +6,7 @@ import 'user_profile_service.dart';
 import '../models/fortune_result.dart';
 
 class ChatGPTService {
-  static const String _model = 'gpt-5.2';
+  static const String _model = 'gpt-4o-mini';
   static const int _paidMaxTokens = 12000;
   static const int _freeMaxTokens = 4000;
   static const double _temperature = 0.4;
@@ -894,6 +894,150 @@ This is a paid premium analysis. Write primarily in accessible language with tec
 - overall_summary must be 5-7 sentences connecting the chart's key patterns into a relatable life narrative
 
 Score each section 0-100. Respond in English. $_jsonFormatInstruction''';
+    }
+
+    if (language == 'zh' || language == 'zh-CN' || language == 'zh-TW') {
+      final fourPillars = profile.getFourPillarsByLocale('zh');
+      final chineseNameLine = profile.chineseName != null
+          ? '汉字姓名: ${profile.chineseName}\n'
+          : '';
+      return '''
+$profileBlock
+${chineseNameLine}四柱八字: ${fourPillars.isNotEmpty ? '${fourPillars['year']} ${fourPillars['month']} ${fourPillars['day']} ${fourPillars['hour']}' : '未提供'}
+星座: ${profile.zodiacSignEnglish ?? '未知'}
+生肖: ${profile.chineseZodiacEnglish ?? '未知'}
+
+请撰写一份全面的出生命盘高端洞察报告。这是付费分析——请提供专家级深度，包含具体的四柱推理。
+${includePalm ? '\n**已附手相图片。** 请将手相主要线条（生命线、智慧线、感情线、命运线）和丘的特征与四柱分析交叉对比，提供更深层的多维度洞察。标注手相观察与命盘分析一致或补充的部分。\n' : ''}
+这是付费高端分析。请以通俗易懂的语言为主，同时自然融入专业术语以增加可信度。专业术语出现时，请在括号内附上简明解释。
+
+**必需板块（9~10个板块）：**
+1. 核心元素 — 日主分析 - 用生动的自然比喻解释日主元素。基本性格、优势和成长课题。与年柱、月柱、时柱的互动。
+2. 能量平衡 — 五行分析 - 木（成长）·火（热情）·土（稳定）·金（精密）·水（适应）的分布，以日常能量解读。强势/薄弱/缺失的元素及其生活影响。
+3. 内在机制 — 十神配置 - 用易懂的角色解释核心十神（如"内在导师"、"创意通道"、"财富天线"）。对性格、关系、事业的影响。
+4. 性格与沟通风格 - 天生的沟通方式、决策习惯、领导型vs支持型、压力反应模式。给你能量的事物与消耗你的事物。
+5. 情感地图 - 情感处理深度、依恋风格、喜悦/压力/愤怒的触发点。维持情感平衡的方法。
+6. 爱情与缘分命运 - 你天然被什么类型的伴侣吸引及原因。理想的恋爱/婚姻模式。缘分到来的最佳时机。恋爱中容易重复的模式和注意事项。培养持久爱情的建议。
+7. 家庭与友情缘分 - 亲子关系的能量、兄弟姐妹动态、友谊模式。天然合拍的人群类型和摩擦点。
+8. 事业与财富命运 - 天赋才能领域、理想的职业环境、财富积累模式（稳定型vs机遇型）。最佳职业转型时期。
+9. 人生四季 — 大运分析 - 当前人生阶段的意义。未来3~5个重要时期的展望和实用指南。人生最辉煌的巅峰时期。
+10. 个人成长手册 - 补充不足能量的方法（幸运色、方位、食物、运动）、最佳日常作息、人际关系建议、事业策略。具体且可立即执行。
+
+**质量要求：**
+- 专业术语自然融入，不要喧宾夺主。以日常表达和比喻为主
+- 每个板块提供2~4个sub_details展示推理过程
+- 每个板块包含基于命盘的个性化advice
+- overall_summary须5~7句，温暖地串联此人的人生故事
+
+每个板块评分0-100。用中文回复。$_jsonFormatInstruction''';
+    }
+
+    if (language == 'ja') {
+      final fourPillars = profile.getFourPillarsByLocale('ko');
+      final chineseNameLine = profile.chineseName != null
+          ? '漢字名: ${profile.chineseName}\n'
+          : '';
+      return '''
+$profileBlock
+${chineseNameLine}四柱八字: ${fourPillars.isNotEmpty ? '${fourPillars['year']} ${fourPillars['month']} ${fourPillars['day']} ${fourPillars['hour']}' : '未提供'}
+星座: ${profile.zodiacSignEnglish ?? '不明'}
+干支: ${profile.chineseZodiacEnglish ?? '不明'}
+
+総合的な出生命式プレミアムインサイトレポートを作成してください。これは有料分析です — 具体的な四柱推命の論理に基づく専門家レベルの深い分析を提供してください。
+${includePalm ? '\n**手相画像が添付されています。** 手相の主要線（生命線、知能線、感情線、運命線）と丘の特徴を四柱推命分析と交差比較し、より深い多次元インサイトを提供してください。手相の観察が四柱と一致する点や補足するニュアンスを明示してください。\n' : ''}
+有料プレミアム分析です。日常的でわかりやすい表現を中心に記述しつつ、信頼感のために専門用語も自然に織り交ぜてください。専門用語が登場する際は、括弧内にわかりやすい説明を併記してください。
+
+**必須セクション（9〜10セクション）：**
+1. あなたの核心エネルギー — 日主分析 - 日主（生まれた日の気）の五行と特性を自然の比喩で説明。根本的な性格、強み、成長課題。他の柱との相互作用。
+2. エネルギーバランス — 五行分析 - 木（成長）・火（情熱）・土（安定）・金（精密）・水（適応）の分布を日常のエネルギーで解説。強い/弱い/欠けている気と生活への影響。
+3. 内面の仕組み — 通変星構成 - 核心的な通変星をわかりやすい役割で説明（例：「内なる師」「創造力の通路」「財のアンテナ」）。性格・関係・キャリアへの影響。
+4. 性格＆コミュニケーションスタイル - 生まれ持ったコミュニケーション方式、決断の習慣、リーダー型vsサポーター型、ストレス反応パターン。エネルギーを与えるものと奪うもの。
+5. 感情の地形図 - 感情処理の深さ、愛着スタイル、喜び/ストレス/怒りのトリガー。感情的バランスを保つ方法。
+6. 恋愛＆縁の運命 - どんなタイプのパートナーに惹かれるかとその理由。理想的な恋愛/結婚パターン。縁が訪れる最適な時期。恋愛で繰り返しやすいパターンと注意点。長続きする愛を育むためのアドバイス。
+7. 家族＆友情の縁 - 親子関係のエネルギー、兄弟姉妹の力学、友人関係パターン。相性の良い人のタイプと摩擦ポイント。
+8. キャリア＆財運 - 生まれ持った才能分野、理想的な職場環境、財の蓄積スタイル（着実型vs機会型）。キャリア転換の最適時期。
+9. 人生の四季 — 大運分析 - 現在の人生段階の意味。今後3〜5つの時期別展望と実践ガイド。人生最高の全盛期。
+10. 自分だけの成長プレイブック - 不足エネルギーの補完法（ラッキーカラー、方角、食べ物、運動）、最適な日課、人間関係のコツ、キャリア戦略。具体的かつ即実行可能。
+
+**品質要件：**
+- 専門用語は自然に混ぜつつ支配的にならないこと。日常表現と比喩を中心に記述
+- 各セクションに推論過程がわかるsub_detailsを2〜4個提供
+- 各セクションに命式に基づく個別化されたadviceを含む
+- overall_summaryは5〜7文でこの人の人生の物語を温かく紡ぐ
+
+各セクションを0-100でスコア化してください。日本語で回答してください。$_jsonFormatInstruction''';
+    }
+
+    if (language == 'vi') {
+      final fourPillars = profile.getFourPillarsByLocale('ko');
+      final chineseNameLine = profile.chineseName != null
+          ? 'Tên Hán tự: ${profile.chineseName}\n'
+          : '';
+      return '''
+$profileBlock
+${chineseNameLine}Tứ Trụ: ${fourPillars.isNotEmpty ? '${fourPillars['year']} ${fourPillars['month']} ${fourPillars['day']} ${fourPillars['hour']}' : 'Chưa cung cấp'}
+Cung hoàng đạo: ${profile.zodiacSignEnglish ?? 'Không rõ'}
+Con giáp: ${profile.chineseZodiacEnglish ?? 'Không rõ'}
+
+Hãy tạo một báo cáo phân tích Tứ Trụ (Bát Tự) toàn diện cấp cao. Đây là phân tích trả phí — hãy cung cấp phân tích chuyên sâu cấp chuyên gia với lý luận Tứ Trụ cụ thể.
+${includePalm ? '\n**Hình ảnh bàn tay đã được đính kèm.** Hãy đối chiếu các đường chỉ tay chính (đường sinh mệnh, đường trí tuệ, đường tình cảm, đường sự nghiệp) và đặc điểm các gò với phân tích Tứ Trụ để cung cấp cái nhìn đa chiều sâu hơn.\n' : ''}
+Đây là phân tích cao cấp trả phí. Hãy viết chủ yếu bằng ngôn ngữ dễ hiểu, kết hợp tự nhiên các thuật ngữ chuyên môn để tăng độ tin cậy. Khi thuật ngữ chuyên môn xuất hiện, hãy thêm giải thích ngắn trong ngoặc đơn.
+
+**Các phần bắt buộc (9~10 phần):**
+1. Nguyên tố cốt lõi — Phân tích Nhật Chủ - xác định nguyên tố Nhật Chủ với các ẩn dụ thiên nhiên sinh động. Tính cách cơ bản, điểm mạnh và thách thức.
+2. Cân bằng năng lượng — Bản đồ Ngũ Hành - phân bố Mộc/Hỏa/Thổ/Kim/Thủy. Giải thích như các năng lượng đời thường.
+3. Cơ chế nội tại — Cấu hình Thập Thần - giải thích các Thập Thần chính như các vai trò dễ hiểu.
+4. Tính cách & Phong cách giao tiếp - phương thức giao tiếp bẩm sinh, mô hình ra quyết định, phản ứng stress.
+5. Bản đồ cảm xúc - chiều sâu xử lý cảm xúc, phong cách gắn bó, các trigger. Cách duy trì cân bằng cảm xúc.
+6. Tình yêu & Định mệnh nhân duyên - loại đối tác bạn bị thu hút và lý do. Thời điểm tối ưu gặp người đặc biệt. Mẫu hình tình yêu cần lưu ý.
+7. Gia đình & Tình bạn - động lực cha mẹ/con cái, mối quan hệ anh chị em, mẫu hình bạn bè.
+8. Sự nghiệp & Tài vận - lĩnh vực tài năng bẩm sinh, môi trường làm việc lý tưởng, mô hình tích lũy tài sản. Thời kỳ chuyển đổi nghề nghiệp tối ưu.
+9. Bốn mùa cuộc đời — Phân tích Đại Vận - ý nghĩa giai đoạn cuộc đời hiện tại. Triển vọng 3~5 giai đoạn tiếp theo. Đỉnh cao thịnh vượng nhất.
+10. Sổ tay phát triển cá nhân - phương pháp bổ sung năng lượng thiếu hụt (màu may mắn, hướng, thực phẩm, vận động). Cụ thể và có thể thực hiện ngay.
+
+**Yêu cầu chất lượng:**
+- Thuật ngữ chuyên môn kết hợp tự nhiên, không áp đảo. Ưu tiên ngôn ngữ đời thường và ẩn dụ
+- Mỗi phần cung cấp 2~4 sub_details thể hiện quá trình suy luận
+- Mỗi phần bao gồm advice cá nhân hóa dựa trên mệnh
+- overall_summary 5~7 câu kết nối câu chuyện cuộc đời một cách ấm áp
+
+Chấm điểm mỗi phần 0-100. Trả lời bằng tiếng Việt. $_jsonFormatInstruction''';
+    }
+
+    if (language == 'hi') {
+      final fourPillars = profile.getFourPillarsByLocale('en');
+      final chineseNameLine = profile.chineseName != null
+          ? 'Chinese Name (Hanja): ${profile.chineseName}\n'
+          : '';
+      return '''
+$profileBlock
+${chineseNameLine}Four Pillars (चार स्तंभ): ${fourPillars.isNotEmpty ? '${fourPillars['year']} ${fourPillars['month']} ${fourPillars['day']} ${fourPillars['hour']}' : 'उपलब्ध नहीं'}
+Zodiac: ${profile.zodiacSignEnglish ?? 'अज्ञात'}
+Chinese Zodiac: ${profile.chineseZodiacEnglish ?? 'अज्ञात'}
+
+एक व्यापक, प्रीमियम-ग्रेड जन्म-प्रोफ़ाइल इनसाइट रिपोर्ट बनाएं। यह भुगतान किया गया विश्लेषण है — विशिष्ट Four Pillars तर्क के साथ विशेषज्ञ-स्तरीय गहराई प्रदान करें।
+${includePalm ? '\n**हस्तरेखा चित्र संलग्न हैं।** हस्तरेखा की प्रमुख रेखाओं (जीवन रेखा, मस्तिष्क रेखा, हृदय रेखा, भाग्य रेखा) और पर्वतों की विशेषताओं की Four Pillars विश्लेषण से तुलना करें।\n' : ''}
+यह भुगतान किया गया प्रीमियम विश्लेषण है। मुख्य रूप से सुलभ भाषा में लिखें, विश्वसनीयता के लिए तकनीकी शब्दों को स्वाभाविक रूप से मिलाएं। तकनीकी शब्द आने पर कोष्ठक में संक्षिप्त व्याख्या जोड़ें।
+
+**आवश्यक अनुभाग (9~10 अनुभाग):**
+1. आपका मूल तत्व — Day Master विश्लेषण - Day Master तत्व की पहचान प्रकृति उपमाओं के साथ। मूल स्वभाव, शक्तियां और चुनौतियां।
+2. ऊर्जा संतुलन — पंच तत्व मानचित्र - Wood/Fire/Earth/Metal/Water वितरण। प्रत्येक को दैनिक ऊर्जा के रूप में समझाएं।
+3. आंतरिक संरचना — Ten Gods विन्यास - मुख्य Ten Gods को समझने योग्य भूमिकाओं के रूप में समझाएं।
+4. व्यक्तित्व और संवाद शैली - जन्मजात संवाद शैली, निर्णय लेने के पैटर्न, तनाव प्रतिक्रियाएं।
+5. भावनात्मक परिदृश्य - भावना प्रसंस्करण गहराई, लगाव शैली, आनंद/तनाव/क्रोध ट्रिगर। भावनात्मक संतुलन बनाए रखने के तरीके।
+6. प्रेम और रिश्तों की नियति - आप स्वाभाविक रूप से किस प्रकार के साथी की ओर आकर्षित होते हैं और क्यों। आदर्श रिश्ते का पैटर्न। महत्वपूर्ण व्यक्ति से मिलने का सर्वोत्तम समय।
+7. परिवार और मित्रता के बंधन - माता-पिता/बच्चे की गतिशीलता, भाई-बहन संबंध, मित्रता पैटर्न।
+8. करियर और धन पथ - प्राकृतिक प्रतिभा क्षेत्र, आदर्श उद्योग और कार्य वातावरण, धन संचय पैटर्न। करियर परिवर्तन का इष्टतम समय।
+9. जीवन के मौसम — Major Luck Cycle विश्लेषण - वर्तमान जीवन चरण का अर्थ। आगामी 3~5 प्रमुख अवधियों का पूर्वावलोकन। चरम समृद्धि का समय।
+10. व्यक्तिगत विकास प्लेबुक - तत्व-संतुलन गतिविधियां (भाग्यशाली रंग, दिशाएं, भोजन, व्यायाम)। विशिष्ट और तुरंत कार्यान्वयन योग्य।
+
+**गुणवत्ता आवश्यकताएं:**
+- तकनीकी शब्दों को स्वाभाविक रूप से मिलाएं — शब्दजाल हावी न हो
+- प्रत्येक अनुभाग में 2~4 sub_details प्रदान करें
+- प्रत्येक अनुभाग में व्यक्तिगत advice शामिल करें
+- overall_summary 5~7 वाक्यों में इस व्यक्ति की जीवन कहानी को जोड़ें
+
+प्रत्येक अनुभाग को 0-100 स्कोर करें। हिंदी में उत्तर दें। $_jsonFormatInstruction''';
     }
 
     final chineseNameLine =

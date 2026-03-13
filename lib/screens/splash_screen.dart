@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
 import 'dart:async';
+import 'package:provider/provider.dart';
 import '../config/app_colors.dart';
 import '../config/app_theme.dart';
+import '../services/auth_service.dart';
 import '../utils/page_transitions.dart';
+import 'auth/login_screen.dart';
 import 'main_shell.dart';
 import 'onboarding_screen.dart';
 
@@ -37,6 +40,18 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
 
     Timer(AppDurations.splashWait, () async {
       if (!mounted) return;
+      final authService = context.read<AuthService>();
+
+      // 세션이 없으면 (첫 실행) → LoginScreen
+      if (!authService.hasSession) {
+        if (!mounted) return;
+        Navigator.of(context).pushReplacement(
+          FadeRoute(page: const LoginScreen()),
+        );
+        return;
+      }
+
+      // 세션 있음 → 기존 흐름
       final onboardingDone = await OnboardingScreen.isOnboardingComplete();
       if (!mounted) return;
       Navigator.of(context).pushReplacement(

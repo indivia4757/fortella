@@ -374,6 +374,11 @@ class _ProfileScreenState extends State<ProfileScreen> {
       localizations.countryOther,
     ];
 
+    // 언어 변경 시 저장된 국가명이 현재 로컬라이즈 목록과 불일치할 수 있음
+    final validCountry = _selectedCountry != null && countries.contains(_selectedCountry)
+        ? _selectedCountry
+        : null;
+
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 4),
       decoration: BoxDecoration(
@@ -382,7 +387,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
       ),
       child: DropdownButtonHideUnderline(
         child: DropdownButton<String>(
-          value: _selectedCountry,
+          value: validCountry,
           hint: Text(
             localizations.selectCountry,
             style: const TextStyle(color: AppColors.textTertiary),

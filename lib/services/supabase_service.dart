@@ -14,26 +14,6 @@ class SupabaseService {
     );
   }
 
-  // 익명 로그인 (최대 3회 재시도)
-  static Future<void> signInAnonymously() async {
-    final session = client.auth.currentSession;
-    if (session != null) return;
-
-    for (int attempt = 0; attempt < 3; attempt++) {
-      try {
-        await client.auth.signInAnonymously();
-        debugPrint('SupabaseService: Anonymous sign-in succeeded');
-        return;
-      } catch (e) {
-        debugPrint('SupabaseService: Sign-in attempt ${attempt + 1} failed: $e');
-        if (attempt < 2) {
-          await Future.delayed(Duration(seconds: (attempt + 1) * 2));
-        }
-      }
-    }
-    debugPrint('SupabaseService: All sign-in attempts failed');
-  }
-
   // 현재 사용자 ID 가져오기
   static String? get currentUserId => client.auth.currentUser?.id;
 

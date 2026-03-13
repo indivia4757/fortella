@@ -7,8 +7,11 @@ import '../l10n/app_localizations.dart';
 import '../services/language_service.dart';
 import '../services/user_profile_service.dart';
 import '../services/report_history_service.dart';
+import '../services/auth_service.dart';
 import '../utils/page_transitions.dart';
 import 'profile_screen.dart';
+import 'auth/account_settings_screen.dart';
+import 'auth/privacy_policy_screen.dart';
 
 class MyTabScreen extends StatelessWidget {
   const MyTabScreen({super.key});
@@ -149,9 +152,30 @@ class MyTabScreen extends StatelessWidget {
             children: [
               _buildSettingsTile(
                 context,
+                icon: Icons.person_outline,
+                title: l10n.accountSettings,
+                subtitle: _getAccountStatusText(context),
+                onTap: () {
+                  HapticFeedback.lightImpact();
+                  Navigator.push(context, SlideUpRoute(page: const AccountSettingsScreen()));
+                },
+              ),
+              Divider(height: 1, color: AppColors.divider),
+              _buildSettingsTile(
+                context,
                 icon: Icons.language,
                 title: _getCurrentLanguageName(context),
                 onTap: () => _showLanguagePicker(context),
+              ),
+              Divider(height: 1, color: AppColors.divider),
+              _buildSettingsTile(
+                context,
+                icon: Icons.privacy_tip_outlined,
+                title: l10n.privacyPolicy,
+                onTap: () {
+                  HapticFeedback.lightImpact();
+                  Navigator.push(context, SlideUpRoute(page: const PrivacyPolicyScreen()));
+                },
               ),
               Divider(height: 1, color: AppColors.divider),
               _buildSettingsTile(
@@ -168,12 +192,29 @@ class MyTabScreen extends StatelessWidget {
     );
   }
 
+  String? _getAccountStatusText(BuildContext context) {
+    final authService = context.watch<AuthService>();
+    if (authService.isAuthenticated) {
+      final provider = authService.providerName;
+      switch (provider) {
+        case 'apple':
+          return 'Apple';
+        case 'google':
+          return 'Google';
+        default:
+          return provider;
+      }
+    }
+    return null; // anonymous
+  }
+
   Widget _buildSettingsTile(
     BuildContext context, {
     required IconData icon,
     required String title,
     required VoidCallback onTap,
     bool isDestructive = false,
+    String? subtitle,
   }) {
     final color = isDestructive ? Colors.red : AppColors.textPrimary;
 
@@ -186,9 +227,21 @@ class MyTabScreen extends StatelessWidget {
             Icon(icon, color: color, size: 22),
             const SizedBox(width: 14),
             Expanded(
-              child: Text(
-                title,
-                style: AppTypography.bodyMedium.copyWith(color: color),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    title,
+                    style: AppTypography.bodyMedium.copyWith(color: color),
+                  ),
+                  if (subtitle != null) ...[
+                    const SizedBox(height: 2),
+                    Text(
+                      subtitle,
+                      style: AppTypography.caption.copyWith(color: AppColors.textTertiary),
+                    ),
+                  ],
+                ],
               ),
             ),
             const Icon(Icons.chevron_right, color: AppColors.textTertiary, size: 20),
