@@ -12,6 +12,7 @@ import '../services/language_service.dart';
 import '../models/fortune_result.dart';
 import '../widgets/fortune_result_view.dart';
 import '../widgets/common_states.dart';
+import '../widgets/skeleton_loader.dart';
 import '../widgets/credit_purchase_sheet.dart';
 import '../models/report_history.dart';
 import '../services/report_history_service.dart';
@@ -153,7 +154,7 @@ class _TodayFortuneScreenState extends State<TodayFortuneScreen> {
                 _buildProfileSummaryCard(profile),
                 const SizedBox(height: 20),
                 if (_isLoading)
-                  _buildLoadingWidget()
+                  const SkeletonResultView()
                 else if (_fortuneResult != null)
                   FortuneResultView(
                     result: _fortuneResult!,
@@ -360,15 +361,6 @@ class _TodayFortuneScreenState extends State<TodayFortuneScreen> {
       ],
     );
   }
-
-  Widget _buildLoadingWidget() {
-    final localizations = AppLocalizations.of(context)!;
-    return AppLoadingWidget(
-      message: localizations.generatingTodayFortune,
-      subMessage: 'GPT-5.2 Deep Analysis...',
-    );
-  }
-
   Widget _buildGenerateButton() {
     final localizations = AppLocalizations.of(context)!;
     return Container(

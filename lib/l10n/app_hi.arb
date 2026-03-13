@@ -577,5 +577,91 @@
     "placeholders": {
       "remaining": {"type": "int"}
     }
-  }
+  },
+  "signInTitle": "Fortella में आपका स्वागत है",
+  "signInSubtitle": "साइन इन करें और सभी डिवाइस में क्रेडिट सिंक करें",
+  "signInWithApple": "Apple से साइन इन करें",
+  "signInWithGoogle": "Google से साइन इन करें",
+  "continueWithoutAccount": "बिना खाते के जारी रखें",
+  "accountSettings": "खाता",
+  "signOut": "साइन आउट",
+  "signOutConfirm": "क्या आप साइन आउट करना चाहते हैं? आप अनाम खाते पर स्विच हो जाएंगे।",
+  "deleteAccount": "खाता हटाएँ",
+  "deleteAccountConfirm": "क्या आप अपना खाता हटाना चाहते हैं? सभी क्लाउड डेटा स्थायी रूप से हटा दिया जाएगा।",
+  "privacyPolicy": "गोपनीयता नीति",
+  "privacyPolicyContent": "गोपनीयता नीति\n\n1. एकत्रित जानकारी\nसोशल लॉगिन पहचानकर्ता (ID)\n\n2. उद्देश्य\nउपयोगकर्ता पहचान और क्रेडिट प्रबंधन\n\n3. रखरखाव अवधि\nखाता हटाने पर तुरंत नष्ट\n\n4. तृतीय पक्ष साझाकरण\nकोई नहीं\n\n5. संपर्क\ncontact@fortella.app",
+  "accountLinked": "खाता सफलतापूर्वक जुड़ गया",
+  "linkAccount": "खाता जोड़ें",
+
+  "streakTitle": "दैनिक स्ट्रीक",
+  "streakDays": "{count} दिन लगातार",
+  "@streakDays": {
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
+  "streakReward": "लगातार 3 दिन चेक-इन करें और 1 मुफ्त क्रेडिट पाएं",
+  "streakCongrats": "इनाम मिला!",
+  "streakRewardReceived": "स्ट्रीक बोनस: 1 मुफ्त क्रेडिट मिला!",
+  "dailyCheckIn": "आज का चेक-इन पूरा!",
+
+  "greetingMorning": "शुभ प्रभात",
+  "greetingAfternoon": "नमस्ते",
+  "greetingEvening": "शुभ संध्या",
+  "dailyMotivation1": "आज का दिन शुभ हो",
+  "dailyMotivation2": "नई संभावनाएं आपका इंतजार कर रही हैं",
+  "dailyMotivation3": "आज अपनी अंतर्ज्ञान पर भरोसा करें",
+  "dailyMotivation4": "छोटे बदलाव बड़ी किस्मत लाते हैं",
+  "dailyMotivation5": "आज कोई खास रिश्ता आपसे मिल सकता है",
+  "dailyMotivation6": "अपने दिल की आवाज सुनें",
+  "dailyMotivation7": "सकारात्मक ऊर्जा से भरा दिन हो",
+
+  "emptyStateFirstFortune": "पहला भाग्य देखें",
+
+  "sharePromptTitle": "दोस्तों के साथ परिणाम साझा करें",
+  "shareAsImage": "छवि के रूप में साझा करें",
+  "shareAsText": "पाठ के रूप में साझा करें",
+
+  "onboardingAhaTitle": "आपकी राशि का भाग्य",
+  "onboardingAhaDesc": "जन्मतिथि चुनें और तुरंत मिनी भविष्यवाणी देखें",
+  "onboardingAhaMore": "प्रोफ़ाइल पूरा करें और विस्तृत विश्लेषण पाएं ✨",
+
+  "zodiacAries": "मेष",
+  "zodiacTaurus": "वृषभ",
+  "zodiacGemini": "मिथुन",
+  "zodiacCancer": "कर्क",
+  "zodiacLeo": "सिंह",
+  "zodiacVirgo": "कन्या",
+  "zodiacLibra": "तुला",
+  "zodiacScorpio": "वृश्चिक",
+  "zodiacSagittarius": "धनु",
+  "zodiacCapricorn": "मकर",
+  "zodiacAquarius": "कुंभ",
+  "zodiacPisces": "मीन",
+
+  "zodiacFortuneAries": "जुनून और साहस से भरपूर! नई शुरुआत के लिए मजबूत ऊर्जा आपके साथ है।",
+  "zodiacFortuneTaurus": "स्थिरता और समृद्धि की तलाश! लगातार प्रयास बड़ा फल देंगे।",
+  "zodiacFortuneGemini": "बुद्धि और संवाद कौशल में निपुण! विविध संबंध आपके लिए सौभाग्य लाते हैं।",
+  "zodiacFortuneCancer": "गर्म दिल और तेज अंतर्ज्ञान! करीबी लोग आपके भाग्य की कुंजी हैं।",
+  "zodiacFortuneLeo": "करिश्मा और आत्मविश्वास से भरपूर! नेतृत्व के अवसर आपका इंतजार कर रहे हैं।",
+  "zodiacFortuneVirgo": "सूक्ष्म और विश्लेषणात्मक! उत्कृष्टता की खोज विशेष अवसर लाती है।",
+  "zodiacFortuneLibra": "सामंजस्य और सुंदरता के प्रेमी! संतुलित चुनाव सौभाग्य लाते हैं।",
+  "zodiacFortuneScorpio": "गहन अंतर्दृष्टि और एकाग्रता! अंतर्ज्ञान पर भरोसा करें, बड़ा मोड़ आने वाला है।",
+  "zodiacFortuneSagittarius": "स्वतंत्रता और रोमांच के प्रेमी! नए अनुभव जीवन को समृद्ध बनाएंगे।",
+  "zodiacFortuneCapricorn": "जिम्मेदारी और धैर्य का प्रतीक! शांत प्रयासों को जल्द बड़ा पुरस्कार मिलेगा।",
+  "zodiacFortuneAquarius": "मौलिक और प्रगतिशील! आपका अनोखा दृष्टिकोण विशेष अवसर बनाता है।",
+  "zodiacFortunePisces": "भावना और कल्पना से भरपूर! कलात्मक समझ सौभाग्य के द्वार खोलती है।",
+
+  "czRat": "चूहा",
+  "czOx": "बैल",
+  "czTiger": "बाघ",
+  "czRabbit": "खरगोश",
+  "czDragon": "ड्रैगन",
+  "czSnake": "सांप",
+  "czHorse": "घोड़ा",
+  "czGoat": "बकरी",
+  "czMonkey": "बंदर",
+  "czRooster": "मुर्गा",
+  "czDog": "कुत्ता",
+  "czPig": "सूअर"
 }

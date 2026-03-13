@@ -3441,6 +3441,444 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'1 credit used ({remaining} remaining)'**
   String creditUsed(int remaining);
+
+  /// No description provided for @signInTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome to Fortella'**
+  String get signInTitle;
+
+  /// No description provided for @signInSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to sync your credits across devices'**
+  String get signInSubtitle;
+
+  /// No description provided for @signInWithApple.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in with Apple'**
+  String get signInWithApple;
+
+  /// No description provided for @signInWithGoogle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in with Google'**
+  String get signInWithGoogle;
+
+  /// No description provided for @continueWithoutAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue without account'**
+  String get continueWithoutAccount;
+
+  /// No description provided for @accountSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Account'**
+  String get accountSettings;
+
+  /// No description provided for @signOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign Out'**
+  String get signOut;
+
+  /// No description provided for @signOutConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure you want to sign out? You will switch to an anonymous account.'**
+  String get signOutConfirm;
+
+  /// No description provided for @deleteAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete Account'**
+  String get deleteAccount;
+
+  /// No description provided for @deleteAccountConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure you want to delete your account? All cloud data will be permanently deleted.'**
+  String get deleteAccountConfirm;
+
+  /// No description provided for @privacyPolicy.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy Policy'**
+  String get privacyPolicy;
+
+  /// No description provided for @privacyPolicyContent.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy Policy\n\n1. Data Collected\nSocial login identifier (ID)\n\n2. Purpose\nUser identification and credit management\n\n3. Retention Period\nDeleted immediately upon account deletion\n\n4. Third-Party Sharing\nNone\n\n5. Contact\ncontact@fortella.app'**
+  String get privacyPolicyContent;
+
+  /// No description provided for @accountLinked.
+  ///
+  /// In en, this message translates to:
+  /// **'Account linked successfully'**
+  String get accountLinked;
+
+  /// No description provided for @linkAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Link Account'**
+  String get linkAccount;
+
+  /// No description provided for @streakTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily Streak'**
+  String get streakTitle;
+
+  /// No description provided for @streakDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{count}-day streak'**
+  String streakDays(int count);
+
+  /// No description provided for @streakReward.
+  ///
+  /// In en, this message translates to:
+  /// **'Check in 3 days in a row for a free credit'**
+  String get streakReward;
+
+  /// No description provided for @streakCongrats.
+  ///
+  /// In en, this message translates to:
+  /// **'Reward!'**
+  String get streakCongrats;
+
+  /// No description provided for @streakRewardReceived.
+  ///
+  /// In en, this message translates to:
+  /// **'You earned 1 free credit for your streak!'**
+  String get streakRewardReceived;
+
+  /// No description provided for @dailyCheckIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Checked in today!'**
+  String get dailyCheckIn;
+
+  /// No description provided for @greetingMorning.
+  ///
+  /// In en, this message translates to:
+  /// **'Good morning'**
+  String get greetingMorning;
+
+  /// No description provided for @greetingAfternoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Good afternoon'**
+  String get greetingAfternoon;
+
+  /// No description provided for @greetingEvening.
+  ///
+  /// In en, this message translates to:
+  /// **'Good evening'**
+  String get greetingEvening;
+
+  /// No description provided for @dailyMotivation1.
+  ///
+  /// In en, this message translates to:
+  /// **'May good fortune be with you today'**
+  String get dailyMotivation1;
+
+  /// No description provided for @dailyMotivation2.
+  ///
+  /// In en, this message translates to:
+  /// **'New possibilities await you'**
+  String get dailyMotivation2;
+
+  /// No description provided for @dailyMotivation3.
+  ///
+  /// In en, this message translates to:
+  /// **'Trust your intuition today'**
+  String get dailyMotivation3;
+
+  /// No description provided for @dailyMotivation4.
+  ///
+  /// In en, this message translates to:
+  /// **'Small changes bring great luck'**
+  String get dailyMotivation4;
+
+  /// No description provided for @dailyMotivation5.
+  ///
+  /// In en, this message translates to:
+  /// **'A special connection may find you today'**
+  String get dailyMotivation5;
+
+  /// No description provided for @dailyMotivation6.
+  ///
+  /// In en, this message translates to:
+  /// **'Listen to your inner voice'**
+  String get dailyMotivation6;
+
+  /// No description provided for @dailyMotivation7.
+  ///
+  /// In en, this message translates to:
+  /// **'Fill your day with positive energy'**
+  String get dailyMotivation7;
+
+  /// No description provided for @emptyStateFirstFortune.
+  ///
+  /// In en, this message translates to:
+  /// **'Get your first reading'**
+  String get emptyStateFirstFortune;
+
+  /// No description provided for @sharePromptTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Share your result with friends'**
+  String get sharePromptTitle;
+
+  /// No description provided for @shareAsImage.
+  ///
+  /// In en, this message translates to:
+  /// **'Share as image'**
+  String get shareAsImage;
+
+  /// No description provided for @shareAsText.
+  ///
+  /// In en, this message translates to:
+  /// **'Share as text'**
+  String get shareAsText;
+
+  /// No description provided for @onboardingAhaTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your Zodiac Fortune'**
+  String get onboardingAhaTitle;
+
+  /// No description provided for @onboardingAhaDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Select your birthday to get an instant mini reading'**
+  String get onboardingAhaDesc;
+
+  /// No description provided for @onboardingAhaMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete your profile for a deeper analysis ✨'**
+  String get onboardingAhaMore;
+
+  /// No description provided for @zodiacAries.
+  ///
+  /// In en, this message translates to:
+  /// **'Aries'**
+  String get zodiacAries;
+
+  /// No description provided for @zodiacTaurus.
+  ///
+  /// In en, this message translates to:
+  /// **'Taurus'**
+  String get zodiacTaurus;
+
+  /// No description provided for @zodiacGemini.
+  ///
+  /// In en, this message translates to:
+  /// **'Gemini'**
+  String get zodiacGemini;
+
+  /// No description provided for @zodiacCancer.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancer'**
+  String get zodiacCancer;
+
+  /// No description provided for @zodiacLeo.
+  ///
+  /// In en, this message translates to:
+  /// **'Leo'**
+  String get zodiacLeo;
+
+  /// No description provided for @zodiacVirgo.
+  ///
+  /// In en, this message translates to:
+  /// **'Virgo'**
+  String get zodiacVirgo;
+
+  /// No description provided for @zodiacLibra.
+  ///
+  /// In en, this message translates to:
+  /// **'Libra'**
+  String get zodiacLibra;
+
+  /// No description provided for @zodiacScorpio.
+  ///
+  /// In en, this message translates to:
+  /// **'Scorpio'**
+  String get zodiacScorpio;
+
+  /// No description provided for @zodiacSagittarius.
+  ///
+  /// In en, this message translates to:
+  /// **'Sagittarius'**
+  String get zodiacSagittarius;
+
+  /// No description provided for @zodiacCapricorn.
+  ///
+  /// In en, this message translates to:
+  /// **'Capricorn'**
+  String get zodiacCapricorn;
+
+  /// No description provided for @zodiacAquarius.
+  ///
+  /// In en, this message translates to:
+  /// **'Aquarius'**
+  String get zodiacAquarius;
+
+  /// No description provided for @zodiacPisces.
+  ///
+  /// In en, this message translates to:
+  /// **'Pisces'**
+  String get zodiacPisces;
+
+  /// No description provided for @zodiacFortuneAries.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re full of passion and courage! Strong energy for new beginnings surrounds you.'**
+  String get zodiacFortuneAries;
+
+  /// No description provided for @zodiacFortuneTaurus.
+  ///
+  /// In en, this message translates to:
+  /// **'You seek stability and abundance! Steady efforts will bear great fruit.'**
+  String get zodiacFortuneTaurus;
+
+  /// No description provided for @zodiacFortuneGemini.
+  ///
+  /// In en, this message translates to:
+  /// **'Your wit and communication skills shine! Diverse connections bring you luck.'**
+  String get zodiacFortuneGemini;
+
+  /// No description provided for @zodiacFortuneCancer.
+  ///
+  /// In en, this message translates to:
+  /// **'Your warm heart and intuition are strong! Loved ones are the key to your fortune.'**
+  String get zodiacFortuneCancer;
+
+  /// No description provided for @zodiacFortuneLeo.
+  ///
+  /// In en, this message translates to:
+  /// **'Charisma and confidence overflow in you! Opportunities for leadership await.'**
+  String get zodiacFortuneLeo;
+
+  /// No description provided for @zodiacFortuneVirgo.
+  ///
+  /// In en, this message translates to:
+  /// **'Detailed and analytical, your pursuit of excellence leads to special opportunities.'**
+  String get zodiacFortuneVirgo;
+
+  /// No description provided for @zodiacFortuneLibra.
+  ///
+  /// In en, this message translates to:
+  /// **'You love harmony and beauty! Balanced choices bring great fortune.'**
+  String get zodiacFortuneLibra;
+
+  /// No description provided for @zodiacFortuneScorpio.
+  ///
+  /// In en, this message translates to:
+  /// **'Deep insight and focus define you! Trust your intuition for a major turning point.'**
+  String get zodiacFortuneScorpio;
+
+  /// No description provided for @zodiacFortuneSagittarius.
+  ///
+  /// In en, this message translates to:
+  /// **'You love freedom and adventure! New experiences will enrich your life.'**
+  String get zodiacFortuneSagittarius;
+
+  /// No description provided for @zodiacFortuneCapricorn.
+  ///
+  /// In en, this message translates to:
+  /// **'An icon of responsibility and patience! Your quiet efforts will be greatly rewarded.'**
+  String get zodiacFortuneCapricorn;
+
+  /// No description provided for @zodiacFortuneAquarius.
+  ///
+  /// In en, this message translates to:
+  /// **'Original and progressive, your unique perspective creates special opportunities.'**
+  String get zodiacFortuneAquarius;
+
+  /// No description provided for @zodiacFortunePisces.
+  ///
+  /// In en, this message translates to:
+  /// **'Rich in emotion and imagination! Your artistic sense opens doors to fortune.'**
+  String get zodiacFortunePisces;
+
+  /// No description provided for @czRat.
+  ///
+  /// In en, this message translates to:
+  /// **'Rat'**
+  String get czRat;
+
+  /// No description provided for @czOx.
+  ///
+  /// In en, this message translates to:
+  /// **'Ox'**
+  String get czOx;
+
+  /// No description provided for @czTiger.
+  ///
+  /// In en, this message translates to:
+  /// **'Tiger'**
+  String get czTiger;
+
+  /// No description provided for @czRabbit.
+  ///
+  /// In en, this message translates to:
+  /// **'Rabbit'**
+  String get czRabbit;
+
+  /// No description provided for @czDragon.
+  ///
+  /// In en, this message translates to:
+  /// **'Dragon'**
+  String get czDragon;
+
+  /// No description provided for @czSnake.
+  ///
+  /// In en, this message translates to:
+  /// **'Snake'**
+  String get czSnake;
+
+  /// No description provided for @czHorse.
+  ///
+  /// In en, this message translates to:
+  /// **'Horse'**
+  String get czHorse;
+
+  /// No description provided for @czGoat.
+  ///
+  /// In en, this message translates to:
+  /// **'Goat'**
+  String get czGoat;
+
+  /// No description provided for @czMonkey.
+  ///
+  /// In en, this message translates to:
+  /// **'Monkey'**
+  String get czMonkey;
+
+  /// No description provided for @czRooster.
+  ///
+  /// In en, this message translates to:
+  /// **'Rooster'**
+  String get czRooster;
+
+  /// No description provided for @czDog.
+  ///
+  /// In en, this message translates to:
+  /// **'Dog'**
+  String get czDog;
+
+  /// No description provided for @czPig.
+  ///
+  /// In en, this message translates to:
+  /// **'Pig'**
+  String get czPig;
 }
 
 class _AppLocalizationsDelegate

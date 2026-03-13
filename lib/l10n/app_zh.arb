@@ -582,5 +582,91 @@
     "placeholders": {
       "remaining": {"type": "int"}
     }
-  }
+  },
+  "signInTitle": "欢迎使用 Fortella",
+  "signInSubtitle": "登录后可在多设备间同步积分",
+  "signInWithApple": "通过 Apple 登录",
+  "signInWithGoogle": "通过 Google 登录",
+  "continueWithoutAccount": "无需账户继续使用",
+  "accountSettings": "账户",
+  "signOut": "退出登录",
+  "signOutConfirm": "确定要退出登录吗？将切换为匿名账户。",
+  "deleteAccount": "删除账户",
+  "deleteAccountConfirm": "确定要删除账户吗？所有云端数据将被立即删除，无法恢复。",
+  "privacyPolicy": "隐私政策",
+  "privacyPolicyContent": "隐私政策\n\n1. 收集信息\n社交登录标识（ID）\n\n2. 收集目的\n用户识别和积分管理\n\n3. 保留期限\n注销账户时立即删除\n\n4. 第三方共享\n无\n\n5. 联系方式\ncontact@fortella.app",
+  "accountLinked": "账户已关联",
+  "linkAccount": "关联账户",
+
+  "streakTitle": "连续签到",
+  "streakDays": "连续签到{count}天",
+  "@streakDays": {
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
+  "streakReward": "连续签到3天可获得1个免费积分",
+  "streakCongrats": "获得奖励！",
+  "streakRewardReceived": "签到奖励：获得1个免费积分！",
+  "dailyCheckIn": "今日已签到！",
+
+  "greetingMorning": "早上好",
+  "greetingAfternoon": "下午好",
+  "greetingEvening": "晚上好",
+  "dailyMotivation1": "愿好运今天与你同在",
+  "dailyMotivation2": "新的可能性正在向你招手",
+  "dailyMotivation3": "今天请相信你的直觉",
+  "dailyMotivation4": "小小的改变带来大大的幸运",
+  "dailyMotivation5": "今天可能会遇到特别的缘分",
+  "dailyMotivation6": "倾听内心的声音",
+  "dailyMotivation7": "用正能量填满你的一天",
+
+  "emptyStateFirstFortune": "去看第一次运势",
+
+  "sharePromptTitle": "把结果分享给朋友吧",
+  "shareAsImage": "分享图片",
+  "shareAsText": "分享文字",
+
+  "onboardingAhaTitle": "你的星座运势",
+  "onboardingAhaDesc": "选择生日即可查看迷你运势",
+  "onboardingAhaMore": "完善个人资料可获得更详细的分析 ✨",
+
+  "zodiacAries": "白羊座",
+  "zodiacTaurus": "金牛座",
+  "zodiacGemini": "双子座",
+  "zodiacCancer": "巨蟹座",
+  "zodiacLeo": "狮子座",
+  "zodiacVirgo": "处女座",
+  "zodiacLibra": "天秤座",
+  "zodiacScorpio": "天蝎座",
+  "zodiacSagittarius": "射手座",
+  "zodiacCapricorn": "摩羯座",
+  "zodiacAquarius": "水瓶座",
+  "zodiacPisces": "双鱼座",
+
+  "zodiacFortuneAries": "充满激情和勇气的你！新的开始蕴含着强大的能量。",
+  "zodiacFortuneTaurus": "追求稳定与富足的你！坚持不懈的努力终将结出硕果。",
+  "zodiacFortuneGemini": "机智与沟通能力出众的你！多样的人脉将为你带来好运。",
+  "zodiacFortuneCancer": "温暖而直觉敏锐的你！身边的人是你幸运的钥匙。",
+  "zodiacFortuneLeo": "魅力与自信满满的你！展现领导力的机会即将到来。",
+  "zodiacFortuneVirgo": "细腻而善于分析的你！追求完美的努力将带来特别的机会。",
+  "zodiacFortuneLibra": "热爱和谐与美的你！平衡的选择将招来好运。",
+  "zodiacFortuneScorpio": "拥有深刻洞察力和专注力的你！相信直觉，重大转折即将来临。",
+  "zodiacFortuneSagittarius": "热爱自由与冒险的你！新的体验将丰富你的人生。",
+  "zodiacFortuneCapricorn": "责任感与耐心的代名词！默默的努力很快就会得到丰厚回报。",
+  "zodiacFortuneAquarius": "独创而进步的你！独特的视角将创造特别的机会。",
+  "zodiacFortunePisces": "情感与想象力丰富的你！艺术感将为你打开幸运之门。",
+
+  "czRat": "鼠",
+  "czOx": "牛",
+  "czTiger": "虎",
+  "czRabbit": "兔",
+  "czDragon": "龙",
+  "czSnake": "蛇",
+  "czHorse": "马",
+  "czGoat": "羊",
+  "czMonkey": "猴",
+  "czRooster": "鸡",
+  "czDog": "狗",
+  "czPig": "猪"
 }

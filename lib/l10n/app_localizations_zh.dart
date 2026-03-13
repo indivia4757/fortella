@@ -1769,4 +1769,226 @@ class AppLocalizationsZh extends AppLocalizations {
   String creditUsed(int remaining) {
     return '已使用1个积分（剩余：$remaining）';
   }
+
+  @override
+  String get signInTitle => '欢迎使用 Fortella';
+
+  @override
+  String get signInSubtitle => '登录后可在多设备间同步积分';
+
+  @override
+  String get signInWithApple => '通过 Apple 登录';
+
+  @override
+  String get signInWithGoogle => '通过 Google 登录';
+
+  @override
+  String get continueWithoutAccount => '无需账户继续使用';
+
+  @override
+  String get accountSettings => '账户';
+
+  @override
+  String get signOut => '退出登录';
+
+  @override
+  String get signOutConfirm => '确定要退出登录吗？将切换为匿名账户。';
+
+  @override
+  String get deleteAccount => '删除账户';
+
+  @override
+  String get deleteAccountConfirm => '确定要删除账户吗？所有云端数据将被立即删除，无法恢复。';
+
+  @override
+  String get privacyPolicy => '隐私政策';
+
+  @override
+  String get privacyPolicyContent =>
+      '隐私政策\n\n1. 收集信息\n社交登录标识（ID）\n\n2. 收集目的\n用户识别和积分管理\n\n3. 保留期限\n注销账户时立即删除\n\n4. 第三方共享\n无\n\n5. 联系方式\ncontact@fortella.app';
+
+  @override
+  String get accountLinked => '账户已关联';
+
+  @override
+  String get linkAccount => '关联账户';
+
+  @override
+  String get streakTitle => '连续签到';
+
+  @override
+  String streakDays(int count) {
+    return '连续签到$count天';
+  }
+
+  @override
+  String get streakReward => '连续签到3天可获得1个免费积分';
+
+  @override
+  String get streakCongrats => '获得奖励！';
+
+  @override
+  String get streakRewardReceived => '签到奖励：获得1个免费积分！';
+
+  @override
+  String get dailyCheckIn => '今日已签到！';
+
+  @override
+  String get greetingMorning => '早上好';
+
+  @override
+  String get greetingAfternoon => '下午好';
+
+  @override
+  String get greetingEvening => '晚上好';
+
+  @override
+  String get dailyMotivation1 => '愿好运今天与你同在';
+
+  @override
+  String get dailyMotivation2 => '新的可能性正在向你招手';
+
+  @override
+  String get dailyMotivation3 => '今天请相信你的直觉';
+
+  @override
+  String get dailyMotivation4 => '小小的改变带来大大的幸运';
+
+  @override
+  String get dailyMotivation5 => '今天可能会遇到特别的缘分';
+
+  @override
+  String get dailyMotivation6 => '倾听内心的声音';
+
+  @override
+  String get dailyMotivation7 => '用正能量填满你的一天';
+
+  @override
+  String get emptyStateFirstFortune => '去看第一次运势';
+
+  @override
+  String get sharePromptTitle => '把结果分享给朋友吧';
+
+  @override
+  String get shareAsImage => '分享图片';
+
+  @override
+  String get shareAsText => '分享文字';
+
+  @override
+  String get onboardingAhaTitle => '你的星座运势';
+
+  @override
+  String get onboardingAhaDesc => '选择生日即可查看迷你运势';
+
+  @override
+  String get onboardingAhaMore => '完善个人资料可获得更详细的分析 ✨';
+
+  @override
+  String get zodiacAries => '白羊座';
+
+  @override
+  String get zodiacTaurus => '金牛座';
+
+  @override
+  String get zodiacGemini => '双子座';
+
+  @override
+  String get zodiacCancer => '巨蟹座';
+
+  @override
+  String get zodiacLeo => '狮子座';
+
+  @override
+  String get zodiacVirgo => '处女座';
+
+  @override
+  String get zodiacLibra => '天秤座';
+
+  @override
+  String get zodiacScorpio => '天蝎座';
+
+  @override
+  String get zodiacSagittarius => '射手座';
+
+  @override
+  String get zodiacCapricorn => '摩羯座';
+
+  @override
+  String get zodiacAquarius => '水瓶座';
+
+  @override
+  String get zodiacPisces => '双鱼座';
+
+  @override
+  String get zodiacFortuneAries => '充满激情和勇气的你！新的开始蕴含着强大的能量。';
+
+  @override
+  String get zodiacFortuneTaurus => '追求稳定与富足的你！坚持不懈的努力终将结出硕果。';
+
+  @override
+  String get zodiacFortuneGemini => '机智与沟通能力出众的你！多样的人脉将为你带来好运。';
+
+  @override
+  String get zodiacFortuneCancer => '温暖而直觉敏锐的你！身边的人是你幸运的钥匙。';
+
+  @override
+  String get zodiacFortuneLeo => '魅力与自信满满的你！展现领导力的机会即将到来。';
+
+  @override
+  String get zodiacFortuneVirgo => '细腻而善于分析的你！追求完美的努力将带来特别的机会。';
+
+  @override
+  String get zodiacFortuneLibra => '热爱和谐与美的你！平衡的选择将招来好运。';
+
+  @override
+  String get zodiacFortuneScorpio => '拥有深刻洞察力和专注力的你！相信直觉，重大转折即将来临。';
+
+  @override
+  String get zodiacFortuneSagittarius => '热爱自由与冒险的你！新的体验将丰富你的人生。';
+
+  @override
+  String get zodiacFortuneCapricorn => '责任感与耐心的代名词！默默的努力很快就会得到丰厚回报。';
+
+  @override
+  String get zodiacFortuneAquarius => '独创而进步的你！独特的视角将创造特别的机会。';
+
+  @override
+  String get zodiacFortunePisces => '情感与想象力丰富的你！艺术感将为你打开幸运之门。';
+
+  @override
+  String get czRat => '鼠';
+
+  @override
+  String get czOx => '牛';
+
+  @override
+  String get czTiger => '虎';
+
+  @override
+  String get czRabbit => '兔';
+
+  @override
+  String get czDragon => '龙';
+
+  @override
+  String get czSnake => '蛇';
+
+  @override
+  String get czHorse => '马';
+
+  @override
+  String get czGoat => '羊';
+
+  @override
+  String get czMonkey => '猴';
+
+  @override
+  String get czRooster => '鸡';
+
+  @override
+  String get czDog => '狗';
+
+  @override
+  String get czPig => '猪';
 }

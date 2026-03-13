@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:share_plus/share_plus.dart';
 import '../config/app_colors.dart';
 import '../config/app_theme.dart';
 import '../l10n/app_localizations.dart';
@@ -27,9 +28,11 @@ class FortuneResultView extends StatefulWidget {
 }
 
 class _FortuneResultViewState extends State<FortuneResultView>
-    with SingleTickerProviderStateMixin {
+    with TickerProviderStateMixin {
   late AnimationController _animController;
   late Animation<double> _scoreAnimation;
+  late AnimationController _glowController;
+  late Animation<double> _glowAnimation;
   final Set<int> _expandedSections = {};
 
   @override
@@ -44,14 +47,30 @@ class _FortuneResultViewState extends State<FortuneResultView>
       end: widget.result.overallScore.toDouble(),
     ).animate(CurvedAnimation(
       parent: _animController,
-      curve: Curves.easeOutCubic,
+      curve: Curves.bounceOut,
     ));
-    _animController.forward();
+
+    // 글로우 펄스 (점수 카운트 완료 후)
+    _glowController = AnimationController(
+      duration: const Duration(milliseconds: 800),
+      vsync: this,
+    );
+    _glowAnimation = Tween<double>(begin: 0, end: 1).animate(
+      CurvedAnimation(parent: _glowController, curve: Curves.easeInOut),
+    );
+
+    _animController.forward().then((_) {
+      if (mounted) {
+        _glowController.repeat(reverse: true);
+        HapticFeedback.mediumImpact();
+      }
+    });
   }
 
   @override
   void dispose() {
     _animController.dispose();
+    _glowController.dispose();
     super.dispose();
   }
 
@@ -90,7 +109,73 @@ class _FortuneResultViewState extends State<FortuneResultView>
           const SizedBox(height: 4),
           _buildActionItemCard(result.actionItem!),
         ],
+        if (!hasLock && widget.onShare != null) ...[
+          const SizedBox(height: 16),
+          _buildSharePromptCard(),
+        ],
       ],
+    );
+  }
+
+  Widget _buildSharePromptCard() {
+    final l10n = AppLocalizations.of(context);
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: AppColors.primary.withValues(alpha: 0.08),
+        borderRadius: AppRadius.lgAll,
+        border: Border.all(color: AppColors.primary.withValues(alpha: 0.2)),
+      ),
+      child: Column(
+        children: [
+          Text(
+            l10n?.sharePromptTitle ?? 'Share your result with friends',
+            style: AppTypography.labelLarge.copyWith(
+              color: AppColors.textPrimary,
+            ),
+          ),
+          const SizedBox(height: 12),
+          Row(
+            children: [
+              Expanded(
+                child: OutlinedButton.icon(
+                  onPressed: widget.onShare,
+                  icon: const Icon(Icons.image, size: 18),
+                  label: Text(l10n?.shareAsImage ?? 'Image'),
+                  style: OutlinedButton.styleFrom(
+                    foregroundColor: AppColors.primaryLight,
+                    side: BorderSide(
+                        color: AppColors.primary.withValues(alpha: 0.3)),
+                    shape: RoundedRectangleBorder(
+                        borderRadius: AppRadius.mdAll),
+                    padding: const EdgeInsets.symmetric(vertical: 12),
+                  ),
+                ),
+              ),
+              const SizedBox(width: 10),
+              Expanded(
+                child: OutlinedButton.icon(
+                  onPressed: () {
+                    final text = widget.result.toShareText();
+                    Share.share(text);
+                  },
+                  icon: const Icon(Icons.text_snippet, size: 18),
+                  label: Text(l10n?.shareAsText ?? 'Text'),
+                  style: OutlinedButton.styleFrom(
+                    foregroundColor: AppColors.accentLight,
+                    side: BorderSide(
+                        color: AppColors.accent.withValues(alpha: 0.3)),
+                    shape: RoundedRectangleBorder(
+                        borderRadius: AppRadius.mdAll),
+                    padding: const EdgeInsets.symmetric(vertical: 12),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ],
+      ),
     );
   }
 
@@ -133,11 +218,26 @@ class _FortuneResultViewState extends State<FortuneResultView>
       child: Row(
         children: [
           AnimatedBuilder(
-            animation: _scoreAnimation,
+            animation: Listenable.merge([_scoreAnimation, _glowAnimation]),
             builder: (context, child) {
-              return _ScoreGauge(
-                score: _scoreAnimation.value,
-                size: 100,
+              return Container(
+                decoration: _glowController.isAnimating
+                    ? BoxDecoration(
+                        shape: BoxShape.circle,
+                        boxShadow: [
+                          BoxShadow(
+                            color: _getScoreColor(widget.result.overallScore)
+                                .withValues(alpha: 0.3 * _glowAnimation.value),
+                            blurRadius: 20 * _glowAnimation.value,
+                            spreadRadius: 4 * _glowAnimation.value,
+                          ),
+                        ],
+                      )
+                    : null,
+                child: _ScoreGauge(
+                  score: _scoreAnimation.value,
+                  size: 100,
+                ),
               );
             },
           ),

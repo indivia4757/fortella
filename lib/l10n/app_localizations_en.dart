@@ -1889,4 +1889,243 @@ class AppLocalizationsEn extends AppLocalizations {
   String creditUsed(int remaining) {
     return '1 credit used ($remaining remaining)';
   }
+
+  @override
+  String get signInTitle => 'Welcome to Fortella';
+
+  @override
+  String get signInSubtitle => 'Sign in to sync your credits across devices';
+
+  @override
+  String get signInWithApple => 'Sign in with Apple';
+
+  @override
+  String get signInWithGoogle => 'Sign in with Google';
+
+  @override
+  String get continueWithoutAccount => 'Continue without account';
+
+  @override
+  String get accountSettings => 'Account';
+
+  @override
+  String get signOut => 'Sign Out';
+
+  @override
+  String get signOutConfirm =>
+      'Are you sure you want to sign out? You will switch to an anonymous account.';
+
+  @override
+  String get deleteAccount => 'Delete Account';
+
+  @override
+  String get deleteAccountConfirm =>
+      'Are you sure you want to delete your account? All cloud data will be permanently deleted.';
+
+  @override
+  String get privacyPolicy => 'Privacy Policy';
+
+  @override
+  String get privacyPolicyContent =>
+      'Privacy Policy\n\n1. Data Collected\nSocial login identifier (ID)\n\n2. Purpose\nUser identification and credit management\n\n3. Retention Period\nDeleted immediately upon account deletion\n\n4. Third-Party Sharing\nNone\n\n5. Contact\ncontact@fortella.app';
+
+  @override
+  String get accountLinked => 'Account linked successfully';
+
+  @override
+  String get linkAccount => 'Link Account';
+
+  @override
+  String get streakTitle => 'Daily Streak';
+
+  @override
+  String streakDays(int count) {
+    return '$count-day streak';
+  }
+
+  @override
+  String get streakReward => 'Check in 3 days in a row for a free credit';
+
+  @override
+  String get streakCongrats => 'Reward!';
+
+  @override
+  String get streakRewardReceived =>
+      'You earned 1 free credit for your streak!';
+
+  @override
+  String get dailyCheckIn => 'Checked in today!';
+
+  @override
+  String get greetingMorning => 'Good morning';
+
+  @override
+  String get greetingAfternoon => 'Good afternoon';
+
+  @override
+  String get greetingEvening => 'Good evening';
+
+  @override
+  String get dailyMotivation1 => 'May good fortune be with you today';
+
+  @override
+  String get dailyMotivation2 => 'New possibilities await you';
+
+  @override
+  String get dailyMotivation3 => 'Trust your intuition today';
+
+  @override
+  String get dailyMotivation4 => 'Small changes bring great luck';
+
+  @override
+  String get dailyMotivation5 => 'A special connection may find you today';
+
+  @override
+  String get dailyMotivation6 => 'Listen to your inner voice';
+
+  @override
+  String get dailyMotivation7 => 'Fill your day with positive energy';
+
+  @override
+  String get emptyStateFirstFortune => 'Get your first reading';
+
+  @override
+  String get sharePromptTitle => 'Share your result with friends';
+
+  @override
+  String get shareAsImage => 'Share as image';
+
+  @override
+  String get shareAsText => 'Share as text';
+
+  @override
+  String get onboardingAhaTitle => 'Your Zodiac Fortune';
+
+  @override
+  String get onboardingAhaDesc =>
+      'Select your birthday to get an instant mini reading';
+
+  @override
+  String get onboardingAhaMore =>
+      'Complete your profile for a deeper analysis ✨';
+
+  @override
+  String get zodiacAries => 'Aries';
+
+  @override
+  String get zodiacTaurus => 'Taurus';
+
+  @override
+  String get zodiacGemini => 'Gemini';
+
+  @override
+  String get zodiacCancer => 'Cancer';
+
+  @override
+  String get zodiacLeo => 'Leo';
+
+  @override
+  String get zodiacVirgo => 'Virgo';
+
+  @override
+  String get zodiacLibra => 'Libra';
+
+  @override
+  String get zodiacScorpio => 'Scorpio';
+
+  @override
+  String get zodiacSagittarius => 'Sagittarius';
+
+  @override
+  String get zodiacCapricorn => 'Capricorn';
+
+  @override
+  String get zodiacAquarius => 'Aquarius';
+
+  @override
+  String get zodiacPisces => 'Pisces';
+
+  @override
+  String get zodiacFortuneAries =>
+      'You\'re full of passion and courage! Strong energy for new beginnings surrounds you.';
+
+  @override
+  String get zodiacFortuneTaurus =>
+      'You seek stability and abundance! Steady efforts will bear great fruit.';
+
+  @override
+  String get zodiacFortuneGemini =>
+      'Your wit and communication skills shine! Diverse connections bring you luck.';
+
+  @override
+  String get zodiacFortuneCancer =>
+      'Your warm heart and intuition are strong! Loved ones are the key to your fortune.';
+
+  @override
+  String get zodiacFortuneLeo =>
+      'Charisma and confidence overflow in you! Opportunities for leadership await.';
+
+  @override
+  String get zodiacFortuneVirgo =>
+      'Detailed and analytical, your pursuit of excellence leads to special opportunities.';
+
+  @override
+  String get zodiacFortuneLibra =>
+      'You love harmony and beauty! Balanced choices bring great fortune.';
+
+  @override
+  String get zodiacFortuneScorpio =>
+      'Deep insight and focus define you! Trust your intuition for a major turning point.';
+
+  @override
+  String get zodiacFortuneSagittarius =>
+      'You love freedom and adventure! New experiences will enrich your life.';
+
+  @override
+  String get zodiacFortuneCapricorn =>
+      'An icon of responsibility and patience! Your quiet efforts will be greatly rewarded.';
+
+  @override
+  String get zodiacFortuneAquarius =>
+      'Original and progressive, your unique perspective creates special opportunities.';
+
+  @override
+  String get zodiacFortunePisces =>
+      'Rich in emotion and imagination! Your artistic sense opens doors to fortune.';
+
+  @override
+  String get czRat => 'Rat';
+
+  @override
+  String get czOx => 'Ox';
+
+  @override
+  String get czTiger => 'Tiger';
+
+  @override
+  String get czRabbit => 'Rabbit';
+
+  @override
+  String get czDragon => 'Dragon';
+
+  @override
+  String get czSnake => 'Snake';
+
+  @override
+  String get czHorse => 'Horse';
+
+  @override
+  String get czGoat => 'Goat';
+
+  @override
+  String get czMonkey => 'Monkey';
+
+  @override
+  String get czRooster => 'Rooster';
+
+  @override
+  String get czDog => 'Dog';
+
+  @override
+  String get czPig => 'Pig';
 }

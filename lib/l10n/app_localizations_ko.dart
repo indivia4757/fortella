@@ -1787,4 +1787,229 @@ class AppLocalizationsKo extends AppLocalizations {
   String creditUsed(int remaining) {
     return '크레딧 1개를 사용했습니다 (잔여: $remaining개)';
   }
+
+  @override
+  String get signInTitle => 'Fortella에 오신 것을 환영합니다';
+
+  @override
+  String get signInSubtitle => '로그인하면 기기 간 크레딧이 동기화됩니다';
+
+  @override
+  String get signInWithApple => 'Apple로 로그인';
+
+  @override
+  String get signInWithGoogle => 'Google로 로그인';
+
+  @override
+  String get continueWithoutAccount => '계정 없이 계속하기';
+
+  @override
+  String get accountSettings => '계정';
+
+  @override
+  String get signOut => '로그아웃';
+
+  @override
+  String get signOutConfirm => '로그아웃하시겠습니까? 익명 계정으로 전환됩니다.';
+
+  @override
+  String get deleteAccount => '계정 삭제';
+
+  @override
+  String get deleteAccountConfirm =>
+      '계정을 삭제하시겠습니까? 모든 클라우드 데이터가 즉시 삭제되며 되돌릴 수 없습니다.';
+
+  @override
+  String get privacyPolicy => '개인정보처리방침';
+
+  @override
+  String get privacyPolicyContent =>
+      '개인정보처리방침\n\n1. 수집 항목\n소셜 로그인 식별자(ID)\n\n2. 수집 목적\n서비스 이용자 식별 및 크레딧 관리\n\n3. 보유 기간\n회원 탈퇴 시 즉시 파기\n\n4. 제3자 제공\n없음\n\n5. 문의처\ncontact@fortella.app';
+
+  @override
+  String get accountLinked => '계정이 연결되었습니다';
+
+  @override
+  String get linkAccount => '계정 연결';
+
+  @override
+  String get streakTitle => '출석 스트릭';
+
+  @override
+  String streakDays(int count) {
+    return '$count일 연속 출석';
+  }
+
+  @override
+  String get streakReward => '3일 연속 출석하면 크레딧 1개를 받아요';
+
+  @override
+  String get streakCongrats => '보상 획득!';
+
+  @override
+  String get streakRewardReceived => '출석 보상으로 크레딧 1개를 받았어요!';
+
+  @override
+  String get dailyCheckIn => '오늘도 출석 완료!';
+
+  @override
+  String get greetingMorning => '좋은 아침이에요';
+
+  @override
+  String get greetingAfternoon => '좋은 오후예요';
+
+  @override
+  String get greetingEvening => '좋은 저녁이에요';
+
+  @override
+  String get dailyMotivation1 => '오늘 하루도 좋은 기운이 함께하길';
+
+  @override
+  String get dailyMotivation2 => '새로운 가능성이 열리는 하루입니다';
+
+  @override
+  String get dailyMotivation3 => '당신의 직감을 믿어보세요';
+
+  @override
+  String get dailyMotivation4 => '작은 변화가 큰 행운을 부릅니다';
+
+  @override
+  String get dailyMotivation5 => '오늘은 특별한 인연이 찾아올지도';
+
+  @override
+  String get dailyMotivation6 => '마음의 소리에 귀 기울여 보세요';
+
+  @override
+  String get dailyMotivation7 => '긍정적인 에너지로 가득한 하루 되세요';
+
+  @override
+  String get emptyStateFirstFortune => '첫 운세 보러 가기';
+
+  @override
+  String get sharePromptTitle => '친구에게 결과를 공유해보세요';
+
+  @override
+  String get shareAsImage => '이미지로 공유';
+
+  @override
+  String get shareAsText => '텍스트로 공유';
+
+  @override
+  String get onboardingAhaTitle => '당신의 별자리 운세';
+
+  @override
+  String get onboardingAhaDesc => '생년월일을 선택하면 미니 운세를 바로 확인할 수 있어요';
+
+  @override
+  String get onboardingAhaMore => '프로필을 완성하면 더 자세한 분석을 받을 수 있어요 ✨';
+
+  @override
+  String get zodiacAries => '양자리';
+
+  @override
+  String get zodiacTaurus => '황소자리';
+
+  @override
+  String get zodiacGemini => '쌍둥이자리';
+
+  @override
+  String get zodiacCancer => '게자리';
+
+  @override
+  String get zodiacLeo => '사자자리';
+
+  @override
+  String get zodiacVirgo => '처녀자리';
+
+  @override
+  String get zodiacLibra => '천칭자리';
+
+  @override
+  String get zodiacScorpio => '전갈자리';
+
+  @override
+  String get zodiacSagittarius => '사수자리';
+
+  @override
+  String get zodiacCapricorn => '염소자리';
+
+  @override
+  String get zodiacAquarius => '물병자리';
+
+  @override
+  String get zodiacPisces => '물고기자리';
+
+  @override
+  String get zodiacFortuneAries =>
+      '열정과 도전 정신이 넘치는 당신! 새로운 시작에 강한 에너지를 지니고 있어요.';
+
+  @override
+  String get zodiacFortuneTaurus => '안정과 풍요를 추구하는 당신! 꾸준한 노력이 큰 결실을 맺을 거예요.';
+
+  @override
+  String get zodiacFortuneGemini => '재치와 소통 능력이 빛나는 당신! 다양한 인연이 행운을 가져다줄 거예요.';
+
+  @override
+  String get zodiacFortuneCancer => '따뜻한 마음과 직감이 강한 당신! 가까운 사람들이 당신의 행운의 열쇠예요.';
+
+  @override
+  String get zodiacFortuneLeo => '카리스마와 자신감이 넘치는 당신! 리더십을 발휘할 기회가 찾아올 거예요.';
+
+  @override
+  String get zodiacFortuneVirgo => '섬세하고 분석적인 당신! 완벽을 향한 노력이 특별한 기회로 이어져요.';
+
+  @override
+  String get zodiacFortuneLibra => '조화와 아름다움을 사랑하는 당신! 균형 잡힌 선택이 행운을 부릅니다.';
+
+  @override
+  String get zodiacFortuneScorpio => '깊은 통찰력과 집중력의 소유자! 직감을 믿으면 큰 전환점이 올 거예요.';
+
+  @override
+  String get zodiacFortuneSagittarius =>
+      '자유와 모험을 사랑하는 당신! 새로운 경험이 인생을 풍요롭게 해줄 거예요.';
+
+  @override
+  String get zodiacFortuneCapricorn => '책임감과 인내의 아이콘! 묵묵한 노력이 곧 큰 보상으로 돌아와요.';
+
+  @override
+  String get zodiacFortuneAquarius => '독창적이고 진보적인 당신! 남다른 시각이 특별한 기회를 만들어요.';
+
+  @override
+  String get zodiacFortunePisces => '감성과 상상력이 풍부한 당신! 예술적 감각이 행운의 문을 열어줘요.';
+
+  @override
+  String get czRat => '쥐띠';
+
+  @override
+  String get czOx => '소띠';
+
+  @override
+  String get czTiger => '호랑이띠';
+
+  @override
+  String get czRabbit => '토끼띠';
+
+  @override
+  String get czDragon => '용띠';
+
+  @override
+  String get czSnake => '뱀띠';
+
+  @override
+  String get czHorse => '말띠';
+
+  @override
+  String get czGoat => '양띠';
+
+  @override
+  String get czMonkey => '원숭이띠';
+
+  @override
+  String get czRooster => '닭띠';
+
+  @override
+  String get czDog => '개띠';
+
+  @override
+  String get czPig => '돼지띠';
 }

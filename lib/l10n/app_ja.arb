@@ -580,5 +580,91 @@
     "placeholders": {
       "remaining": {"type": "int"}
     }
-  }
+  },
+  "signInTitle": "Fortellaへようこそ",
+  "signInSubtitle": "ログインするとデバイス間でクレジットが同期されます",
+  "signInWithApple": "Appleでサインイン",
+  "signInWithGoogle": "Googleでサインイン",
+  "continueWithoutAccount": "アカウントなしで続ける",
+  "accountSettings": "アカウント",
+  "signOut": "ログアウト",
+  "signOutConfirm": "ログアウトしますか？匿名アカウントに切り替わります。",
+  "deleteAccount": "アカウント削除",
+  "deleteAccountConfirm": "アカウントを削除しますか？すべてのクラウドデータが即座に削除され、元に戻すことはできません。",
+  "privacyPolicy": "プライバシーポリシー",
+  "privacyPolicyContent": "プライバシーポリシー\n\n1. 収集項目\nソーシャルログイン識別子（ID）\n\n2. 収集目的\nユーザー識別とクレジット管理\n\n3. 保有期間\nアカウント削除時に即座に破棄\n\n4. 第三者提供\nなし\n\n5. お問い合わせ\ncontact@fortella.app",
+  "accountLinked": "アカウントが連携されました",
+  "linkAccount": "アカウント連携",
+
+  "streakTitle": "連続ログイン",
+  "streakDays": "{count}日連続",
+  "@streakDays": {
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
+  "streakReward": "3日連続ログインでクレジット1つプレゼント",
+  "streakCongrats": "報酬獲得！",
+  "streakRewardReceived": "ログインボーナスでクレジット1つを獲得しました！",
+  "dailyCheckIn": "今日もログイン完了！",
+
+  "greetingMorning": "おはようございます",
+  "greetingAfternoon": "こんにちは",
+  "greetingEvening": "こんばんは",
+  "dailyMotivation1": "今日も良い運気が一緒にありますように",
+  "dailyMotivation2": "新しい可能性が開く一日です",
+  "dailyMotivation3": "今日は直感を信じてみてください",
+  "dailyMotivation4": "小さな変化が大きな幸運を呼びます",
+  "dailyMotivation5": "今日は特別な出会いがあるかも",
+  "dailyMotivation6": "心の声に耳を傾けてみてください",
+  "dailyMotivation7": "ポジティブなエネルギーで満たされた一日を",
+
+  "emptyStateFirstFortune": "初めての占いを見に行く",
+
+  "sharePromptTitle": "友達に結果をシェアしよう",
+  "shareAsImage": "画像でシェア",
+  "shareAsText": "テキストでシェア",
+
+  "onboardingAhaTitle": "あなたの星座占い",
+  "onboardingAhaDesc": "生年月日を選ぶとミニ占いがすぐ見られます",
+  "onboardingAhaMore": "プロフィールを完成させるとより詳しい分析が受けられます ✨",
+
+  "zodiacAries": "おひつじ座",
+  "zodiacTaurus": "おうし座",
+  "zodiacGemini": "ふたご座",
+  "zodiacCancer": "かに座",
+  "zodiacLeo": "しし座",
+  "zodiacVirgo": "おとめ座",
+  "zodiacLibra": "てんびん座",
+  "zodiacScorpio": "さそり座",
+  "zodiacSagittarius": "いて座",
+  "zodiacCapricorn": "やぎ座",
+  "zodiacAquarius": "みずがめ座",
+  "zodiacPisces": "うお座",
+
+  "zodiacFortuneAries": "情熱とチャレンジ精神に溢れるあなた！新しい始まりに強いエネルギーを持っています。",
+  "zodiacFortuneTaurus": "安定と豊かさを追求するあなた！着実な努力が大きな実りをもたらします。",
+  "zodiacFortuneGemini": "機知とコミュニケーション力が光るあなた！多様な縁が幸運を運んできます。",
+  "zodiacFortuneCancer": "温かい心と直感が強いあなた！身近な人があなたの幸運の鍵です。",
+  "zodiacFortuneLeo": "カリスマと自信に満ちたあなた！リーダーシップを発揮するチャンスが訪れます。",
+  "zodiacFortuneVirgo": "繊細で分析的なあなた！完璧を目指す努力が特別な機会につながります。",
+  "zodiacFortuneLibra": "調和と美を愛するあなた！バランスの取れた選択が幸運を呼びます。",
+  "zodiacFortuneScorpio": "深い洞察力と集中力の持ち主！直感を信じれば大きな転換点が訪れます。",
+  "zodiacFortuneSagittarius": "自由と冒険を愛するあなた！新しい経験が人生を豊かにしてくれます。",
+  "zodiacFortuneCapricorn": "責任感と忍耐のアイコン！黙々とした努力がすぐに大きな報酬として返ってきます。",
+  "zodiacFortuneAquarius": "独創的で進歩的なあなた！ユニークな視点が特別な機会を生み出します。",
+  "zodiacFortunePisces": "感性と想像力が豊かなあなた！芸術的センスが幸運の扉を開きます。",
+
+  "czRat": "子（ねずみ）",
+  "czOx": "丑（うし）",
+  "czTiger": "寅（とら）",
+  "czRabbit": "卯（うさぎ）",
+  "czDragon": "辰（たつ）",
+  "czSnake": "巳（へび）",
+  "czHorse": "午（うま）",
+  "czGoat": "未（ひつじ）",
+  "czMonkey": "申（さる）",
+  "czRooster": "酉（とり）",
+  "czDog": "戌（いぬ）",
+  "czPig": "亥（いのしし）"
 }

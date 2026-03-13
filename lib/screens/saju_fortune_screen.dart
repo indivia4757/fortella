@@ -11,6 +11,7 @@ import '../config/app_colors.dart';
 import '../config/app_theme.dart';
 import '../l10n/app_localizations.dart';
 import '../widgets/common_states.dart';
+import '../widgets/skeleton_loader.dart';
 import '../widgets/credit_purchase_sheet.dart';
 import '../models/fortune_result.dart';
 import '../widgets/fortune_result_view.dart';
@@ -348,7 +349,7 @@ class _SajuFortuneScreenState extends State<SajuFortuneScreen> {
                 ] else
                   _buildNoProfileCard(),
                 const SizedBox(height: 20),
-                if (_isLoading) _buildLoadingWidget(localizations),
+                if (_isLoading) const SkeletonResultView(),
                 if (_fortuneResult != null) _buildFortuneResult(),
               ],
             ),
@@ -637,11 +638,6 @@ class _SajuFortuneScreenState extends State<SajuFortuneScreen> {
       ),
     );
   }
-
-  Widget _buildLoadingWidget(AppLocalizations localizations) {
-    return AppLoadingWidget(message: localizations.analyzingSaju);
-  }
-
   Widget _buildFortuneResult() {
     return Column(
       children: [

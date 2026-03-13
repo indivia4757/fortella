@@ -8,11 +8,21 @@ import '../services/report_history_service.dart';
 import '../services/language_service.dart';
 import '../services/user_profile_service.dart';
 import '../utils/page_transitions.dart';
+import '../widgets/empty_state.dart';
+import '../widgets/report_filter_chips.dart';
 import 'profile_screen.dart';
 import 'report_detail_screen.dart';
+import 'today_fortune_screen.dart';
 
-class MyReportsScreen extends StatelessWidget {
+class MyReportsScreen extends StatefulWidget {
   const MyReportsScreen({super.key});
+
+  @override
+  State<MyReportsScreen> createState() => _MyReportsScreenState();
+}
+
+class _MyReportsScreenState extends State<MyReportsScreen> {
+  ReportType? _selectedFilter;
 
   @override
   Widget build(BuildContext context) {
@@ -60,6 +70,28 @@ class MyReportsScreen extends StatelessWidget {
                   child: _ProfileCard(),
                 ),
               ),
+              // 통계 카드
+              SliverToBoxAdapter(
+                child: Padding(
+                  padding: EdgeInsets.symmetric(
+                    horizontal: AppResponsive.horizontalPadding(context),
+                  ),
+                  child: _buildStatsCard(context),
+                ),
+              ),
+              // 필터 칩
+              SliverToBoxAdapter(
+                child: Padding(
+                  padding: EdgeInsets.fromLTRB(
+                    AppResponsive.horizontalPadding(context), 12,
+                    0, 8,
+                  ),
+                  child: ReportFilterChips(
+                    selectedType: _selectedFilter,
+                    onSelected: (type) => setState(() => _selectedFilter = type),
+                  ),
+                ),
+              ),
               SliverToBoxAdapter(
                 child: Padding(
                   padding: EdgeInsets.fromLTRB(
@@ -77,11 +109,81 @@ class MyReportsScreen extends StatelessWidget {
                   ),
                 ),
               ),
-              _ReportList(),
+              _ReportList(filterType: _selectedFilter),
             ],
           ),
         ),
       ),
+    );
+  }
+
+  Widget _buildStatsCard(BuildContext context) {
+    final reportHistory = context.watch<ReportHistoryService>();
+    final reports = reportHistory.reports;
+    if (reports.isEmpty) return const SizedBox.shrink();
+
+    final totalCount = reports.length;
+    final avgScore = reports
+            .where((r) => r.result.overallScore > 0)
+            .fold<int>(0, (sum, r) => sum + r.result.overallScore) /
+        reports.where((r) => r.result.overallScore > 0).length.clamp(1, 99999);
+
+    // 가장 많이 한 유형
+    final typeCounts = <ReportType, int>{};
+    for (final r in reports) {
+      typeCounts[r.type] = (typeCounts[r.type] ?? 0) + 1;
+    }
+    final topType = typeCounts.entries.reduce((a, b) => a.value >= b.value ? a : b).key;
+
+    return Container(
+      padding: const EdgeInsets.all(14),
+      margin: const EdgeInsets.only(bottom: 8),
+      decoration: BoxDecoration(
+        color: AppColors.cardBackground,
+        borderRadius: AppRadius.lgAll,
+        border: Border.all(color: AppColors.cardBorder),
+      ),
+      child: Row(
+        children: [
+          _buildStatItem('$totalCount', '총 횟수'),
+          _buildStatDivider(),
+          _buildStatItem(topType.displayIcon, '최다'),
+          _buildStatDivider(),
+          _buildStatItem('${avgScore.round()}', '평균 점수'),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildStatItem(String value, String label) {
+    return Expanded(
+      child: Column(
+        children: [
+          Text(
+            value,
+            style: const TextStyle(
+              color: AppColors.textPrimary,
+              fontSize: 20,
+              fontWeight: FontWeight.bold,
+            ),
+          ),
+          const SizedBox(height: 2),
+          Text(
+            label,
+            style: AppTypography.caption.copyWith(
+              color: AppColors.textTertiary,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildStatDivider() {
+    return Container(
+      width: 1,
+      height: 30,
+      color: AppColors.divider,
     );
   }
 
@@ -197,44 +299,30 @@ class _ProfileCard extends StatelessWidget {
 }
 
 class _ReportList extends StatelessWidget {
+  final ReportType? filterType;
+
+  const _ReportList({this.filterType});
+
   @override
   Widget build(BuildContext context) {
     final reportHistory = context.watch<ReportHistoryService>();
-    final reports = reportHistory.reports;
+    final allReports = reportHistory.reports;
+    final reports = filterType == null
+        ? allReports
+        : allReports.where((r) => r.type == filterType).toList();
     final l10n = AppLocalizations.of(context)!;
 
     if (reports.isEmpty) {
       return SliverFillRemaining(
         hasScrollBody: false,
-        child: Center(
-          child: Padding(
-            padding: const EdgeInsets.all(40),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Icon(
-                  Icons.article_outlined,
-                  size: 64,
-                  color: AppColors.textTertiary.withValues(alpha: 0.5),
-                ),
-                const SizedBox(height: 16),
-                Text(
-                  l10n.myReportsEmpty,
-                  style: AppTypography.bodyLarge.copyWith(
-                    color: AppColors.textSecondary,
-                  ),
-                  textAlign: TextAlign.center,
-                ),
-                const SizedBox(height: 8),
-                Text(
-                  l10n.myReportsEmptyHint,
-                  style: AppTypography.bodySmall.copyWith(
-                    color: AppColors.textTertiary,
-                  ),
-                  textAlign: TextAlign.center,
-                ),
-              ],
-            ),
+        child: AppEmptyState(
+          icon: Icons.auto_awesome,
+          title: l10n.myReportsEmpty,
+          subtitle: l10n.myReportsEmptyHint,
+          actionLabel: l10n.emptyStateFirstFortune,
+          onAction: () => Navigator.push(
+            context,
+            SlideUpRoute(page: const TodayFortuneScreen()),
           ),
         ),
       );

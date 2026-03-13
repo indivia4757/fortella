@@ -1886,4 +1886,245 @@ class AppLocalizationsVi extends AppLocalizations {
   String creditUsed(int remaining) {
     return 'Đã dùng 1 tín dụng (còn lại: $remaining)';
   }
+
+  @override
+  String get signInTitle => 'Chào mừng đến Fortella';
+
+  @override
+  String get signInSubtitle =>
+      'Đăng nhập để đồng bộ tín dụng giữa các thiết bị';
+
+  @override
+  String get signInWithApple => 'Đăng nhập bằng Apple';
+
+  @override
+  String get signInWithGoogle => 'Đăng nhập bằng Google';
+
+  @override
+  String get continueWithoutAccount => 'Tiếp tục không cần tài khoản';
+
+  @override
+  String get accountSettings => 'Tài khoản';
+
+  @override
+  String get signOut => 'Đăng xuất';
+
+  @override
+  String get signOutConfirm =>
+      'Bạn có chắc muốn đăng xuất? Sẽ chuyển sang tài khoản ẩn danh.';
+
+  @override
+  String get deleteAccount => 'Xóa tài khoản';
+
+  @override
+  String get deleteAccountConfirm =>
+      'Bạn có chắc muốn xóa tài khoản? Tất cả dữ liệu đám mây sẽ bị xóa vĩnh viễn.';
+
+  @override
+  String get privacyPolicy => 'Chính sách bảo mật';
+
+  @override
+  String get privacyPolicyContent =>
+      'Chính sách bảo mật\n\n1. Thông tin thu thập\nMã định danh đăng nhập mạng xã hội (ID)\n\n2. Mục đích\nXác định người dùng và quản lý tín dụng\n\n3. Thời gian lưu trữ\nXóa ngay khi xóa tài khoản\n\n4. Chia sẻ với bên thứ ba\nKhông\n\n5. Liên hệ\ncontact@fortella.app';
+
+  @override
+  String get accountLinked => 'Tài khoản đã được liên kết';
+
+  @override
+  String get linkAccount => 'Liên kết tài khoản';
+
+  @override
+  String get streakTitle => 'Chuỗi điểm danh';
+
+  @override
+  String streakDays(int count) {
+    return 'Điểm danh $count ngày liên tục';
+  }
+
+  @override
+  String get streakReward =>
+      'Điểm danh 3 ngày liên tục để nhận 1 tín dụng miễn phí';
+
+  @override
+  String get streakCongrats => 'Nhận thưởng!';
+
+  @override
+  String get streakRewardReceived =>
+      'Bạn đã nhận 1 tín dụng miễn phí từ chuỗi điểm danh!';
+
+  @override
+  String get dailyCheckIn => 'Đã điểm danh hôm nay!';
+
+  @override
+  String get greetingMorning => 'Chào buổi sáng';
+
+  @override
+  String get greetingAfternoon => 'Chào buổi chiều';
+
+  @override
+  String get greetingEvening => 'Chào buổi tối';
+
+  @override
+  String get dailyMotivation1 => 'Chúc may mắn đồng hành cùng bạn hôm nay';
+
+  @override
+  String get dailyMotivation2 => 'Những khả năng mới đang chờ đón bạn';
+
+  @override
+  String get dailyMotivation3 => 'Hãy tin vào trực giác của bạn hôm nay';
+
+  @override
+  String get dailyMotivation4 => 'Thay đổi nhỏ mang lại may mắn lớn';
+
+  @override
+  String get dailyMotivation5 => 'Hôm nay có thể có duyên đặc biệt tìm đến bạn';
+
+  @override
+  String get dailyMotivation6 => 'Hãy lắng nghe tiếng nói bên trong';
+
+  @override
+  String get dailyMotivation7 =>
+      'Hãy lấp đầy ngày của bạn bằng năng lượng tích cực';
+
+  @override
+  String get emptyStateFirstFortune => 'Xem vận mệnh đầu tiên';
+
+  @override
+  String get sharePromptTitle => 'Chia sẻ kết quả với bạn bè';
+
+  @override
+  String get shareAsImage => 'Chia sẻ hình ảnh';
+
+  @override
+  String get shareAsText => 'Chia sẻ văn bản';
+
+  @override
+  String get onboardingAhaTitle => 'Vận mệnh cung hoàng đạo';
+
+  @override
+  String get onboardingAhaDesc => 'Chọn ngày sinh để xem vận mệnh mini ngay';
+
+  @override
+  String get onboardingAhaMore =>
+      'Hoàn thiện hồ sơ để nhận phân tích chi tiết hơn ✨';
+
+  @override
+  String get zodiacAries => 'Bạch Dương';
+
+  @override
+  String get zodiacTaurus => 'Kim Ngưu';
+
+  @override
+  String get zodiacGemini => 'Song Tử';
+
+  @override
+  String get zodiacCancer => 'Cự Giải';
+
+  @override
+  String get zodiacLeo => 'Sư Tử';
+
+  @override
+  String get zodiacVirgo => 'Xử Nữ';
+
+  @override
+  String get zodiacLibra => 'Thiên Bình';
+
+  @override
+  String get zodiacScorpio => 'Thiên Yết';
+
+  @override
+  String get zodiacSagittarius => 'Nhân Mã';
+
+  @override
+  String get zodiacCapricorn => 'Ma Kết';
+
+  @override
+  String get zodiacAquarius => 'Bảo Bình';
+
+  @override
+  String get zodiacPisces => 'Song Ngư';
+
+  @override
+  String get zodiacFortuneAries =>
+      'Bạn tràn đầy đam mê và dũng cảm! Năng lượng mạnh mẽ cho những khởi đầu mới.';
+
+  @override
+  String get zodiacFortuneTaurus =>
+      'Bạn theo đuổi sự ổn định và thịnh vượng! Nỗ lực bền bỉ sẽ mang lại quả ngọt.';
+
+  @override
+  String get zodiacFortuneGemini =>
+      'Trí thông minh và khả năng giao tiếp tỏa sáng! Các mối quan hệ đa dạng mang đến may mắn.';
+
+  @override
+  String get zodiacFortuneCancer =>
+      'Trái tim ấm áp và trực giác mạnh mẽ! Người thân là chìa khóa vận may của bạn.';
+
+  @override
+  String get zodiacFortuneLeo =>
+      'Đầy sức hút và tự tin! Cơ hội thể hiện khả năng lãnh đạo đang chờ đợi.';
+
+  @override
+  String get zodiacFortuneVirgo =>
+      'Tinh tế và giỏi phân tích! Sự cầu toàn dẫn đến những cơ hội đặc biệt.';
+
+  @override
+  String get zodiacFortuneLibra =>
+      'Yêu sự hài hòa và cái đẹp! Những lựa chọn cân bằng mang lại may mắn.';
+
+  @override
+  String get zodiacFortuneScorpio =>
+      'Sở hữu sự sâu sắc và tập trung! Tin vào trực giác để đón bước ngoặt lớn.';
+
+  @override
+  String get zodiacFortuneSagittarius =>
+      'Yêu tự do và phiêu lưu! Trải nghiệm mới sẽ làm phong phú cuộc sống.';
+
+  @override
+  String get zodiacFortuneCapricorn =>
+      'Biểu tượng của trách nhiệm và kiên nhẫn! Nỗ lực thầm lặng sắp được đền đáp xứng đáng.';
+
+  @override
+  String get zodiacFortuneAquarius =>
+      'Sáng tạo và tiến bộ! Góc nhìn độc đáo tạo ra cơ hội đặc biệt.';
+
+  @override
+  String get zodiacFortunePisces =>
+      'Giàu cảm xúc và trí tưởng tượng! Khiếu thẩm mỹ mở cánh cửa may mắn.';
+
+  @override
+  String get czRat => 'Tý (Chuột)';
+
+  @override
+  String get czOx => 'Sửu (Trâu)';
+
+  @override
+  String get czTiger => 'Dần (Hổ)';
+
+  @override
+  String get czRabbit => 'Mão (Mèo)';
+
+  @override
+  String get czDragon => 'Thìn (Rồng)';
+
+  @override
+  String get czSnake => 'Tỵ (Rắn)';
+
+  @override
+  String get czHorse => 'Ngọ (Ngựa)';
+
+  @override
+  String get czGoat => 'Mùi (Dê)';
+
+  @override
+  String get czMonkey => 'Thân (Khỉ)';
+
+  @override
+  String get czRooster => 'Dậu (Gà)';
+
+  @override
+  String get czDog => 'Tuất (Chó)';
+
+  @override
+  String get czPig => 'Hợi (Lợn)';
 }

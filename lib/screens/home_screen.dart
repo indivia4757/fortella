@@ -9,6 +9,10 @@ import '../services/credit_service.dart';
 import '../services/language_service.dart';
 import '../services/report_history_service.dart';
 import '../services/user_profile_service.dart';
+import '../services/streak_service.dart';
+import '../widgets/streak_badge.dart';
+import '../widgets/empty_state.dart';
+import '../widgets/star_particle_background.dart';
 import 'hand_insight_screen.dart';
 import 'face_reading_screen.dart';
 import 'couple_compatibility_screen.dart';
@@ -34,6 +38,7 @@ class _HomeScreenState extends State<HomeScreen> {
   void initState() {
     super.initState();
     _checkProfile();
+    _handleDailyLogin();
   }
 
   void _checkProfile() {
@@ -41,6 +46,46 @@ class _HomeScreenState extends State<HomeScreen> {
     setState(() {
       _hasProfile = profile != null && profile.hasCompleteProfile;
     });
+  }
+
+  Future<void> _handleDailyLogin() async {
+    if (!mounted) return;
+    final streakService = context.read<StreakService>();
+    final earnedReward = await streakService.checkDailyLogin();
+    if (earnedReward && mounted) {
+      final creditService = context.read<CreditService>();
+      await streakService.claimReward(creditService);
+      if (mounted) {
+        final l10n = AppLocalizations.of(context)!;
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text(l10n.streakRewardReceived)),
+        );
+      }
+    }
+  }
+
+  /// 시간대별 인사말
+  String _getTimeBasedGreeting(AppLocalizations l10n) {
+    final hour = DateTime.now().hour;
+    if (hour < 12) return l10n.greetingMorning;
+    if (hour < 18) return l10n.greetingAfternoon;
+    return l10n.greetingEvening;
+  }
+
+  /// 날짜 기반 일일 동기부여 메시지 (7개 로테이션)
+  String _getDailyMotivation(AppLocalizations l10n) {
+    final dayOfYear = DateTime.now().difference(DateTime(DateTime.now().year)).inDays;
+    final index = dayOfYear % 7;
+    final messages = [
+      l10n.dailyMotivation1,
+      l10n.dailyMotivation2,
+      l10n.dailyMotivation3,
+      l10n.dailyMotivation4,
+      l10n.dailyMotivation5,
+      l10n.dailyMotivation6,
+      l10n.dailyMotivation7,
+    ];
+    return messages[index];
   }
 
   @override
@@ -57,7 +102,9 @@ class _HomeScreenState extends State<HomeScreen> {
             colors: AppColors.backgroundGradient,
           ),
         ),
-        child: SafeArea(
+        child: StarParticleBackground(
+          starCount: 30,
+          child: SafeArea(
           child: RefreshIndicator(
             onRefresh: () async => _checkProfile(),
             child: SingleChildScrollView(
@@ -71,7 +118,9 @@ class _HomeScreenState extends State<HomeScreen> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     _buildHeader(l10n),
-                    const SizedBox(height: 18),
+                    const SizedBox(height: 12),
+                    _buildStreakCard(l10n),
+                    const SizedBox(height: 12),
                     if (!_hasProfile)
                       _buildProfileBanner(l10n)
                     else
@@ -94,6 +143,7 @@ class _HomeScreenState extends State<HomeScreen> {
             ),
           ),
         ),
+        ),
       ),
     );
   }
@@ -106,14 +156,14 @@ class _HomeScreenState extends State<HomeScreen> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                l10n.homeGreetingTitle,
+                _getTimeBasedGreeting(l10n),
                 style: AppTypography.headingLarge.copyWith(
                   color: AppColors.textPrimary,
                 ),
               ),
               const SizedBox(height: AppSpacing.xs),
               Text(
-                l10n.homeGreetingSubtitle,
+                _getDailyMotivation(l10n),
                 style: AppTypography.bodySmall.copyWith(
                   color: AppColors.textSecondary,
                 ),
@@ -121,10 +171,29 @@ class _HomeScreenState extends State<HomeScreen> {
             ],
           ),
         ),
+        Consumer<StreakService>(
+          builder: (context, streakService, _) =>
+              StreakBadge(streakService: streakService),
+        ),
+        const SizedBox(width: 4),
         _buildCreditBadge(),
         const SizedBox(width: 4),
         _buildLanguageSelector(),
       ],
+    );
+  }
+
+  Widget _buildStreakCard(AppLocalizations l10n) {
+    return Consumer<StreakService>(
+      builder: (context, streakService, _) {
+        if (streakService.currentStreak == 0) return const SizedBox.shrink();
+        return StreakProgressCard(
+          streakService: streakService,
+          title: l10n.streakTitle,
+          rewardText: l10n.streakReward,
+          congratsText: l10n.streakCongrats,
+        );
+      },
     );
   }
 
@@ -717,7 +786,26 @@ class _HomeScreenState extends State<HomeScreen> {
     return Consumer<ReportHistoryService>(
       builder: (context, reportHistory, child) {
         final recent = reportHistory.getRecent(3);
-        if (recent.isEmpty) return const SizedBox.shrink();
+
+        if (recent.isEmpty) {
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              _buildSectionTitle(l10n.myReportsRecent),
+              const SizedBox(height: 12),
+              AppEmptyState(
+                icon: Icons.auto_awesome,
+                title: l10n.myReportsEmpty,
+                subtitle: l10n.myReportsEmptyHint,
+                actionLabel: l10n.emptyStateFirstFortune,
+                onAction: () => Navigator.push(
+                  context,
+                  SlideUpRoute(page: const TodayFortuneScreen()),
+                ),
+              ),
+            ],
+          );
+        }
 
         return Column(
           crossAxisAlignment: CrossAxisAlignment.start,

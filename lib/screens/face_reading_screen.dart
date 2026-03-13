@@ -16,7 +16,7 @@ import '../l10n/app_localizations.dart';
 import '../models/fortune_result.dart';
 import '../models/report_history.dart';
 import '../widgets/fortune_result_view.dart';
-import '../widgets/common_states.dart';
+import '../widgets/skeleton_loader.dart';
 import '../widgets/credit_purchase_sheet.dart';
 import 'package:image_picker/image_picker.dart';
 
@@ -158,10 +158,7 @@ class _FaceReadingScreenState extends State<FaceReadingScreen> {
             child: Column(
               children: [
                 if (_isLoading)
-                  AppLoadingWidget(
-                    message: l10n.analyzingFaceReading,
-                    subMessage: 'AI Face Reading...',
-                  )
+                  const SkeletonResultView()
                 else if (_result != null) ...[
                   FortuneResultView(
                     result: _result!,

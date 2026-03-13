@@ -580,5 +580,91 @@
     "placeholders": {
       "remaining": {"type": "int"}
     }
-  }
+  },
+  "signInTitle": "Welcome to Fortella",
+  "signInSubtitle": "Sign in to sync your credits across devices",
+  "signInWithApple": "Sign in with Apple",
+  "signInWithGoogle": "Sign in with Google",
+  "continueWithoutAccount": "Continue without account",
+  "accountSettings": "Account",
+  "signOut": "Sign Out",
+  "signOutConfirm": "Are you sure you want to sign out? You will switch to an anonymous account.",
+  "deleteAccount": "Delete Account",
+  "deleteAccountConfirm": "Are you sure you want to delete your account? All cloud data will be permanently deleted.",
+  "privacyPolicy": "Privacy Policy",
+  "privacyPolicyContent": "Privacy Policy\n\n1. Data Collected\nSocial login identifier (ID)\n\n2. Purpose\nUser identification and credit management\n\n3. Retention Period\nDeleted immediately upon account deletion\n\n4. Third-Party Sharing\nNone\n\n5. Contact\ncontact@fortella.app",
+  "accountLinked": "Account linked successfully",
+  "linkAccount": "Link Account",
+
+  "streakTitle": "Daily Streak",
+  "streakDays": "{count}-day streak",
+  "@streakDays": {
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
+  "streakReward": "Check in 3 days in a row for a free credit",
+  "streakCongrats": "Reward!",
+  "streakRewardReceived": "You earned 1 free credit for your streak!",
+  "dailyCheckIn": "Checked in today!",
+
+  "greetingMorning": "Good morning",
+  "greetingAfternoon": "Good afternoon",
+  "greetingEvening": "Good evening",
+  "dailyMotivation1": "May good fortune be with you today",
+  "dailyMotivation2": "New possibilities await you",
+  "dailyMotivation3": "Trust your intuition today",
+  "dailyMotivation4": "Small changes bring great luck",
+  "dailyMotivation5": "A special connection may find you today",
+  "dailyMotivation6": "Listen to your inner voice",
+  "dailyMotivation7": "Fill your day with positive energy",
+
+  "emptyStateFirstFortune": "Get your first reading",
+
+  "sharePromptTitle": "Share your result with friends",
+  "shareAsImage": "Share as image",
+  "shareAsText": "Share as text",
+
+  "onboardingAhaTitle": "Your Zodiac Fortune",
+  "onboardingAhaDesc": "Select your birthday to get an instant mini reading",
+  "onboardingAhaMore": "Complete your profile for a deeper analysis ✨",
+
+  "zodiacAries": "Aries",
+  "zodiacTaurus": "Taurus",
+  "zodiacGemini": "Gemini",
+  "zodiacCancer": "Cancer",
+  "zodiacLeo": "Leo",
+  "zodiacVirgo": "Virgo",
+  "zodiacLibra": "Libra",
+  "zodiacScorpio": "Scorpio",
+  "zodiacSagittarius": "Sagittarius",
+  "zodiacCapricorn": "Capricorn",
+  "zodiacAquarius": "Aquarius",
+  "zodiacPisces": "Pisces",
+
+  "zodiacFortuneAries": "You're full of passion and courage! Strong energy for new beginnings surrounds you.",
+  "zodiacFortuneTaurus": "You seek stability and abundance! Steady efforts will bear great fruit.",
+  "zodiacFortuneGemini": "Your wit and communication skills shine! Diverse connections bring you luck.",
+  "zodiacFortuneCancer": "Your warm heart and intuition are strong! Loved ones are the key to your fortune.",
+  "zodiacFortuneLeo": "Charisma and confidence overflow in you! Opportunities for leadership await.",
+  "zodiacFortuneVirgo": "Detailed and analytical, your pursuit of excellence leads to special opportunities.",
+  "zodiacFortuneLibra": "You love harmony and beauty! Balanced choices bring great fortune.",
+  "zodiacFortuneScorpio": "Deep insight and focus define you! Trust your intuition for a major turning point.",
+  "zodiacFortuneSagittarius": "You love freedom and adventure! New experiences will enrich your life.",
+  "zodiacFortuneCapricorn": "An icon of responsibility and patience! Your quiet efforts will be greatly rewarded.",
+  "zodiacFortuneAquarius": "Original and progressive, your unique perspective creates special opportunities.",
+  "zodiacFortunePisces": "Rich in emotion and imagination! Your artistic sense opens doors to fortune.",
+
+  "czRat": "Rat",
+  "czOx": "Ox",
+  "czTiger": "Tiger",
+  "czRabbit": "Rabbit",
+  "czDragon": "Dragon",
+  "czSnake": "Snake",
+  "czHorse": "Horse",
+  "czGoat": "Goat",
+  "czMonkey": "Monkey",
+  "czRooster": "Rooster",
+  "czDog": "Dog",
+  "czPig": "Pig"
 }

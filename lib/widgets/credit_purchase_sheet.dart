@@ -150,6 +150,7 @@ class _CreditPurchaseSheetState extends State<_CreditPurchaseSheet> {
                 price: creditService.getPrice(CreditService.productFiveCredits),
                 credits: 5,
                 productId: CreditService.productFiveCredits,
+                perUnitPrice: '\$0.40/credit',
               ),
               const SizedBox(height: 10),
               _buildPurchaseOption(
@@ -158,8 +159,9 @@ class _CreditPurchaseSheetState extends State<_CreditPurchaseSheet> {
                 credits: 15,
                 productId: CreditService.productFifteenCredits,
                 badge: '33% OFF',
+                perUnitPrice: '\$0.27/credit',
               ),
-              const SizedBox(height: 10),
+              const SizedBox(height: 14),
               _buildPurchaseOption(
                 label: l10n.creditPack30,
                 price: creditService.getPrice(CreditService.productThirtyCredits),
@@ -167,6 +169,7 @@ class _CreditPurchaseSheetState extends State<_CreditPurchaseSheet> {
                 productId: CreditService.productThirtyCredits,
                 badge: '42% OFF',
                 isPopular: true,
+                perUnitPrice: '\$0.23/credit',
               ),
               const SizedBox(height: 16),
 
@@ -186,83 +189,117 @@ class _CreditPurchaseSheetState extends State<_CreditPurchaseSheet> {
     required String productId,
     String? badge,
     bool isPopular = false,
+    String? perUnitPrice,
   }) {
-    return InkWell(
-      onTap: _isPurchasing ? null : () => _handlePurchase(productId),
-      borderRadius: AppRadius.mdAll,
-      child: Ink(
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-        decoration: BoxDecoration(
-          color: isPopular
-              ? AppColors.accent.withValues(alpha: 0.1)
-              : AppColors.cardBackground,
+    return Stack(
+      clipBehavior: Clip.none,
+      children: [
+        InkWell(
+          onTap: _isPurchasing ? null : () => _handlePurchase(productId),
           borderRadius: AppRadius.mdAll,
-          border: Border.all(
-            color: isPopular ? AppColors.accent : AppColors.cardBorder,
-            width: isPopular ? 2 : 1,
-          ),
-        ),
-        child: Row(
-          children: [
-            Container(
-              width: 40,
-              height: 40,
-              decoration: BoxDecoration(
-                color: AppColors.accent.withValues(alpha: 0.15),
-                borderRadius: AppRadius.smAll,
-              ),
-              child: Center(
-                child: Text(
-                  '$credits',
-                  style: TextStyle(
-                    color: AppColors.accent,
-                    fontWeight: FontWeight.bold,
-                    fontSize: credits >= 10 ? 14 : 16,
-                  ),
-                ),
+          child: Ink(
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+            decoration: BoxDecoration(
+              color: isPopular
+                  ? AppColors.accent.withValues(alpha: 0.1)
+                  : AppColors.cardBackground,
+              borderRadius: AppRadius.mdAll,
+              border: Border.all(
+                color: isPopular ? AppColors.accent : AppColors.cardBorder,
+                width: isPopular ? 2 : 1,
               ),
             ),
-            const SizedBox(width: 12),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    label,
-                    style: AppTypography.labelLarge.copyWith(
-                      color: AppColors.textPrimary,
-                    ),
+            child: Row(
+              children: [
+                Container(
+                  width: 40,
+                  height: 40,
+                  decoration: BoxDecoration(
+                    color: AppColors.accent.withValues(alpha: 0.15),
+                    borderRadius: AppRadius.smAll,
                   ),
-                  if (badge != null)
-                    Text(
-                      badge,
-                      style: const TextStyle(
+                  child: Center(
+                    child: Text(
+                      '$credits',
+                      style: TextStyle(
                         color: AppColors.accent,
-                        fontSize: 11,
                         fontWeight: FontWeight.bold,
+                        fontSize: credits >= 10 ? 14 : 16,
                       ),
                     ),
-                ],
-              ),
+                  ),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        label,
+                        style: AppTypography.labelLarge.copyWith(
+                          color: AppColors.textPrimary,
+                        ),
+                      ),
+                      if (badge != null)
+                        Text(
+                          badge,
+                          style: const TextStyle(
+                            color: AppColors.accent,
+                            fontSize: 11,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                      if (perUnitPrice != null)
+                        Text(
+                          perUnitPrice,
+                          style: AppTypography.caption.copyWith(
+                            color: AppColors.textTertiary,
+                          ),
+                        ),
+                    ],
+                  ),
+                ),
+                Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                  decoration: BoxDecoration(
+                    gradient: const LinearGradient(colors: AppColors.buttonGradient),
+                    borderRadius: AppRadius.xlAll,
+                  ),
+                  child: Text(
+                    price,
+                    style: const TextStyle(
+                      color: Colors.white,
+                      fontWeight: FontWeight.bold,
+                      fontSize: 14,
+                    ),
+                  ),
+                ),
+              ],
             ),
-            Container(
-              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+          ),
+        ),
+        if (isPopular)
+          Positioned(
+            top: -8,
+            right: 16,
+            child: Container(
+              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
               decoration: BoxDecoration(
                 gradient: const LinearGradient(colors: AppColors.buttonGradient),
-                borderRadius: AppRadius.xlAll,
+                borderRadius: BorderRadius.circular(10),
               ),
-              child: Text(
-                price,
-                style: const TextStyle(
+              child: const Text(
+                'BEST',
+                style: TextStyle(
                   color: Colors.white,
+                  fontSize: 10,
                   fontWeight: FontWeight.bold,
-                  fontSize: 14,
+                  letterSpacing: 1,
                 ),
               ),
             ),
-          ],
-        ),
-      ),
+          ),
+      ],
     );
   }
 

@@ -15,6 +15,7 @@ import '../models/fortune_result.dart';
 import '../models/report_history.dart';
 import '../widgets/fortune_result_view.dart';
 import '../widgets/common_states.dart';
+import '../widgets/skeleton_loader.dart';
 import '../widgets/credit_purchase_sheet.dart';
 import '../utils/page_transitions.dart';
 import 'profile_screen.dart';
@@ -160,7 +161,7 @@ class _TarotScreenState extends State<TarotScreen> {
             child: Column(
               children: [
                 if (_isLoading)
-                  _buildLoadingWidget()
+                  const SkeletonResultView()
                 else if (_result != null) ...[
                   FortuneResultView(
                     result: _result!,
@@ -445,15 +446,6 @@ class _TarotScreenState extends State<TarotScreen> {
       ),
     );
   }
-
-  Widget _buildLoadingWidget() {
-    final l10n = AppLocalizations.of(context)!;
-    return AppLoadingWidget(
-      message: l10n.generatingTarot,
-      subMessage: 'AI Tarot Reading...',
-    );
-  }
-
   Widget _buildActionButtons() {
     final l10n = AppLocalizations.of(context)!;
     return Row(

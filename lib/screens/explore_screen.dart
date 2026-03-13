@@ -8,9 +8,11 @@ import '../models/report_history.dart';
 import '../services/feature_usage_service.dart';
 import '../services/user_profile_service.dart';
 import '../utils/page_transitions.dart';
+import '../widgets/star_particle_background.dart';
 import 'hand_insight_screen.dart';
 import 'face_reading_screen.dart';
 import 'couple_compatibility_screen.dart';
+import 'tarot_screen.dart';
 import 'today_fortune_screen.dart';
 import 'saju_fortune_screen.dart';
 import 'monthly_fortune_screen.dart';
@@ -21,6 +23,7 @@ class ExploreScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
+    final padding = AppResponsive.horizontalPadding(context);
 
     return Scaffold(
       backgroundColor: AppColors.background,
@@ -32,15 +35,14 @@ class ExploreScreen extends StatelessWidget {
             colors: AppColors.backgroundGradient,
           ),
         ),
-        child: SafeArea(
+        child: StarParticleBackground(
+          starCount: 25,
+          child: SafeArea(
           child: CustomScrollView(
             slivers: [
               SliverToBoxAdapter(
                 child: Padding(
-                  padding: EdgeInsets.fromLTRB(
-                    AppResponsive.horizontalPadding(context), 16,
-                    AppResponsive.horizontalPadding(context), 0,
-                  ),
+                  padding: EdgeInsets.fromLTRB(padding, 16, padding, 0),
                   child: Text(
                     l10n.exploreTitle,
                     style: AppTypography.headingLarge.copyWith(
@@ -49,12 +51,20 @@ class ExploreScreen extends StatelessWidget {
                   ),
                 ),
               ),
+              // 히어로 추천 카드
               SliverToBoxAdapter(
                 child: Padding(
-                  padding: EdgeInsets.fromLTRB(
-                    AppResponsive.horizontalPadding(context), 20,
-                    AppResponsive.horizontalPadding(context), 8,
-                  ),
+                  padding: EdgeInsets.fromLTRB(padding, 16, padding, 0),
+                  child: _buildHeroCard(context, l10n),
+                ),
+              ),
+              // "아직 안 해본" 섹션
+              SliverToBoxAdapter(
+                child: _buildNewToYouSection(context, l10n, padding),
+              ),
+              SliverToBoxAdapter(
+                child: Padding(
+                  padding: EdgeInsets.fromLTRB(padding, 20, padding, 8),
                   child: _buildSectionLabel(l10n.exploreAiAnalysis),
                 ),
               ),
@@ -157,6 +167,175 @@ class ExploreScreen extends StatelessWidget {
             ],
           ),
         ),
+        ),
+      ),
+    );
+  }
+
+  /// 히어로 추천 카드 (시기별 주제)
+  Widget _buildHeroCard(BuildContext context, AppLocalizations l10n) {
+    final month = DateTime.now().month;
+    // 시기별 추천 운세
+    final Widget targetPage;
+    final String heroTitle;
+    final String heroDesc;
+    final IconData heroIcon;
+    final List<Color> heroGradient;
+
+    if (month == 1 || month == 2) {
+      // 새해 시즌
+      heroTitle = l10n.sajuFortune;
+      heroDesc = l10n.sajuFortuneDescription;
+      heroIcon = Icons.auto_graph;
+      targetPage = const SajuFortuneScreen();
+      heroGradient = const [Color(0xFF6D5CFF), Color(0xFFE84393)];
+    } else if (month == 5 || month == 6) {
+      // 여름 시즌
+      heroTitle = l10n.coupleCompatibility;
+      heroDesc = l10n.coupleCompatibilityDescription;
+      heroIcon = Icons.favorite;
+      targetPage = const CoupleCompatibilityScreen();
+      heroGradient = const [Color(0xFFFB8C4A), Color(0xFFF5365C)];
+    } else {
+      heroTitle = l10n.todayFortune;
+      heroDesc = l10n.todayFortuneDescription;
+      heroIcon = Icons.wb_sunny;
+      targetPage = const TodayFortuneScreen();
+      heroGradient = AppColors.buttonGradient;
+    }
+
+    return InkWell(
+      onTap: () {
+        HapticFeedback.lightImpact();
+        Navigator.push(context, SlideUpRoute(page: targetPage));
+      },
+      borderRadius: AppRadius.xlAll,
+      child: Ink(
+        height: 160,
+        padding: const EdgeInsets.all(20),
+        decoration: BoxDecoration(
+          borderRadius: AppRadius.xlAll,
+          gradient: LinearGradient(
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+            colors: heroGradient,
+          ),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisAlignment: MainAxisAlignment.end,
+          children: [
+            Icon(heroIcon, color: Colors.white, size: 32),
+            const SizedBox(height: 12),
+            Text(
+              heroTitle,
+              style: AppTypography.headingMedium.copyWith(
+                color: Colors.white,
+              ),
+            ),
+            const SizedBox(height: 4),
+            Text(
+              heroDesc,
+              style: AppTypography.bodySmall.copyWith(
+                color: Colors.white.withValues(alpha: 0.8),
+              ),
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  /// "아직 안 해본" 섹션 — 가로 스크롤 카드
+  Widget _buildNewToYouSection(
+      BuildContext context, AppLocalizations l10n, double padding) {
+    final featureUsage = context.watch<FeatureUsageService>();
+    final allFeatures = <_NewFeature>[
+      _NewFeature(ReportType.palm, l10n.palmReading, Icons.pan_tool,
+          const HandInsightScreen()),
+      _NewFeature(ReportType.faceReading, l10n.faceReadingTitle, Icons.face,
+          const FaceReadingScreen()),
+      _NewFeature(ReportType.tarot, l10n.tarotReading, Icons.style,
+          const TarotScreen()),
+      _NewFeature(ReportType.todayFortune, l10n.todayFortune,
+          Icons.wb_sunny_outlined, const TodayFortuneScreen()),
+      _NewFeature(ReportType.saju, l10n.sajuFortune, Icons.auto_graph,
+          const SajuFortuneScreen()),
+      _NewFeature(ReportType.coupleCompatibility, l10n.coupleCompatibility,
+          Icons.favorite, const CoupleCompatibilityScreen()),
+      _NewFeature(ReportType.monthlyFortune, l10n.monthlyFortune,
+          Icons.calendar_month, const MonthlyFortuneScreen()),
+    ];
+
+    final newFeatures =
+        allFeatures.where((f) => !featureUsage.hasUsed(f.type)).toList();
+    if (newFeatures.isEmpty) return const SizedBox.shrink();
+
+    return Padding(
+      padding: const EdgeInsets.only(top: 16),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Padding(
+            padding: EdgeInsets.symmetric(horizontal: padding),
+            child: _buildSectionLabel('NEW FOR YOU'),
+          ),
+          const SizedBox(height: 10),
+          SizedBox(
+            height: 100,
+            child: ListView.separated(
+              scrollDirection: Axis.horizontal,
+              padding: EdgeInsets.symmetric(horizontal: padding),
+              itemCount: newFeatures.length,
+              separatorBuilder: (_, __) => const SizedBox(width: 10),
+              itemBuilder: (context, index) {
+                final f = newFeatures[index];
+                return InkWell(
+                  onTap: () {
+                    HapticFeedback.lightImpact();
+                    Navigator.push(context, SlideUpRoute(page: f.page));
+                  },
+                  borderRadius: AppRadius.lgAll,
+                  child: Container(
+                    width: 120,
+                    padding: const EdgeInsets.all(12),
+                    decoration: BoxDecoration(
+                      borderRadius: AppRadius.lgAll,
+                      gradient: LinearGradient(
+                        begin: Alignment.topLeft,
+                        end: Alignment.bottomRight,
+                        colors: [
+                          AppColors.primary.withValues(alpha: 0.15),
+                          AppColors.accent.withValues(alpha: 0.08),
+                        ],
+                      ),
+                      border: Border.all(
+                        color: AppColors.primary.withValues(alpha: 0.3),
+                      ),
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Icon(f.icon, color: AppColors.primaryLight, size: 24),
+                        const Spacer(),
+                        Text(
+                          f.title,
+                          style: AppTypography.labelMedium.copyWith(
+                            color: AppColors.textPrimary,
+                          ),
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                      ],
+                    ),
+                  ),
+                );
+              },
+            ),
+          ),
+        ],
       ),
     );
   }
@@ -282,4 +461,13 @@ class _FeatureCard extends StatelessWidget {
       ),
     );
   }
+}
+
+class _NewFeature {
+  final ReportType type;
+  final String title;
+  final IconData icon;
+  final Widget page;
+
+  const _NewFeature(this.type, this.title, this.icon, this.page);
 }

@@ -1891,4 +1891,243 @@ class AppLocalizationsHi extends AppLocalizations {
   String creditUsed(int remaining) {
     return '1 क्रेडिट उपयोग ($remaining शेष)';
   }
+
+  @override
+  String get signInTitle => 'Fortella में आपका स्वागत है';
+
+  @override
+  String get signInSubtitle =>
+      'साइन इन करें और सभी डिवाइस में क्रेडिट सिंक करें';
+
+  @override
+  String get signInWithApple => 'Apple से साइन इन करें';
+
+  @override
+  String get signInWithGoogle => 'Google से साइन इन करें';
+
+  @override
+  String get continueWithoutAccount => 'बिना खाते के जारी रखें';
+
+  @override
+  String get accountSettings => 'खाता';
+
+  @override
+  String get signOut => 'साइन आउट';
+
+  @override
+  String get signOutConfirm =>
+      'क्या आप साइन आउट करना चाहते हैं? आप अनाम खाते पर स्विच हो जाएंगे।';
+
+  @override
+  String get deleteAccount => 'खाता हटाएँ';
+
+  @override
+  String get deleteAccountConfirm =>
+      'क्या आप अपना खाता हटाना चाहते हैं? सभी क्लाउड डेटा स्थायी रूप से हटा दिया जाएगा।';
+
+  @override
+  String get privacyPolicy => 'गोपनीयता नीति';
+
+  @override
+  String get privacyPolicyContent =>
+      'गोपनीयता नीति\n\n1. एकत्रित जानकारी\nसोशल लॉगिन पहचानकर्ता (ID)\n\n2. उद्देश्य\nउपयोगकर्ता पहचान और क्रेडिट प्रबंधन\n\n3. रखरखाव अवधि\nखाता हटाने पर तुरंत नष्ट\n\n4. तृतीय पक्ष साझाकरण\nकोई नहीं\n\n5. संपर्क\ncontact@fortella.app';
+
+  @override
+  String get accountLinked => 'खाता सफलतापूर्वक जुड़ गया';
+
+  @override
+  String get linkAccount => 'खाता जोड़ें';
+
+  @override
+  String get streakTitle => 'दैनिक स्ट्रीक';
+
+  @override
+  String streakDays(int count) {
+    return '$count दिन लगातार';
+  }
+
+  @override
+  String get streakReward => 'लगातार 3 दिन चेक-इन करें और 1 मुफ्त क्रेडिट पाएं';
+
+  @override
+  String get streakCongrats => 'इनाम मिला!';
+
+  @override
+  String get streakRewardReceived => 'स्ट्रीक बोनस: 1 मुफ्त क्रेडिट मिला!';
+
+  @override
+  String get dailyCheckIn => 'आज का चेक-इन पूरा!';
+
+  @override
+  String get greetingMorning => 'शुभ प्रभात';
+
+  @override
+  String get greetingAfternoon => 'नमस्ते';
+
+  @override
+  String get greetingEvening => 'शुभ संध्या';
+
+  @override
+  String get dailyMotivation1 => 'आज का दिन शुभ हो';
+
+  @override
+  String get dailyMotivation2 => 'नई संभावनाएं आपका इंतजार कर रही हैं';
+
+  @override
+  String get dailyMotivation3 => 'आज अपनी अंतर्ज्ञान पर भरोसा करें';
+
+  @override
+  String get dailyMotivation4 => 'छोटे बदलाव बड़ी किस्मत लाते हैं';
+
+  @override
+  String get dailyMotivation5 => 'आज कोई खास रिश्ता आपसे मिल सकता है';
+
+  @override
+  String get dailyMotivation6 => 'अपने दिल की आवाज सुनें';
+
+  @override
+  String get dailyMotivation7 => 'सकारात्मक ऊर्जा से भरा दिन हो';
+
+  @override
+  String get emptyStateFirstFortune => 'पहला भाग्य देखें';
+
+  @override
+  String get sharePromptTitle => 'दोस्तों के साथ परिणाम साझा करें';
+
+  @override
+  String get shareAsImage => 'छवि के रूप में साझा करें';
+
+  @override
+  String get shareAsText => 'पाठ के रूप में साझा करें';
+
+  @override
+  String get onboardingAhaTitle => 'आपकी राशि का भाग्य';
+
+  @override
+  String get onboardingAhaDesc =>
+      'जन्मतिथि चुनें और तुरंत मिनी भविष्यवाणी देखें';
+
+  @override
+  String get onboardingAhaMore =>
+      'प्रोफ़ाइल पूरा करें और विस्तृत विश्लेषण पाएं ✨';
+
+  @override
+  String get zodiacAries => 'मेष';
+
+  @override
+  String get zodiacTaurus => 'वृषभ';
+
+  @override
+  String get zodiacGemini => 'मिथुन';
+
+  @override
+  String get zodiacCancer => 'कर्क';
+
+  @override
+  String get zodiacLeo => 'सिंह';
+
+  @override
+  String get zodiacVirgo => 'कन्या';
+
+  @override
+  String get zodiacLibra => 'तुला';
+
+  @override
+  String get zodiacScorpio => 'वृश्चिक';
+
+  @override
+  String get zodiacSagittarius => 'धनु';
+
+  @override
+  String get zodiacCapricorn => 'मकर';
+
+  @override
+  String get zodiacAquarius => 'कुंभ';
+
+  @override
+  String get zodiacPisces => 'मीन';
+
+  @override
+  String get zodiacFortuneAries =>
+      'जुनून और साहस से भरपूर! नई शुरुआत के लिए मजबूत ऊर्जा आपके साथ है।';
+
+  @override
+  String get zodiacFortuneTaurus =>
+      'स्थिरता और समृद्धि की तलाश! लगातार प्रयास बड़ा फल देंगे।';
+
+  @override
+  String get zodiacFortuneGemini =>
+      'बुद्धि और संवाद कौशल में निपुण! विविध संबंध आपके लिए सौभाग्य लाते हैं।';
+
+  @override
+  String get zodiacFortuneCancer =>
+      'गर्म दिल और तेज अंतर्ज्ञान! करीबी लोग आपके भाग्य की कुंजी हैं।';
+
+  @override
+  String get zodiacFortuneLeo =>
+      'करिश्मा और आत्मविश्वास से भरपूर! नेतृत्व के अवसर आपका इंतजार कर रहे हैं।';
+
+  @override
+  String get zodiacFortuneVirgo =>
+      'सूक्ष्म और विश्लेषणात्मक! उत्कृष्टता की खोज विशेष अवसर लाती है।';
+
+  @override
+  String get zodiacFortuneLibra =>
+      'सामंजस्य और सुंदरता के प्रेमी! संतुलित चुनाव सौभाग्य लाते हैं।';
+
+  @override
+  String get zodiacFortuneScorpio =>
+      'गहन अंतर्दृष्टि और एकाग्रता! अंतर्ज्ञान पर भरोसा करें, बड़ा मोड़ आने वाला है।';
+
+  @override
+  String get zodiacFortuneSagittarius =>
+      'स्वतंत्रता और रोमांच के प्रेमी! नए अनुभव जीवन को समृद्ध बनाएंगे।';
+
+  @override
+  String get zodiacFortuneCapricorn =>
+      'जिम्मेदारी और धैर्य का प्रतीक! शांत प्रयासों को जल्द बड़ा पुरस्कार मिलेगा।';
+
+  @override
+  String get zodiacFortuneAquarius =>
+      'मौलिक और प्रगतिशील! आपका अनोखा दृष्टिकोण विशेष अवसर बनाता है।';
+
+  @override
+  String get zodiacFortunePisces =>
+      'भावना और कल्पना से भरपूर! कलात्मक समझ सौभाग्य के द्वार खोलती है।';
+
+  @override
+  String get czRat => 'चूहा';
+
+  @override
+  String get czOx => 'बैल';
+
+  @override
+  String get czTiger => 'बाघ';
+
+  @override
+  String get czRabbit => 'खरगोश';
+
+  @override
+  String get czDragon => 'ड्रैगन';
+
+  @override
+  String get czSnake => 'सांप';
+
+  @override
+  String get czHorse => 'घोड़ा';
+
+  @override
+  String get czGoat => 'बकरी';
+
+  @override
+  String get czMonkey => 'बंदर';
+
+  @override
+  String get czRooster => 'मुर्गा';
+
+  @override
+  String get czDog => 'कुत्ता';
+
+  @override
+  String get czPig => 'सूअर';
 }

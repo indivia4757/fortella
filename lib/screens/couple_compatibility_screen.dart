@@ -14,6 +14,7 @@ import '../config/app_colors.dart';
 import '../config/app_theme.dart';
 import '../l10n/app_localizations.dart';
 import '../widgets/common_states.dart';
+import '../widgets/skeleton_loader.dart';
 import '../models/fortune_result.dart';
 import '../models/report_history.dart';
 import '../services/report_history_service.dart';
@@ -462,7 +463,7 @@ class _CoupleCompatibilityScreenState extends State<CoupleCompatibilityScreen> {
                 const SizedBox(height: 20),
                 if (_canAnalyze())
                   _buildAnalyzeButton(),
-                if (_isLoading) _buildLoadingWidget(),
+                if (_isLoading) const SkeletonResultView(),
                 if (_compatibilityResult != null) _buildCompatibilityResult(),
               ],
             ),
@@ -695,12 +696,6 @@ class _CoupleCompatibilityScreenState extends State<CoupleCompatibilityScreen> {
       ),
     );
   }
-
-  Widget _buildLoadingWidget() {
-    final localizations = AppLocalizations.of(context)!;
-    return AppLoadingWidget(message: localizations.analyzingPalmCompatibility);
-  }
-
   Widget _buildCompatibilityResult() {
     return Column(
       children: [

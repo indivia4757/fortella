@@ -577,5 +577,91 @@
     "placeholders": {
       "remaining": {"type": "int"}
     }
-  }
+  },
+  "signInTitle": "Chào mừng đến Fortella",
+  "signInSubtitle": "Đăng nhập để đồng bộ tín dụng giữa các thiết bị",
+  "signInWithApple": "Đăng nhập bằng Apple",
+  "signInWithGoogle": "Đăng nhập bằng Google",
+  "continueWithoutAccount": "Tiếp tục không cần tài khoản",
+  "accountSettings": "Tài khoản",
+  "signOut": "Đăng xuất",
+  "signOutConfirm": "Bạn có chắc muốn đăng xuất? Sẽ chuyển sang tài khoản ẩn danh.",
+  "deleteAccount": "Xóa tài khoản",
+  "deleteAccountConfirm": "Bạn có chắc muốn xóa tài khoản? Tất cả dữ liệu đám mây sẽ bị xóa vĩnh viễn.",
+  "privacyPolicy": "Chính sách bảo mật",
+  "privacyPolicyContent": "Chính sách bảo mật\n\n1. Thông tin thu thập\nMã định danh đăng nhập mạng xã hội (ID)\n\n2. Mục đích\nXác định người dùng và quản lý tín dụng\n\n3. Thời gian lưu trữ\nXóa ngay khi xóa tài khoản\n\n4. Chia sẻ với bên thứ ba\nKhông\n\n5. Liên hệ\ncontact@fortella.app",
+  "accountLinked": "Tài khoản đã được liên kết",
+  "linkAccount": "Liên kết tài khoản",
+
+  "streakTitle": "Chuỗi điểm danh",
+  "streakDays": "Điểm danh {count} ngày liên tục",
+  "@streakDays": {
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
+  "streakReward": "Điểm danh 3 ngày liên tục để nhận 1 tín dụng miễn phí",
+  "streakCongrats": "Nhận thưởng!",
+  "streakRewardReceived": "Bạn đã nhận 1 tín dụng miễn phí từ chuỗi điểm danh!",
+  "dailyCheckIn": "Đã điểm danh hôm nay!",
+
+  "greetingMorning": "Chào buổi sáng",
+  "greetingAfternoon": "Chào buổi chiều",
+  "greetingEvening": "Chào buổi tối",
+  "dailyMotivation1": "Chúc may mắn đồng hành cùng bạn hôm nay",
+  "dailyMotivation2": "Những khả năng mới đang chờ đón bạn",
+  "dailyMotivation3": "Hãy tin vào trực giác của bạn hôm nay",
+  "dailyMotivation4": "Thay đổi nhỏ mang lại may mắn lớn",
+  "dailyMotivation5": "Hôm nay có thể có duyên đặc biệt tìm đến bạn",
+  "dailyMotivation6": "Hãy lắng nghe tiếng nói bên trong",
+  "dailyMotivation7": "Hãy lấp đầy ngày của bạn bằng năng lượng tích cực",
+
+  "emptyStateFirstFortune": "Xem vận mệnh đầu tiên",
+
+  "sharePromptTitle": "Chia sẻ kết quả với bạn bè",
+  "shareAsImage": "Chia sẻ hình ảnh",
+  "shareAsText": "Chia sẻ văn bản",
+
+  "onboardingAhaTitle": "Vận mệnh cung hoàng đạo",
+  "onboardingAhaDesc": "Chọn ngày sinh để xem vận mệnh mini ngay",
+  "onboardingAhaMore": "Hoàn thiện hồ sơ để nhận phân tích chi tiết hơn ✨",
+
+  "zodiacAries": "Bạch Dương",
+  "zodiacTaurus": "Kim Ngưu",
+  "zodiacGemini": "Song Tử",
+  "zodiacCancer": "Cự Giải",
+  "zodiacLeo": "Sư Tử",
+  "zodiacVirgo": "Xử Nữ",
+  "zodiacLibra": "Thiên Bình",
+  "zodiacScorpio": "Thiên Yết",
+  "zodiacSagittarius": "Nhân Mã",
+  "zodiacCapricorn": "Ma Kết",
+  "zodiacAquarius": "Bảo Bình",
+  "zodiacPisces": "Song Ngư",
+
+  "zodiacFortuneAries": "Bạn tràn đầy đam mê và dũng cảm! Năng lượng mạnh mẽ cho những khởi đầu mới.",
+  "zodiacFortuneTaurus": "Bạn theo đuổi sự ổn định và thịnh vượng! Nỗ lực bền bỉ sẽ mang lại quả ngọt.",
+  "zodiacFortuneGemini": "Trí thông minh và khả năng giao tiếp tỏa sáng! Các mối quan hệ đa dạng mang đến may mắn.",
+  "zodiacFortuneCancer": "Trái tim ấm áp và trực giác mạnh mẽ! Người thân là chìa khóa vận may của bạn.",
+  "zodiacFortuneLeo": "Đầy sức hút và tự tin! Cơ hội thể hiện khả năng lãnh đạo đang chờ đợi.",
+  "zodiacFortuneVirgo": "Tinh tế và giỏi phân tích! Sự cầu toàn dẫn đến những cơ hội đặc biệt.",
+  "zodiacFortuneLibra": "Yêu sự hài hòa và cái đẹp! Những lựa chọn cân bằng mang lại may mắn.",
+  "zodiacFortuneScorpio": "Sở hữu sự sâu sắc và tập trung! Tin vào trực giác để đón bước ngoặt lớn.",
+  "zodiacFortuneSagittarius": "Yêu tự do và phiêu lưu! Trải nghiệm mới sẽ làm phong phú cuộc sống.",
+  "zodiacFortuneCapricorn": "Biểu tượng của trách nhiệm và kiên nhẫn! Nỗ lực thầm lặng sắp được đền đáp xứng đáng.",
+  "zodiacFortuneAquarius": "Sáng tạo và tiến bộ! Góc nhìn độc đáo tạo ra cơ hội đặc biệt.",
+  "zodiacFortunePisces": "Giàu cảm xúc và trí tưởng tượng! Khiếu thẩm mỹ mở cánh cửa may mắn.",
+
+  "czRat": "Tý (Chuột)",
+  "czOx": "Sửu (Trâu)",
+  "czTiger": "Dần (Hổ)",
+  "czRabbit": "Mão (Mèo)",
+  "czDragon": "Thìn (Rồng)",
+  "czSnake": "Tỵ (Rắn)",
+  "czHorse": "Ngọ (Ngựa)",
+  "czGoat": "Mùi (Dê)",
+  "czMonkey": "Thân (Khỉ)",
+  "czRooster": "Dậu (Gà)",
+  "czDog": "Tuất (Chó)",
+  "czPig": "Hợi (Lợn)"
 }
