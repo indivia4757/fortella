@@ -6,6 +6,7 @@ import '../config/app_colors.dart';
 import '../config/app_theme.dart';
 import '../l10n/app_localizations.dart';
 import '../models/hand_insight_models.dart';
+import '../widgets/observatory.dart';
 
 class HandInsightResultScreen extends StatefulWidget {
   final File image;
@@ -29,28 +30,12 @@ class _HandInsightResultScreenState extends State<HandInsightResultScreen> {
     final lineContents = _buildLineContents(l10n);
 
     return Scaffold(
-      backgroundColor: AppColors.background,
-      appBar: AppBar(
-        title: Text(
-          l10n.handInsightResultTitle,
-          style: const TextStyle(
-            color: AppColors.textPrimary,
-            fontWeight: FontWeight.bold,
-          ),
-        ),
-        backgroundColor: Colors.transparent,
-        elevation: 0,
-        iconTheme: const IconThemeData(color: AppColors.textPrimary),
+      extendBodyBehindAppBar: true,
+      appBar: ObservatoryAppBar(
+        title: '· palm · result ·',
       ),
-      body: Container(
-        decoration: const BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            colors: AppColors.backgroundGradient,
-          ),
-        ),
-        child: ListView(
+      body: StarfieldBackground(
+        child: SafeArea(child: ListView(
           padding: const EdgeInsets.all(20),
           children: [
             Text(
@@ -101,7 +86,7 @@ class _HandInsightResultScreenState extends State<HandInsightResultScreen> {
             const SizedBox(height: 12),
             ...lineContents.map((line) => _buildLineDetailCard(line)),
           ],
-        ),
+        )),
       ),
     );
   }

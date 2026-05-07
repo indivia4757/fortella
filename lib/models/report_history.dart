@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'package:flutter/foundation.dart';
 import 'fortune_result.dart';
 
 enum ReportType {
@@ -48,6 +49,8 @@ class ReportHistory {
   final FortuneResult result;
   final DateTime createdAt;
   final String? subtitle;
+  final String? diaryNote;
+  final String? mood;
 
   const ReportHistory({
     required this.id,
@@ -55,7 +58,26 @@ class ReportHistory {
     required this.result,
     required this.createdAt,
     this.subtitle,
+    this.diaryNote,
+    this.mood,
   });
+
+  ReportHistory copyWith({
+    String? diaryNote,
+    String? mood,
+  }) {
+    return ReportHistory(
+      id: id,
+      type: type,
+      result: result,
+      createdAt: createdAt,
+      subtitle: subtitle,
+      diaryNote: diaryNote ?? this.diaryNote,
+      mood: mood ?? this.mood,
+    );
+  }
+
+  bool get hasDiary => (diaryNote != null && diaryNote!.isNotEmpty) || mood != null;
 
   factory ReportHistory.fromJson(Map<String, dynamic> json) {
     return ReportHistory(
@@ -64,6 +86,8 @@ class ReportHistory {
       result: FortuneResult.fromJson(json['result'] as Map<String, dynamic>),
       createdAt: DateTime.parse(json['created_at'] as String),
       subtitle: json['subtitle'] as String?,
+      diaryNote: json['diary_note'] as String?,
+      mood: json['mood'] as String?,
     );
   }
 
@@ -73,6 +97,8 @@ class ReportHistory {
         'result': result.toJson(),
         'created_at': createdAt.toIso8601String(),
         if (subtitle != null) 'subtitle': subtitle,
+        if (diaryNote != null) 'diary_note': diaryNote,
+        if (mood != null) 'mood': mood,
       };
 
   String toJsonString() => jsonEncode(toJson());
@@ -82,7 +108,8 @@ class ReportHistory {
       return ReportHistory.fromJson(
         jsonDecode(jsonString) as Map<String, dynamic>,
       );
-    } catch (_) {
+    } catch (e) {
+      debugPrint('ReportHistory: JSON 파싱 실패 (손상된 데이터 무시됨): $e');
       return null;
     }
   }

@@ -211,21 +211,20 @@ class SkeletonResultView extends StatelessWidget {
   }
 
   Widget _buildKeywordsSkeleton() {
-    return SizedBox(
-      height: 34,
-      child: Row(
-        children: List.generate(4, (index) => Padding(
-          padding: const EdgeInsets.only(right: 8),
-          child: Container(
-            width: 70 + (index * 10).toDouble(),
-            height: 30,
-            decoration: BoxDecoration(
-              color: AppColors.primary.withValues(alpha: 0.08),
-              borderRadius: BorderRadius.circular(15),
-            ),
+    // 실제 결과의 Wrap 패턴과 일치 — 좁은 화면에서 자동 줄바꿈하여 overflow 회피
+    return Wrap(
+      spacing: 8,
+      runSpacing: 8,
+      children: List.generate(4, (index) {
+        return Container(
+          width: 70 + (index * 10).toDouble(),
+          height: 30,
+          decoration: BoxDecoration(
+            color: AppColors.primary.withValues(alpha: 0.08),
+            borderRadius: BorderRadius.circular(15),
           ),
-        )),
-      ),
+        );
+      }),
     );
   }
 

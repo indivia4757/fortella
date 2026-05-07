@@ -77,7 +77,7 @@ class _StreakBadgeState extends State<StreakBadge>
   }
 }
 
-/// 출석 진행 카드 (3일 마일스톤 표시)
+/// 출석 진행 카드 (다단계 마일스톤 표시: 3일/7일/30일)
 class StreakProgressCard extends StatelessWidget {
   final StreakService streakService;
   final String title;
@@ -96,7 +96,12 @@ class StreakProgressCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final streak = streakService.currentStreak;
     final progress = streakService.milestoneProgress;
-    final isRewardDay = streak > 0 && progress == 0;
+    final target = streakService.milestoneTarget;
+    final isNewUser = streak == 0;
+    final isRewardDay = streak > 0 && StreakService.milestoneRewards.containsKey(streak);
+
+    // 다음 마일스톤 크레딧 표시
+    final nextRewardCredits = _nextRewardCredits(streak);
 
     return Container(
       padding: const EdgeInsets.all(16),
@@ -116,7 +121,9 @@ class StreakProgressCard extends StatelessWidget {
             children: [
               Icon(
                 Icons.local_fire_department,
-                color: isRewardDay ? AppColors.starGold : AppColors.warning,
+                color: isRewardDay
+                    ? AppColors.starGold
+                    : (isNewUser ? AppColors.textSecondary : AppColors.warning),
                 size: 20,
               ),
               const SizedBox(width: 8),
@@ -144,45 +151,64 @@ class StreakProgressCard extends StatelessWidget {
                     ),
                   ),
                 ),
+              if (!isRewardDay && nextRewardCredits > 0)
+                Container(
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                  decoration: BoxDecoration(
+                    color: AppColors.accent.withValues(alpha: 0.1),
+                    borderRadius: BorderRadius.circular(10),
+                  ),
+                  child: Text(
+                    '+$nextRewardCredits 크레딧',
+                    style: const TextStyle(
+                      color: AppColors.accent,
+                      fontSize: 11,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                ),
             ],
           ),
           const SizedBox(height: 12),
-          // 3개 동그라미 마일스톤
-          Row(
-            children: List.generate(StreakService.rewardMilestone, (index) {
-              final filled = isRewardDay || index < progress;
-              return Expanded(
-                child: Padding(
-                  padding: EdgeInsets.only(
-                    right:
-                        index < StreakService.rewardMilestone - 1 ? 8.0 : 0.0,
-                  ),
-                  child: Column(
-                    children: [
-                      Container(
-                        height: 6,
-                        decoration: BoxDecoration(
-                          color: filled
-                              ? AppColors.warning
-                              : AppColors.divider,
-                          borderRadius: BorderRadius.circular(3),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              );
-            }),
+          // 진행도 바 (현재 구간 내 진행도)
+          ClipRRect(
+            borderRadius: BorderRadius.circular(3),
+            child: LinearProgressIndicator(
+              value: isNewUser ? 0.0 : (target > 0 ? progress / target : 1.0),
+              backgroundColor: AppColors.divider,
+              valueColor: AlwaysStoppedAnimation<Color>(
+                isRewardDay ? AppColors.starGold : AppColors.warning,
+              ),
+              minHeight: 6,
+            ),
           ),
           const SizedBox(height: 8),
           Text(
-            isRewardDay ? congratsText : rewardText,
+            isNewUser
+                ? '오늘 첫 접속으로 스트릭을 시작하세요!'
+                : isRewardDay
+                    ? congratsText
+                    : rewardText,
             style: AppTypography.caption.copyWith(
-              color: isRewardDay ? AppColors.starGold : AppColors.textSecondary,
+              color: isRewardDay
+                  ? AppColors.starGold
+                  : (isNewUser
+                      ? AppColors.textSecondary
+                      : AppColors.textSecondary),
             ),
           ),
         ],
       ),
     );
+  }
+
+  int _nextRewardCredits(int streak) {
+    final milestones = StreakService.milestoneRewards.keys.toList()..sort();
+    for (final m in milestones) {
+      if (streak < m) return StreakService.milestoneRewards[m]!;
+    }
+    // 30일 이상이면 다음 30일 주기 보상
+    return StreakService.milestoneRewards[30]!;
   }
 }

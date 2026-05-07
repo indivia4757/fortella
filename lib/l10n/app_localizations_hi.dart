@@ -2130,4 +2130,232 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get czPig => 'सूअर';
+
+  @override
+  String get diaryTitle => 'मेरी भाग्य डायरी';
+
+  @override
+  String get diaryHint => 'इस भविष्यवाणी के बारे में अपने विचार लिखें...';
+
+  @override
+  String get diarySave => 'सेव करें';
+
+  @override
+  String get diarySaved => 'डायरी सेव हो गई';
+
+  @override
+  String get diaryEmpty => 'अपने विचार दर्ज करने के लिए टैप करें';
+
+  @override
+  String get palmEduTitle => 'हस्तरेखा गाइड';
+
+  @override
+  String get palmEduBannerTitle => 'हस्तरेखाएँ सीखें';
+
+  @override
+  String get palmEduBannerDesc => 'प्रत्येक हस्तरेखा का अर्थ और व्याख्या जानें';
+
+  @override
+  String get palmEduIntroTitle => 'हस्तरेखा विज्ञान की मूल बातें';
+
+  @override
+  String get palmEduIntroDesc =>
+      'हस्तरेखा विज्ञान हजारों वर्षों का इतिहास रखने वाला आत्म-खोज का साधन है। हथेली की रेखाओं और आकार के माध्यम से व्यक्तित्व, प्रतिभा और जीवन की दिशा पढ़ी जा सकती है।';
+
+  @override
+  String get palmEduMajorLines => 'मुख्य 4 रेखाएँ';
+
+  @override
+  String get palmEduLifeLine => 'जीवन रेखा';
+
+  @override
+  String get palmEduLifeLineDesc =>
+      'अंगूठे और तर्जनी के बीच से कलाई की ओर चलती है। जीवन शक्ति, स्वास्थ्य और ऊर्जा का प्रतिनिधित्व करती है।';
+
+  @override
+  String get palmEduLifeLineTips =>
+      'जीवन रेखा की लंबाई का आयु से सीधा संबंध नहीं है। रेखा की गहराई और स्पष्टता अधिक महत्वपूर्ण है — गहरी और स्पष्ट रेखा मजबूत जीवन शक्ति दर्शाती है।';
+
+  @override
+  String get palmEduHeadLine => 'मस्तिष्क रेखा';
+
+  @override
+  String get palmEduHeadLineDesc =>
+      'अंगूठे और तर्जनी के बीच से शुरू होकर हथेली को पार करती है। सोचने का तरीका, बौद्धिक क्षमता और सीखने की शैली दिखाती है।';
+
+  @override
+  String get palmEduHeadLineTips =>
+      'सीधी रेखा तार्किक/विश्लेषणात्मक सोच, घुमावदार रेखा रचनात्मक/सहज सोच दर्शाती है। लंबी रेखा गहन चिंतन का संकेत है।';
+
+  @override
+  String get palmEduHeartLine => 'हृदय रेखा';
+
+  @override
+  String get palmEduHeartLineDesc =>
+      'छोटी उंगली के नीचे से तर्जनी की ओर फैलती है। भावनात्मक अभिव्यक्ति, प्रेम और संबंध शैली दर्शाती है।';
+
+  @override
+  String get palmEduHeartLineTips =>
+      'तर्जनी तक पहुँचने वाली रेखा आदर्श प्रेम की खोज दर्शाती है; मध्यमा पर समाप्त होना व्यावहारिक दृष्टिकोण दर्शाता है। गहरी वक्र का अर्थ है समृद्ध भावनाएँ।';
+
+  @override
+  String get palmEduFateLine => 'भाग्य रेखा';
+
+  @override
+  String get palmEduFateLineDesc =>
+      'कलाई से मध्यमा की ओर सीधी ऊपर चलती है। करियर की दिशा, जीवन का उद्देश्य और सामाजिक उपलब्धि दिखाती है।';
+
+  @override
+  String get palmEduFateLineTips =>
+      'भाग्य रेखा न होने पर चिंता न करें — यह स्वतंत्र जीवन जीने वालों में आम है। कई शाखाएँ बहुमुखी प्रतिभा दर्शाती हैं।';
+
+  @override
+  String get palmEduMinorLines => 'सहायक रेखाएँ';
+
+  @override
+  String get palmEduSunLine => 'सूर्य रेखा (सफलता रेखा)';
+
+  @override
+  String get palmEduSunLineDesc =>
+      'अनामिका के नीचे की ऊर्ध्वाधर रेखा, प्रसिद्धि, सफलता और कलात्मक प्रतिभा से जुड़ी है।';
+
+  @override
+  String get palmEduSunLineTips =>
+      'स्पष्ट सूर्य रेखा सार्वजनिक मान्यता का संकेत है। यह बाद में भी प्रकट हो सकती है इसलिए निरंतर प्रयास महत्वपूर्ण है।';
+
+  @override
+  String get palmEduHealthLine => 'स्वास्थ्य रेखा';
+
+  @override
+  String get palmEduHealthLineDesc =>
+      'छोटी उंगली के नीचे से कलाई की ओर चलती है, समग्र स्वास्थ्य स्थिति दर्शाती है।';
+
+  @override
+  String get palmEduHealthLineTips =>
+      'स्वास्थ्य रेखा का न होना वास्तव में अच्छा संकेत है। स्पष्ट रेखा का अर्थ हो सकता है कि स्वास्थ्य पर अधिक ध्यान देने की आवश्यकता है।';
+
+  @override
+  String get palmEduMarriageLine => 'विवाह रेखा';
+
+  @override
+  String get palmEduMarriageLineDesc =>
+      'छोटी उंगली के नीचे, हृदय रेखा के ऊपर छोटी क्षैतिज रेखाएँ। महत्वपूर्ण संबंध और विवाह का समय दर्शाती हैं।';
+
+  @override
+  String get palmEduMarriageLineTips =>
+      'रेखाओं की संख्या विवाह की संख्या नहीं — बल्कि गहरे संबंधों की संख्या है। सबसे लंबी और स्पष्ट रेखा सबसे महत्वपूर्ण संबंध है।';
+
+  @override
+  String get palmEduHandShape => 'हाथ का आकार विश्लेषण';
+
+  @override
+  String get palmEduHandShapeTitle => 'हथेली और उंगलियों का आकार';
+
+  @override
+  String get palmEduHandShapeDesc =>
+      'हथेली का आकार, उंगलियों की लंबाई का अनुपात और जोड़ों का आकार भी व्यक्तित्व और प्रतिभा को समझने के महत्वपूर्ण कारक हैं।';
+
+  @override
+  String get palmEduHandShapeTips =>
+      'चौड़ी हथेली छोटी उंगलियाँ व्यावहारिक स्वभाव; संकरी हथेली लंबी उंगलियाँ विश्लेषणात्मक/शैक्षणिक प्रवृत्ति दर्शाती हैं। उभरे हुए जोड़ व्यवस्थित सोच पसंद करते हैं।';
+
+  @override
+  String get palmEduTipTitle => 'अधिक सटीक विश्लेषण के लिए';
+
+  @override
+  String get palmEduTipDesc =>
+      'दोनों हाथों का एक साथ विश्लेषण बेहतर परिणाम देता है। बायाँ हाथ जन्मजात गुण दिखाता है, दायाँ हाथ वर्तमान प्रयासों का परिणाम। अच्छी रोशनी में हथेली हल्के से खोलकर फोटो लें।';
+
+  @override
+  String get seasonNewYear => 'नव वर्ष भाग्य';
+
+  @override
+  String get seasonNewYearDesc => 'नए साल की शुरुआत अपना भाग्य जानकर करें';
+
+  @override
+  String get seasonSpring => 'वसंत की नई शुरुआत';
+
+  @override
+  String get seasonSpringDesc => 'नई शुरुआत के लिए आज का भाग्य देखें';
+
+  @override
+  String get seasonSummer => 'ग्रीष्म हस्तरेखा विश्लेषण';
+
+  @override
+  String get seasonSummerDesc =>
+      'ऊर्जावान गर्मी में हस्तरेखा से अपनी ऊर्जा पढ़ें';
+
+  @override
+  String get seasonAutumn => 'शरद मुखाकृति विश्लेषण';
+
+  @override
+  String get seasonAutumnDesc => 'फसल के मौसम में, अपने चेहरे की कहानी खोजें';
+
+  @override
+  String get seasonYearEnd => 'अगले साल का पूर्वावलोकन';
+
+  @override
+  String get seasonYearEndDesc =>
+      'साल के अंत में, अगले साल का भाग्य पहले से देखें';
+
+  @override
+  String get seasonTagSpring => 'वसंत चयन';
+
+  @override
+  String get seasonTagSummer => 'ग्रीष्म चयन';
+
+  @override
+  String get seasonTagAutumn => 'शरद चयन';
+
+  @override
+  String get seasonTagWinter => 'शीत चयन';
+
+  @override
+  String get seasonTagEvent => 'मौसमी कार्यक्रम';
+
+  @override
+  String get referralTitle => 'मित्रों को आमंत्रित करें';
+
+  @override
+  String get referralDesc =>
+      'मित्र को आमंत्रित करें और दोनों को 2 मुफ्त क्रेडिट मिलें!';
+
+  @override
+  String get referralMyCode => 'मेरा कोड';
+
+  @override
+  String get referralEnterCode => 'क्या आपके पास मित्र का रेफरल कोड है?';
+
+  @override
+  String get referralApply => 'लागू करें';
+
+  @override
+  String referralShareText(String code) {
+    return 'Fortella पर मुफ्त AI भाग्य पढ़ें! रेफरल कोड: $code\nhttps://fortella.app';
+  }
+
+  @override
+  String referralCount(int count) {
+    return '$count मित्रों ने आमंत्रण स्वीकार किया';
+  }
+
+  @override
+  String referralSuccess(int credits) {
+    return 'रेफरल कोड लागू! आपको $credits क्रेडिट मिले';
+  }
+
+  @override
+  String get referralInvalidCode => 'अमान्य रेफरल कोड';
+
+  @override
+  String get referralOwnCode => 'अपना रेफरल कोड उपयोग नहीं कर सकते';
+
+  @override
+  String get referralAlreadyUsed => 'आपने पहले ही रेफरल कोड उपयोग किया है';
+
+  @override
+  String get referralAlreadyApplied => 'रेफरल कोड लागू';
+
+  @override
+  String get referralError => 'रेफरल कोड प्रोसेसिंग में त्रुटि';
 }

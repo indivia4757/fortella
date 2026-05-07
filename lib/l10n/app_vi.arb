@@ -663,5 +663,91 @@
   "czMonkey": "Thân (Khỉ)",
   "czRooster": "Dậu (Gà)",
   "czDog": "Tuất (Chó)",
-  "czPig": "Hợi (Lợn)"
+  "czPig": "Hợi (Lợn)",
+
+  "diaryTitle": "Nhật ký vận mệnh",
+  "diaryHint": "Viết suy nghĩ của bạn về kết quả này...",
+  "diarySave": "Lưu",
+  "diarySaved": "Đã lưu nhật ký",
+  "diaryEmpty": "Nhấn để ghi lại suy nghĩ của bạn",
+
+  "palmEduTitle": "Hướng dẫn xem tay",
+  "palmEduBannerTitle": "Tìm hiểu các đường chỉ tay",
+  "palmEduBannerDesc": "Khám phá ý nghĩa của từng đường chỉ tay",
+  "palmEduIntroTitle": "Cơ bản về xem tay",
+  "palmEduIntroDesc": "Xem tay là công cụ tự khám phá với hàng nghìn năm lịch sử. Qua các đường nét và hình dáng lòng bàn tay, bạn có thể đọc được tính cách, tài năng và dòng chảy cuộc sống.",
+  "palmEduMajorLines": "4 ĐƯỜNG CHÍNH",
+  "palmEduLifeLine": "Đường sinh mệnh",
+  "palmEduLifeLineDesc": "Chạy từ giữa ngón cái và ngón trỏ xuống cổ tay. Đại diện cho sức sống, sức khỏe và năng lượng.",
+  "palmEduLifeLineTips": "Độ dài đường sinh mệnh không liên quan trực tiếp đến tuổi thọ. Độ sâu và rõ ràng quan trọng hơn — đường sâu, rõ cho thấy sức sống mạnh mẽ.",
+  "palmEduHeadLine": "Đường trí tuệ",
+  "palmEduHeadLineDesc": "Bắt đầu giữa ngón cái và ngón trỏ, cắt ngang lòng bàn tay. Thể hiện phong cách tư duy, trí tuệ và cách học.",
+  "palmEduHeadLineTips": "Đường thẳng cho thấy tư duy logic/phân tích, đường cong cho thấy tư duy sáng tạo/trực giác. Đường dài hơn nghĩa là thích suy ngẫm sâu.",
+  "palmEduHeartLine": "Đường tình cảm",
+  "palmEduHeartLineDesc": "Bắt đầu dưới ngón út và kéo dài về phía ngón trỏ. Đại diện cho cách thể hiện cảm xúc, tình yêu và phong cách quan hệ.",
+  "palmEduHeartLineTips": "Đường dài đến ngón trỏ cho thấy theo đuổi tình yêu lý tưởng; kết thúc ở ngón giữa cho thấy cách tiếp cận thực tế. Đường cong sâu hơn nghĩa là cảm xúc phong phú hơn.",
+  "palmEduFateLine": "Đường vận mệnh",
+  "palmEduFateLineDesc": "Chạy thẳng đứng từ cổ tay lên ngón giữa. Thể hiện hướng nghề nghiệp, mục đích sống và thành tựu xã hội.",
+  "palmEduFateLineTips": "Không có đường vận mệnh? Đừng lo — điều này phổ biến ở người sống tự do. Nhiều nhánh cho thấy sự đa tài.",
+  "palmEduMinorLines": "ĐƯỜNG PHỤ",
+  "palmEduSunLine": "Đường mặt trời (Đường thành công)",
+  "palmEduSunLineDesc": "Đường thẳng đứng dưới ngón áp út, liên quan đến danh tiếng, thành công và tài năng nghệ thuật.",
+  "palmEduSunLineTips": "Đường mặt trời rõ ràng cho thấy khả năng được công nhận. Nó có thể xuất hiện muộn nên nỗ lực liên tục rất quan trọng.",
+  "palmEduHealthLine": "Đường sức khỏe",
+  "palmEduHealthLineDesc": "Chạy từ dưới ngón út về phía cổ tay, cho biết tình trạng sức khỏe tổng thể.",
+  "palmEduHealthLineTips": "Không có đường sức khỏe thực ra là dấu hiệu tốt. Đường rõ ràng có thể nghĩa là cần chú ý sức khỏe hơn.",
+  "palmEduMarriageLine": "Đường hôn nhân",
+  "palmEduMarriageLineDesc": "Các đường ngang ngắn dưới ngón út, phía trên đường tình cảm. Cho biết các mối quan hệ quan trọng và thời điểm kết hôn.",
+  "palmEduMarriageLineTips": "Số đường không phải số lần kết hôn — mà là số mối duyên sâu đậm. Đường dài và rõ nhất là mối duyên quan trọng nhất.",
+  "palmEduHandShape": "PHÂN TÍCH HÌNH DÁNG TAY",
+  "palmEduHandShapeTitle": "Hình dáng lòng bàn tay và ngón tay",
+  "palmEduHandShapeDesc": "Kích thước lòng bàn tay, tỷ lệ độ dài ngón tay và hình dáng đốt ngón cũng là yếu tố quan trọng để hiểu tính cách và tài năng.",
+  "palmEduHandShapeTips": "Lòng bàn tay rộng với ngón ngắn cho thấy tính thực tế; lòng bàn tay hẹp với ngón dài cho thấy xu hướng phân tích/học thuật. Đốt ngón nổi bật thích tư duy hệ thống.",
+  "palmEduTipTitle": "Để đọc chính xác hơn",
+  "palmEduTipDesc": "Phân tích cả hai tay cùng lúc cho kết quả tốt hơn. Tay trái thể hiện bản chất bẩm sinh, tay phải thể hiện nỗ lực hiện tại. Chụp ảnh trong ánh sáng tốt với lòng bàn tay mở nhẹ.",
+
+  "seasonNewYear": "Vận mệnh năm mới",
+  "seasonNewYearDesc": "Bắt đầu năm mới bằng cách xem vận mệnh của bạn",
+  "seasonSpring": "Khởi đầu mùa xuân",
+  "seasonSpringDesc": "Xem vận mệnh hôm nay cho khởi đầu mới mùa xuân",
+  "seasonSummer": "Phân tích tay mùa hè",
+  "seasonSummerDesc": "Đọc năng lượng của bạn qua chỉ tay mùa hè sôi động",
+  "seasonAutumn": "Nhân tướng mùa thu",
+  "seasonAutumnDesc": "Mùa thu hoạch, khám phá câu chuyện trên gương mặt bạn",
+  "seasonYearEnd": "Xem trước năm tới",
+  "seasonYearEndDesc": "Kết thúc năm, xem trước vận mệnh năm tới",
+  "seasonTagSpring": "Xuân gợi ý",
+  "seasonTagSummer": "Hạ gợi ý",
+  "seasonTagAutumn": "Thu gợi ý",
+  "seasonTagWinter": "Đông gợi ý",
+  "seasonTagEvent": "Sự kiện mùa",
+
+  "referralTitle": "Mời bạn bè",
+  "referralDesc": "Mời bạn bè và cả hai đều nhận 2 tín dụng miễn phí!",
+  "referralMyCode": "Mã của tôi",
+  "referralEnterCode": "Bạn có mã giới thiệu từ bạn bè?",
+  "referralApply": "Áp dụng",
+  "referralShareText": "Xem bói AI miễn phí trên Fortella! Mã giới thiệu: {code}\nhttps://fortella.app",
+  "@referralShareText": {
+    "placeholders": {
+      "code": { "type": "String" }
+    }
+  },
+  "referralCount": "{count} bạn bè đã chấp nhận lời mời",
+  "@referralCount": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "referralSuccess": "Đã áp dụng mã giới thiệu! Bạn nhận được {credits} tín dụng",
+  "@referralSuccess": {
+    "placeholders": {
+      "credits": { "type": "int" }
+    }
+  },
+  "referralInvalidCode": "Mã giới thiệu không hợp lệ",
+  "referralOwnCode": "Không thể sử dụng mã giới thiệu của chính mình",
+  "referralAlreadyUsed": "Bạn đã sử dụng mã giới thiệu rồi",
+  "referralAlreadyApplied": "Đã áp dụng mã giới thiệu",
+  "referralError": "Lỗi khi xử lý mã giới thiệu"
 }

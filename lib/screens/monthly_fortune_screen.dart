@@ -17,6 +17,7 @@ import '../widgets/credit_purchase_sheet.dart';
 import '../models/report_history.dart';
 import '../services/report_history_service.dart';
 import '../services/feature_usage_service.dart';
+import '../widgets/observatory.dart';
 import 'package:provider/provider.dart';
 
 class MonthlyFortuneScreen extends StatefulWidget {
@@ -115,26 +116,13 @@ class _MonthlyFortuneScreenState extends State<MonthlyFortuneScreen> {
     }
 
     return Scaffold(
-      backgroundColor: AppColors.background,
-      appBar: AppBar(
-        title: Text(localizations.monthlyFortune,
-            style: const TextStyle(
-                color: AppColors.textPrimary, fontWeight: FontWeight.bold)),
-        backgroundColor: Colors.transparent,
-        elevation: 0,
-        iconTheme: const IconThemeData(color: AppColors.textPrimary),
-        actions: [
-          IconButton(icon: const Icon(Icons.refresh), tooltip: localizations.refresh, onPressed: _checkCreditsAndGenerate),
-        ],
+      extendBodyBehindAppBar: true,
+      appBar: ObservatoryAppBar(
+        title: '· ${localizations.monthlyFortune.toLowerCase()} · 월운 ·',
+        trailingIcon: Icons.refresh,
+        onTrailingTap: _checkCreditsAndGenerate,
       ),
-      body: Container(
-        decoration: const BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            colors: AppColors.backgroundGradient,
-          ),
-        ),
+      body: StarfieldBackground(
         child: SafeArea(
           child: SingleChildScrollView(
             padding: const EdgeInsets.all(20),
@@ -176,22 +164,26 @@ class _MonthlyFortuneScreenState extends State<MonthlyFortuneScreen> {
       children: [
         Expanded(
           child: Material(
-            color: AppColors.surfaceLight,
+            color: Colors.transparent,
             borderRadius: AppRadius.mdAll,
             child: InkWell(
               borderRadius: AppRadius.mdAll,
               onTap: _copyResult,
-              child: Padding(
+              child: Container(
+                decoration: BoxDecoration(
+                  borderRadius: AppRadius.mdAll,
+                  border: Border.all(color: AppColors.accent, width: 1),
+                ),
                 padding: const EdgeInsets.symmetric(vertical: 12),
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     const Icon(Icons.copy,
-                        color: AppColors.textOnPrimary, size: 18),
+                        color: AppColors.accent, size: 18),
                     const SizedBox(width: 8),
                     Text(localizations.copyResult,
                         style: const TextStyle(
-                            color: AppColors.textOnPrimary,
+                            color: AppColors.accent,
                             fontWeight: FontWeight.w600,
                             fontSize: 13)),
                   ],

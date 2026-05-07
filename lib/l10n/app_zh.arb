@@ -668,5 +668,91 @@
   "czMonkey": "猴",
   "czRooster": "鸡",
   "czDog": "狗",
-  "czPig": "猪"
+  "czPig": "猪",
+
+  "diaryTitle": "我的运势日记",
+  "diaryHint": "写下你对这次运势的感想...",
+  "diarySave": "保存",
+  "diarySaved": "日记已保存",
+  "diaryEmpty": "点击记录你的想法",
+
+  "palmEduTitle": "手相指南",
+  "palmEduBannerTitle": "学习手相线",
+  "palmEduBannerDesc": "了解每条手相线的含义和解读方法",
+  "palmEduIntroTitle": "手相学基础",
+  "palmEduIntroDesc": "手相学是有数千年历史的自我认知工具。通过手掌的线条和形态，可以解读性格、才能和人生走向。",
+  "palmEduMajorLines": "四大主线",
+  "palmEduLifeLine": "生命线",
+  "palmEduLifeLineDesc": "从拇指和食指之间开始，向手腕方向延伸。代表生命力、健康和活力。",
+  "palmEduLifeLineTips": "生命线的长度与寿命没有直接关系。线的深度和清晰度更重要——越深越清晰表示生命力越强。",
+  "palmEduHeadLine": "智慧线",
+  "palmEduHeadLineDesc": "从拇指和食指之间开始，横穿手掌。展示思维方式、智力和学习风格。",
+  "palmEduHeadLineTips": "直线型表示逻辑分析型思维，曲线型表示创意直觉型思维。线越长代表越喜欢深度思考。",
+  "palmEduHeartLine": "感情线",
+  "palmEduHeartLineDesc": "从小指下方开始，向食指方向延伸。代表情感表达、爱情和人际关系风格。",
+  "palmEduHeartLineTips": "延伸到食指表示追求理想爱情，在中指处结束表示务实的恋爱观。曲线越深表示情感越丰富。",
+  "palmEduFateLine": "命运线",
+  "palmEduFateLineDesc": "从手腕向中指方向垂直上升。展示职业方向、人生目标和社会成就。",
+  "palmEduFateLineTips": "没有命运线不用担心——自由生活的人常见。分成多条表示多才多艺。",
+  "palmEduMinorLines": "辅助线",
+  "palmEduSunLine": "太阳线（成功线）",
+  "palmEduSunLineDesc": "无名指下方的垂直线，与名誉、成功和艺术才能相关。",
+  "palmEduSunLineTips": "太阳线清晰表示有获得公众认可的可能。它可能较晚出现，持续努力很重要。",
+  "palmEduHealthLine": "健康线",
+  "palmEduHealthLineDesc": "从小指下方向手腕方向延伸，表示整体健康状况。",
+  "palmEduHealthLineTips": "没有健康线反而是好兆头。线条明显可能意味着需要更加关注健康。",
+  "palmEduMarriageLine": "婚姻线",
+  "palmEduMarriageLineDesc": "小指下方、感情线上方的短横线，表示重要姻缘和结婚时机。",
+  "palmEduMarriageLineTips": "线的数量不代表结婚次数——而是深厚缘分的数量。最长最清晰的线代表最重要的姻缘。",
+  "palmEduHandShape": "手型分析",
+  "palmEduHandShapeTitle": "手掌和手指形态",
+  "palmEduHandShapeDesc": "手掌大小、手指长度比例、关节形态等也是了解性格和才能的重要因素。",
+  "palmEduHandShapeTips": "宽手掌短手指表示务实性格，窄手掌长手指表示分析学术型。关节突出者偏好系统性思维。",
+  "palmEduTipTitle": "更准确的分析",
+  "palmEduTipDesc": "双手一起分析结果更准确。左手展示天生特质，右手展示后天努力的成果。在明亮光线下轻轻张开手掌拍照。",
+
+  "seasonNewYear": "新年运势",
+  "seasonNewYearDesc": "新年伊始，查看今年的运势吧",
+  "seasonSpring": "春季新起点",
+  "seasonSpringDesc": "新的开始，查看今日运势吧",
+  "seasonSummer": "夏季手相分析",
+  "seasonSummerDesc": "活力四射的夏天，通过手相读取你的能量",
+  "seasonAutumn": "秋季面相分析",
+  "seasonAutumnDesc": "收获的季节，读取你面相中的故事",
+  "seasonYearEnd": "明年运势预览",
+  "seasonYearEndDesc": "年末之际，提前查看明年的运势",
+  "seasonTagSpring": "春季推荐",
+  "seasonTagSummer": "夏季推荐",
+  "seasonTagAutumn": "秋季推荐",
+  "seasonTagWinter": "冬季推荐",
+  "seasonTagEvent": "季节活动",
+
+  "referralTitle": "邀请朋友",
+  "referralDesc": "邀请朋友，双方各获得2个免费积分！",
+  "referralMyCode": "我的代码",
+  "referralEnterCode": "有朋友的推荐码吗？",
+  "referralApply": "使用",
+  "referralShareText": "在Fortella获取免费AI运势！推荐码：{code}\nhttps://fortella.app",
+  "@referralShareText": {
+    "placeholders": {
+      "code": { "type": "String" }
+    }
+  },
+  "referralCount": "{count}位朋友接受了邀请",
+  "@referralCount": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "referralSuccess": "推荐码已使用！获得{credits}个积分",
+  "@referralSuccess": {
+    "placeholders": {
+      "credits": { "type": "int" }
+    }
+  },
+  "referralInvalidCode": "无效的推荐码",
+  "referralOwnCode": "不能使用自己的推荐码",
+  "referralAlreadyUsed": "已经使用过推荐码",
+  "referralAlreadyApplied": "推荐码已使用",
+  "referralError": "处理推荐码时出错"
 }

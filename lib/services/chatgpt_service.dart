@@ -1,6 +1,7 @@
 import 'dart:convert';
-import 'package:http/http.dart' as http;
 import 'dart:io';
+import 'package:flutter/foundation.dart';
+import 'package:http/http.dart' as http;
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'user_profile_service.dart';
 import '../models/fortune_result.dart';
@@ -29,12 +30,16 @@ class ChatGPTService {
       try {
         await client.auth.refreshSession();
         if (_accessToken != null) return;
-      } catch (_) {}
+      } catch (e) {
+        debugPrint('ChatGPTService: Session refresh failed: $e');
+      }
     }
     // 2) 세션이 없거나 갱신 실패 시 익명 재로그인
     try {
       await client.auth.signInAnonymously();
-    } catch (_) {}
+    } catch (e) {
+      debugPrint('ChatGPTService: Anonymous re-login failed: $e');
+    }
   }
 
   // ─── System Prompt ─────────────────────────────────────────────

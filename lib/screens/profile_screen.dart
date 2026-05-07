@@ -6,6 +6,7 @@ import '../config/app_colors.dart';
 import '../config/app_theme.dart';
 import '../l10n/app_localizations.dart';
 import '../widgets/common_states.dart';
+import '../widgets/observatory.dart';
 import 'package:flutter/material.dart' as material;
 import '../utils/date_formatter.dart';
 import '../services/language_service.dart';
@@ -172,31 +173,11 @@ class _ProfileScreenState extends State<ProfileScreen> {
     final profile = _profileService.currentProfile;
 
     return Scaffold(
-      backgroundColor: AppColors.background,
-      appBar: AppBar(
-        title: Text(
-          localizations.profileSettings,
-          style: const TextStyle(
-            color: AppColors.textPrimary,
-            fontWeight: FontWeight.bold,
-          ),
-        ),
-        backgroundColor: Colors.transparent,
-        elevation: 0,
-        iconTheme: const IconThemeData(color: AppColors.primary),
+      extendBodyBehindAppBar: true,
+      appBar: ObservatoryAppBar(
+        title: '· about you · 프로필 ·',
       ),
-      body: Container(
-        decoration: const BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            colors: [
-              AppColors.background,
-              AppColors.surface,
-              AppColors.surfaceLight,
-            ],
-          ),
-        ),
+      body: StarfieldBackground(
         child: SafeArea(
           child: SingleChildScrollView(
             padding: const EdgeInsets.all(20),

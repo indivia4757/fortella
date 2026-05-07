@@ -2127,4 +2127,235 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get czPig => 'Hợi (Lợn)';
+
+  @override
+  String get diaryTitle => 'Nhật ký vận mệnh';
+
+  @override
+  String get diaryHint => 'Viết suy nghĩ của bạn về kết quả này...';
+
+  @override
+  String get diarySave => 'Lưu';
+
+  @override
+  String get diarySaved => 'Đã lưu nhật ký';
+
+  @override
+  String get diaryEmpty => 'Nhấn để ghi lại suy nghĩ của bạn';
+
+  @override
+  String get palmEduTitle => 'Hướng dẫn xem tay';
+
+  @override
+  String get palmEduBannerTitle => 'Tìm hiểu các đường chỉ tay';
+
+  @override
+  String get palmEduBannerDesc => 'Khám phá ý nghĩa của từng đường chỉ tay';
+
+  @override
+  String get palmEduIntroTitle => 'Cơ bản về xem tay';
+
+  @override
+  String get palmEduIntroDesc =>
+      'Xem tay là công cụ tự khám phá với hàng nghìn năm lịch sử. Qua các đường nét và hình dáng lòng bàn tay, bạn có thể đọc được tính cách, tài năng và dòng chảy cuộc sống.';
+
+  @override
+  String get palmEduMajorLines => '4 ĐƯỜNG CHÍNH';
+
+  @override
+  String get palmEduLifeLine => 'Đường sinh mệnh';
+
+  @override
+  String get palmEduLifeLineDesc =>
+      'Chạy từ giữa ngón cái và ngón trỏ xuống cổ tay. Đại diện cho sức sống, sức khỏe và năng lượng.';
+
+  @override
+  String get palmEduLifeLineTips =>
+      'Độ dài đường sinh mệnh không liên quan trực tiếp đến tuổi thọ. Độ sâu và rõ ràng quan trọng hơn — đường sâu, rõ cho thấy sức sống mạnh mẽ.';
+
+  @override
+  String get palmEduHeadLine => 'Đường trí tuệ';
+
+  @override
+  String get palmEduHeadLineDesc =>
+      'Bắt đầu giữa ngón cái và ngón trỏ, cắt ngang lòng bàn tay. Thể hiện phong cách tư duy, trí tuệ và cách học.';
+
+  @override
+  String get palmEduHeadLineTips =>
+      'Đường thẳng cho thấy tư duy logic/phân tích, đường cong cho thấy tư duy sáng tạo/trực giác. Đường dài hơn nghĩa là thích suy ngẫm sâu.';
+
+  @override
+  String get palmEduHeartLine => 'Đường tình cảm';
+
+  @override
+  String get palmEduHeartLineDesc =>
+      'Bắt đầu dưới ngón út và kéo dài về phía ngón trỏ. Đại diện cho cách thể hiện cảm xúc, tình yêu và phong cách quan hệ.';
+
+  @override
+  String get palmEduHeartLineTips =>
+      'Đường dài đến ngón trỏ cho thấy theo đuổi tình yêu lý tưởng; kết thúc ở ngón giữa cho thấy cách tiếp cận thực tế. Đường cong sâu hơn nghĩa là cảm xúc phong phú hơn.';
+
+  @override
+  String get palmEduFateLine => 'Đường vận mệnh';
+
+  @override
+  String get palmEduFateLineDesc =>
+      'Chạy thẳng đứng từ cổ tay lên ngón giữa. Thể hiện hướng nghề nghiệp, mục đích sống và thành tựu xã hội.';
+
+  @override
+  String get palmEduFateLineTips =>
+      'Không có đường vận mệnh? Đừng lo — điều này phổ biến ở người sống tự do. Nhiều nhánh cho thấy sự đa tài.';
+
+  @override
+  String get palmEduMinorLines => 'ĐƯỜNG PHỤ';
+
+  @override
+  String get palmEduSunLine => 'Đường mặt trời (Đường thành công)';
+
+  @override
+  String get palmEduSunLineDesc =>
+      'Đường thẳng đứng dưới ngón áp út, liên quan đến danh tiếng, thành công và tài năng nghệ thuật.';
+
+  @override
+  String get palmEduSunLineTips =>
+      'Đường mặt trời rõ ràng cho thấy khả năng được công nhận. Nó có thể xuất hiện muộn nên nỗ lực liên tục rất quan trọng.';
+
+  @override
+  String get palmEduHealthLine => 'Đường sức khỏe';
+
+  @override
+  String get palmEduHealthLineDesc =>
+      'Chạy từ dưới ngón út về phía cổ tay, cho biết tình trạng sức khỏe tổng thể.';
+
+  @override
+  String get palmEduHealthLineTips =>
+      'Không có đường sức khỏe thực ra là dấu hiệu tốt. Đường rõ ràng có thể nghĩa là cần chú ý sức khỏe hơn.';
+
+  @override
+  String get palmEduMarriageLine => 'Đường hôn nhân';
+
+  @override
+  String get palmEduMarriageLineDesc =>
+      'Các đường ngang ngắn dưới ngón út, phía trên đường tình cảm. Cho biết các mối quan hệ quan trọng và thời điểm kết hôn.';
+
+  @override
+  String get palmEduMarriageLineTips =>
+      'Số đường không phải số lần kết hôn — mà là số mối duyên sâu đậm. Đường dài và rõ nhất là mối duyên quan trọng nhất.';
+
+  @override
+  String get palmEduHandShape => 'PHÂN TÍCH HÌNH DÁNG TAY';
+
+  @override
+  String get palmEduHandShapeTitle => 'Hình dáng lòng bàn tay và ngón tay';
+
+  @override
+  String get palmEduHandShapeDesc =>
+      'Kích thước lòng bàn tay, tỷ lệ độ dài ngón tay và hình dáng đốt ngón cũng là yếu tố quan trọng để hiểu tính cách và tài năng.';
+
+  @override
+  String get palmEduHandShapeTips =>
+      'Lòng bàn tay rộng với ngón ngắn cho thấy tính thực tế; lòng bàn tay hẹp với ngón dài cho thấy xu hướng phân tích/học thuật. Đốt ngón nổi bật thích tư duy hệ thống.';
+
+  @override
+  String get palmEduTipTitle => 'Để đọc chính xác hơn';
+
+  @override
+  String get palmEduTipDesc =>
+      'Phân tích cả hai tay cùng lúc cho kết quả tốt hơn. Tay trái thể hiện bản chất bẩm sinh, tay phải thể hiện nỗ lực hiện tại. Chụp ảnh trong ánh sáng tốt với lòng bàn tay mở nhẹ.';
+
+  @override
+  String get seasonNewYear => 'Vận mệnh năm mới';
+
+  @override
+  String get seasonNewYearDesc =>
+      'Bắt đầu năm mới bằng cách xem vận mệnh của bạn';
+
+  @override
+  String get seasonSpring => 'Khởi đầu mùa xuân';
+
+  @override
+  String get seasonSpringDesc =>
+      'Xem vận mệnh hôm nay cho khởi đầu mới mùa xuân';
+
+  @override
+  String get seasonSummer => 'Phân tích tay mùa hè';
+
+  @override
+  String get seasonSummerDesc =>
+      'Đọc năng lượng của bạn qua chỉ tay mùa hè sôi động';
+
+  @override
+  String get seasonAutumn => 'Nhân tướng mùa thu';
+
+  @override
+  String get seasonAutumnDesc =>
+      'Mùa thu hoạch, khám phá câu chuyện trên gương mặt bạn';
+
+  @override
+  String get seasonYearEnd => 'Xem trước năm tới';
+
+  @override
+  String get seasonYearEndDesc => 'Kết thúc năm, xem trước vận mệnh năm tới';
+
+  @override
+  String get seasonTagSpring => 'Xuân gợi ý';
+
+  @override
+  String get seasonTagSummer => 'Hạ gợi ý';
+
+  @override
+  String get seasonTagAutumn => 'Thu gợi ý';
+
+  @override
+  String get seasonTagWinter => 'Đông gợi ý';
+
+  @override
+  String get seasonTagEvent => 'Sự kiện mùa';
+
+  @override
+  String get referralTitle => 'Mời bạn bè';
+
+  @override
+  String get referralDesc =>
+      'Mời bạn bè và cả hai đều nhận 2 tín dụng miễn phí!';
+
+  @override
+  String get referralMyCode => 'Mã của tôi';
+
+  @override
+  String get referralEnterCode => 'Bạn có mã giới thiệu từ bạn bè?';
+
+  @override
+  String get referralApply => 'Áp dụng';
+
+  @override
+  String referralShareText(String code) {
+    return 'Xem bói AI miễn phí trên Fortella! Mã giới thiệu: $code\nhttps://fortella.app';
+  }
+
+  @override
+  String referralCount(int count) {
+    return '$count bạn bè đã chấp nhận lời mời';
+  }
+
+  @override
+  String referralSuccess(int credits) {
+    return 'Đã áp dụng mã giới thiệu! Bạn nhận được $credits tín dụng';
+  }
+
+  @override
+  String get referralInvalidCode => 'Mã giới thiệu không hợp lệ';
+
+  @override
+  String get referralOwnCode =>
+      'Không thể sử dụng mã giới thiệu của chính mình';
+
+  @override
+  String get referralAlreadyUsed => 'Bạn đã sử dụng mã giới thiệu rồi';
+
+  @override
+  String get referralAlreadyApplied => 'Đã áp dụng mã giới thiệu';
+
+  @override
+  String get referralError => 'Lỗi khi xử lý mã giới thiệu';
 }

@@ -130,7 +130,13 @@ class AuthService extends ChangeNotifier {
   Future<bool> signInWithGoogle() async {
     try {
       // Google Sign In
-      const webClientId = ''; // TODO: Google Cloud Console에서 Web Client ID 설정
+      // TODO: Google Cloud Console에서 OAuth 2.0 Web Client ID를 발급받아 아래에 입력하세요.
+      // https://console.cloud.google.com/ → API 및 서비스 → 사용자 인증 정보
+      // 설정하지 않으면 Android에서 Google 로그인이 실패할 수 있습니다.
+      const webClientId = '';
+      if (webClientId.isEmpty) {
+        debugPrint('AuthService: Google Web Client ID가 설정되지 않았습니다. Google 로그인이 제한될 수 있습니다.');
+      }
       final googleSignIn = GoogleSignIn(
         serverClientId: webClientId.isEmpty ? null : webClientId,
       );

@@ -5,6 +5,7 @@ import '../config/app_colors.dart';
 import '../config/app_theme.dart';
 import '../l10n/app_localizations.dart';
 import '../utils/page_transitions.dart';
+import '../widgets/observatory.dart';
 import 'profile_screen.dart';
 import 'main_shell.dart';
 
@@ -42,12 +43,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
 
   void _goToProfile() {
     OnboardingScreen.markComplete();
-    Navigator.of(context).pushReplacement(
-      FadeRoute(page: const MainShell()),
-    );
-    Navigator.of(context).push(
-      SlideUpRoute(page: const ProfileScreen()),
-    );
+    Navigator.of(context).pushReplacement(FadeRoute(page: const MainShell()));
+    Navigator.of(context).push(SlideUpRoute(page: const ProfileScreen()));
   }
 
   @override
@@ -56,6 +53,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     super.dispose();
   }
 
+  // ----- zodiac helpers (logic unchanged) -----
   static String _getZodiacKey(DateTime date) {
     final m = date.month;
     final d = date.day;
@@ -152,9 +150,10 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
       builder: (context, child) {
         return Theme(
           data: Theme.of(context).copyWith(
-            colorScheme: const ColorScheme.dark(
-              primary: AppColors.accent,
-              surface: AppColors.surface,
+            colorScheme: ColorScheme.dark(
+              primary: AppColors.gold,
+              surface: AppColors.ink,
+              onSurface: AppColors.textPrimary,
             ),
           ),
           child: child!,
@@ -180,145 +179,126 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         icon: Icons.auto_awesome,
         title: l10n.onboardingTitle1,
         description: l10n.onboardingDesc1,
+        accent: AppColors.gold,
       ),
       _OnboardingPage(
-        icon: Icons.person_outline,
+        icon: Icons.nightlight_round,
         title: l10n.onboardingTitle2,
         description: l10n.onboardingDesc2,
+        accent: AppColors.lavender,
       ),
       _OnboardingPage(
         icon: Icons.article_outlined,
         title: l10n.onboardingTitle3,
         description: l10n.onboardingDesc3,
+        accent: AppColors.coral,
       ),
     ];
 
     return Scaffold(
-      body: Container(
-        decoration: const BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            colors: AppColors.backgroundGradient,
-          ),
-        ),
+      body: StarfieldBackground(
         child: SafeArea(
           child: Column(
             children: [
-              // Skip button
-              Align(
-                alignment: Alignment.topRight,
-                child: Padding(
-                  padding: const EdgeInsets.all(16),
-                  child: TextButton(
-                    onPressed: _goToMain,
-                    child: Text(
-                      l10n.onboardingSkip,
-                      style: AppTypography.bodySmall.copyWith(
-                        color: AppColors.textTertiary,
+              // top row — crest + skip
+              Padding(
+                padding: const EdgeInsets.fromLTRB(22, 14, 18, 6),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    const MonoLabel('· WELCOME ·'),
+                    TextButton(
+                      onPressed: _goToMain,
+                      style: TextButton.styleFrom(
+                        foregroundColor: AppColors.textTertiary,
+                        padding: const EdgeInsets.symmetric(horizontal: 8),
+                      ),
+                      child: Text(
+                        l10n.onboardingSkip,
+                        style: AppTypography.mono(
+                          size: 10,
+                          color: AppColors.textTertiary,
+                          letterSpacing: 2.4,
+                        ),
                       ),
                     ),
-                  ),
+                  ],
                 ),
               ),
-              // Pages
+              // pages
               Expanded(
                 child: PageView.builder(
                   controller: _pageController,
                   itemCount: totalPages,
-                  onPageChanged: (index) => setState(() => _currentPage = index),
+                  onPageChanged: (index) {
+                    HapticFeedback.selectionClick();
+                    setState(() => _currentPage = index);
+                  },
                   itemBuilder: (context, index) {
                     if (index < 3) return pages[index];
                     return _buildAhaMomentPage(l10n);
                   },
                 ),
               ),
-              // Indicators
+              // indicators
               Padding(
-                padding: const EdgeInsets.symmetric(vertical: 20),
+                padding: const EdgeInsets.symmetric(vertical: 18),
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: List.generate(
                     totalPages,
                     (index) => AnimatedContainer(
-                      duration: const Duration(milliseconds: 300),
+                      duration: AppDurations.normal,
                       margin: const EdgeInsets.symmetric(horizontal: 4),
-                      width: _currentPage == index ? 24 : 8,
-                      height: 8,
+                      width: _currentPage == index ? 24 : 5,
+                      height: 5,
                       decoration: BoxDecoration(
                         color: _currentPage == index
-                            ? AppColors.accent
+                            ? AppColors.gold
                             : AppColors.textTertiary.withValues(alpha: 0.3),
-                        borderRadius: BorderRadius.circular(4),
+                        borderRadius: BorderRadius.circular(3),
                       ),
                     ),
                   ),
                 ),
               ),
-              // Bottom buttons
+              // bottom button area
               Padding(
-                padding: const EdgeInsets.fromLTRB(24, 0, 24, 32),
+                padding: const EdgeInsets.fromLTRB(28, 0, 28, 32),
                 child: _currentPage == totalPages - 1
                     ? Column(
                         children: [
-                          SizedBox(
-                            width: double.infinity,
-                            height: 52,
-                            child: ElevatedButton(
-                              onPressed: _goToProfile,
-                              style: ElevatedButton.styleFrom(
-                                backgroundColor: AppColors.accent,
-                                foregroundColor: Colors.white,
-                                shape: RoundedRectangleBorder(
-                                  borderRadius: AppRadius.lgAll,
-                                ),
-                              ),
-                              child: Text(
-                                l10n.onboardingSetupProfile,
-                                style: const TextStyle(
-                                  fontSize: 16,
-                                  fontWeight: FontWeight.bold,
-                                ),
-                              ),
-                            ),
+                          PillButton(
+                            label: l10n.onboardingSetupProfile,
+                            trailingIcon: Icons.arrow_forward,
+                            onTap: _goToProfile,
                           ),
-                          const SizedBox(height: 12),
+                          const SizedBox(height: 10),
                           TextButton(
                             onPressed: _goToMain,
+                            style: TextButton.styleFrom(
+                              foregroundColor: AppColors.textSecondary,
+                            ),
                             child: Text(
                               l10n.onboardingSkip,
-                              style: AppTypography.bodyMedium.copyWith(
+                              style: AppTypography.serifBody(
+                                size: 13,
                                 color: AppColors.textSecondary,
                               ),
                             ),
                           ),
                         ],
                       )
-                    : SizedBox(
-                        width: double.infinity,
-                        height: 52,
-                        child: ElevatedButton(
-                          onPressed: () {
-                            _pageController.nextPage(
-                              duration: const Duration(milliseconds: 300),
-                              curve: Curves.easeInOut,
-                            );
-                          },
-                          style: ElevatedButton.styleFrom(
-                            backgroundColor: AppColors.accent,
-                            foregroundColor: Colors.white,
-                            shape: RoundedRectangleBorder(
-                              borderRadius: AppRadius.lgAll,
-                            ),
-                          ),
-                          child: Text(
-                            l10n.onboardingNext,
-                            style: const TextStyle(
-                              fontSize: 16,
-                              fontWeight: FontWeight.bold,
-                            ),
-                          ),
-                        ),
+                    : PillButton(
+                        label: l10n.onboardingNext,
+                        trailingIcon: Icons.arrow_forward,
+                        onTap: () {
+                          HapticFeedback.lightImpact();
+                          _pageController.nextPage(
+                            duration: AppDurations.normal,
+                            curve: Curves.easeInOut,
+                          );
+                        },
                       ),
               ),
             ],
@@ -330,58 +310,30 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
 
   Widget _buildAhaMomentPage(AppLocalizations l10n) {
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 32),
+      padding: const EdgeInsets.symmetric(horizontal: 28),
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Text(
-            l10n.onboardingAhaTitle,
-            style: AppTypography.headingLarge.copyWith(
-              color: AppColors.textPrimary,
-            ),
-            textAlign: TextAlign.center,
+          const MonoLabel('· a first reading ·'),
+          const SizedBox(height: 14),
+          SerifHeadline(
+            text: l10n.onboardingAhaTitle,
+            size: 28,
+            align: TextAlign.center,
           ),
-          const SizedBox(height: 8),
+          const SizedBox(height: 14),
           Text(
             l10n.onboardingAhaDesc,
-            style: AppTypography.bodyMedium.copyWith(
-              color: AppColors.textSecondary,
-            ),
+            style: AppTypography.serifBody(size: 14, color: AppColors.textSecondary),
             textAlign: TextAlign.center,
           ),
-          const SizedBox(height: 24),
-          // 생년월일 선택 버튼
-          InkWell(
+          const SizedBox(height: 28),
+          _DateField(
+            selected: _selectedBirthDate,
             onTap: _pickBirthDate,
-            borderRadius: AppRadius.lgAll,
-            child: Ink(
-              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
-              decoration: BoxDecoration(
-                color: AppColors.cardBackground,
-                borderRadius: AppRadius.lgAll,
-                border: Border.all(color: AppColors.cardBorder),
-              ),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  const Icon(Icons.calendar_today, color: AppColors.accent, size: 20),
-                  const SizedBox(width: 10),
-                  Text(
-                    _selectedBirthDate != null
-                        ? '${_selectedBirthDate!.year}.${_selectedBirthDate!.month.toString().padLeft(2, '0')}.${_selectedBirthDate!.day.toString().padLeft(2, '0')}'
-                        : l10n.birthDateHint,
-                    style: AppTypography.bodyMedium.copyWith(
-                      color: _selectedBirthDate != null
-                          ? AppColors.textPrimary
-                          : AppColors.textTertiary,
-                    ),
-                  ),
-                ],
-              ),
-            ),
+            placeholder: l10n.birthDateHint,
           ),
-          const SizedBox(height: 20),
-          // 미니 운세 결과
+          const SizedBox(height: 22),
           if (_showMiniResult && _selectedBirthDate != null)
             _buildMiniResult(l10n),
         ],
@@ -400,50 +352,32 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
 
     return AnimatedOpacity(
       opacity: _showMiniResult ? 1.0 : 0.0,
-      duration: const Duration(milliseconds: 500),
-      child: Container(
+      duration: AppDurations.slow,
+      child: GlassCard(
+        gold: true,
         padding: const EdgeInsets.all(20),
-        decoration: BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-            colors: [
-              AppColors.primary.withValues(alpha: 0.15),
-              AppColors.accent.withValues(alpha: 0.1),
-            ],
-          ),
-          borderRadius: AppRadius.lgAll,
-          border: Border.all(
-            color: AppColors.primary.withValues(alpha: 0.3),
-          ),
-        ),
         child: Column(
           children: [
-            // 별자리 + 띠
             Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 _buildInfoChip(zodiacEmoji, zodiacName),
-                const SizedBox(width: 12),
+                const SizedBox(width: 10),
                 _buildInfoChip(czEmoji, czName),
               ],
             ),
             const SizedBox(height: 16),
             Text(
               zodiacFortune,
-              style: AppTypography.bodyMedium.copyWith(
+              style: AppTypography.serifBody(
+                size: 14,
+                italic: true,
                 color: AppColors.textPrimary,
-                height: 1.5,
               ),
               textAlign: TextAlign.center,
             ),
-            const SizedBox(height: 12),
-            Text(
-              l10n.onboardingAhaMore,
-              style: AppTypography.caption.copyWith(
-                color: AppColors.accent,
-              ),
-            ),
+            const SizedBox(height: 10),
+            MonoLabel(l10n.onboardingAhaMore, size: 9, centered: true),
           ],
         ),
       ),
@@ -452,22 +386,20 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
 
   Widget _buildInfoChip(String emoji, String label) {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
       decoration: BoxDecoration(
-        color: AppColors.cardBackground,
-        borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: AppColors.cardBorder),
+        color: AppColors.ink,
+        borderRadius: AppRadius.pillAll,
+        border: Border.all(color: AppColors.hairGold),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Text(emoji, style: const TextStyle(fontSize: 20)),
+          Text(emoji, style: const TextStyle(fontSize: 16)),
           const SizedBox(width: 6),
           Text(
             label,
-            style: AppTypography.labelMedium.copyWith(
-              color: AppColors.textPrimary,
-            ),
+            style: AppTypography.sans(size: 12, weight: FontWeight.w500, color: AppColors.textPrimary),
           ),
         ],
       ),
@@ -475,53 +407,128 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   }
 }
 
+// -----------------------------------------------------------------------------
+// page widgets
+// -----------------------------------------------------------------------------
+
 class _OnboardingPage extends StatelessWidget {
   final IconData icon;
   final String title;
   final String description;
+  final Color accent;
 
   const _OnboardingPage({
     required this.icon,
     required this.title,
     required this.description,
+    required this.accent,
   });
 
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 40),
+      padding: const EdgeInsets.symmetric(horizontal: 36),
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Container(
-            width: 120,
-            height: 120,
-            decoration: BoxDecoration(
-              gradient: const LinearGradient(
-                colors: AppColors.buttonGradient,
+          // celestial disc
+          Stack(
+            alignment: Alignment.center,
+            children: [
+              Container(
+                width: 180,
+                height: 180,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  gradient: RadialGradient(
+                    colors: [
+                      accent.withValues(alpha: 0.3),
+                      accent.withValues(alpha: 0),
+                    ],
+                  ),
+                ),
               ),
-              borderRadius: BorderRadius.circular(30),
-            ),
-            child: Icon(icon, size: 56, color: Colors.white),
+              Container(
+                width: 120,
+                height: 120,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  border: Border.all(color: accent.withValues(alpha: 0.3), width: 1),
+                ),
+              ),
+              Container(
+                width: 88,
+                height: 88,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: AppColors.ink,
+                  border: Border.all(color: accent, width: 1.2),
+                  boxShadow: [
+                    BoxShadow(
+                      color: accent.withValues(alpha: 0.3),
+                      blurRadius: 30,
+                      offset: const Offset(0, 0),
+                    ),
+                  ],
+                ),
+                child: Icon(icon, size: 36, color: accent),
+              ),
+            ],
           ),
           const SizedBox(height: 40),
-          Text(
-            title,
-            style: AppTypography.headingLarge.copyWith(
-              color: AppColors.textPrimary,
-            ),
-            textAlign: TextAlign.center,
-          ),
-          const SizedBox(height: 16),
+          SerifHeadline(text: title, size: 30, align: TextAlign.center),
+          const SizedBox(height: 14),
           Text(
             description,
-            style: AppTypography.bodyLarge.copyWith(
-              color: AppColors.textSecondary,
-              height: 1.6,
-            ),
+            style: AppTypography.serifBody(size: 14, color: AppColors.textSecondary),
             textAlign: TextAlign.center,
           ),
         ],
+      ),
+    );
+  }
+}
+
+class _DateField extends StatelessWidget {
+  final DateTime? selected;
+  final VoidCallback onTap;
+  final String placeholder;
+  const _DateField({required this.selected, required this.onTap, required this.placeholder});
+
+  @override
+  Widget build(BuildContext context) {
+    return Material(
+      color: Colors.transparent,
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: AppRadius.lgAll,
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 16),
+          decoration: BoxDecoration(
+            color: AppColors.textPrimary.withValues(alpha: 0.02),
+            borderRadius: AppRadius.lgAll,
+            border: Border.all(
+              color: selected != null ? AppColors.goldLine : AppColors.hair,
+            ),
+          ),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Icon(Icons.calendar_today_outlined, size: 16, color: AppColors.gold),
+              const SizedBox(width: 12),
+              Text(
+                selected != null
+                    ? '${selected!.year} · ${selected!.month.toString().padLeft(2, '0')} · ${selected!.day.toString().padLeft(2, '0')}'
+                    : placeholder,
+                style: AppTypography.serifTitle(
+                  size: 17,
+                  color: selected != null ? AppColors.textPrimary : AppColors.textTertiary,
+                  italic: selected == null,
+                ),
+              ),
+            ],
+          ),
+        ),
       ),
     );
   }

@@ -666,5 +666,91 @@
   "czMonkey": "申（さる）",
   "czRooster": "酉（とり）",
   "czDog": "戌（いぬ）",
-  "czPig": "亥（いのしし）"
+  "czPig": "亥（いのしし）",
+
+  "diaryTitle": "占い日記",
+  "diaryHint": "この鑑定を見て感じたことやメモを残しましょう...",
+  "diarySave": "保存",
+  "diarySaved": "日記が保存されました",
+  "diaryEmpty": "タップして今日の感想を記録しましょう",
+
+  "palmEduTitle": "手相ガイド",
+  "palmEduBannerTitle": "手相の線を学ぶ",
+  "palmEduBannerDesc": "各手相線の意味と読み方を学びましょう",
+  "palmEduIntroTitle": "手相学の基本",
+  "palmEduIntroDesc": "手相学は数千年の歴史を持つ自己理解のツールです。手のひらの線や形を通して、性格、才能、人生の流れを読み取ることができます。",
+  "palmEduMajorLines": "主要4大線",
+  "palmEduLifeLine": "生命線",
+  "palmEduLifeLineDesc": "親指と人差し指の間から手首方向に伸びる線です。生命力、健康、活力を表します。",
+  "palmEduLifeLineTips": "生命線の長さは寿命と直接関係ありません。線の深さと鮮明さがより重要で、深く鮮明なほど強い生命力を意味します。",
+  "palmEduHeadLine": "頭脳線",
+  "palmEduHeadLineDesc": "親指と人差し指の間から手のひらを横切る線です。思考方法、知的能力、学習スタイルを示します。",
+  "palmEduHeadLineTips": "直線型は論理的・分析的思考を、曲線型は創造的・直感的思考を意味します。長いほど深い思索を楽しむタイプです。",
+  "palmEduHeartLine": "感情線",
+  "palmEduHeartLineDesc": "小指の下から人差し指方向に伸びる線です。感情表現、恋愛、対人関係のスタイルを表します。",
+  "palmEduHeartLineTips": "人差し指まで長く伸びると理想的な恋愛を追求し、中指で終わると実用的な恋愛観を持ちます。曲線が深いほど感情が豊かです。",
+  "palmEduFateLine": "運命線",
+  "palmEduFateLineDesc": "手首から中指方向に垂直に上がる線です。職業、人生の方向、社会的成功を示します。",
+  "palmEduFateLineTips": "運命線がなくても心配不要です。自由な生き方をする人によくあります。複数に分かれると多才さを意味します。",
+  "palmEduMinorLines": "補助線",
+  "palmEduSunLine": "太陽線（成功線）",
+  "palmEduSunLineDesc": "薬指の下に向かう垂直線で、名誉、成功、芸術的才能に関連します。",
+  "palmEduSunLineTips": "太陽線が鮮明だと公の認知を受ける可能性が高いです。遅く現れることもあるので、継続的な努力が大切です。",
+  "palmEduHealthLine": "健康線",
+  "palmEduHealthLineDesc": "小指の下から手首方向に伸びる線で、全体的な健康状態を表します。",
+  "palmEduHealthLineTips": "健康線がないのはむしろ良い兆候です。線が目立つ場合は健康により気を配る必要があるかもしれません。",
+  "palmEduMarriageLine": "結婚線",
+  "palmEduMarriageLineDesc": "小指の下、感情線の上にある短い水平線で、重要な縁と結婚時期を表します。",
+  "palmEduMarriageLineTips": "線の数は結婚回数ではなく、深い縁の数を意味します。最も長く鮮明な線が最も重要な縁です。",
+  "palmEduHandShape": "手の形分析",
+  "palmEduHandShapeTitle": "手のひらと指の形",
+  "palmEduHandShapeDesc": "手のひらの大きさ、指の長さの比率、関節の形も性格や才能を把握する重要な要素です。",
+  "palmEduHandShapeTips": "広い手のひらに短い指は実用的な性格、狭い手のひらに長い指は分析的・学問的な傾向を表します。関節が太いと体系的思考を好みます。",
+  "palmEduTipTitle": "より正確な分析のために",
+  "palmEduTipDesc": "両手を一緒に分析するとより正確です。左手は生まれ持った傾向を、右手は現在の努力の結果を表します。明るい照明で手のひらを軽く開いて撮影してください。",
+
+  "seasonNewYear": "新年の運勢",
+  "seasonNewYearDesc": "新年を迎え、今年の運勢を確認しましょう",
+  "seasonSpring": "春の新出発",
+  "seasonSpringDesc": "新しい始まりにふさわしい今日の運勢を確認しましょう",
+  "seasonSummer": "夏の手相分析",
+  "seasonSummerDesc": "活気ある夏、手相であなたのエネルギーを読みましょう",
+  "seasonAutumn": "秋の人相分析",
+  "seasonAutumnDesc": "実りの季節、顔に刻まれたあなたの物語を読みましょう",
+  "seasonYearEnd": "来年の運勢プレビュー",
+  "seasonYearEndDesc": "一年の締めくくりに、来年の運勢を先取りしましょう",
+  "seasonTagSpring": "春のおすすめ",
+  "seasonTagSummer": "夏のおすすめ",
+  "seasonTagAutumn": "秋のおすすめ",
+  "seasonTagWinter": "冬のおすすめ",
+  "seasonTagEvent": "季節イベント",
+
+  "referralTitle": "友達を招待",
+  "referralDesc": "友達を招待すると、お互いにクレジット2個もらえます！",
+  "referralMyCode": "マイコード",
+  "referralEnterCode": "友達の紹介コードをお持ちですか？",
+  "referralApply": "適用",
+  "referralShareText": "Fortellaで無料AI占いを体験しよう！紹介コード：{code}\nhttps://fortella.app",
+  "@referralShareText": {
+    "placeholders": {
+      "code": { "type": "String" }
+    }
+  },
+  "referralCount": "{count}人の友達が招待を受けました",
+  "@referralCount": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "referralSuccess": "紹介コードが適用されました！クレジット{credits}個を獲得",
+  "@referralSuccess": {
+    "placeholders": {
+      "credits": { "type": "int" }
+    }
+  },
+  "referralInvalidCode": "無効な紹介コードです",
+  "referralOwnCode": "自分の紹介コードは使用できません",
+  "referralAlreadyUsed": "すでに紹介コードを使用済みです",
+  "referralAlreadyApplied": "紹介コード適用済み",
+  "referralError": "紹介コードの処理中にエラーが発生しました"
 }

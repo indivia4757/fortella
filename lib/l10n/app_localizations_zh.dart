@@ -1991,4 +1991,215 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get czPig => '猪';
+
+  @override
+  String get diaryTitle => '我的运势日记';
+
+  @override
+  String get diaryHint => '写下你对这次运势的感想...';
+
+  @override
+  String get diarySave => '保存';
+
+  @override
+  String get diarySaved => '日记已保存';
+
+  @override
+  String get diaryEmpty => '点击记录你的想法';
+
+  @override
+  String get palmEduTitle => '手相指南';
+
+  @override
+  String get palmEduBannerTitle => '学习手相线';
+
+  @override
+  String get palmEduBannerDesc => '了解每条手相线的含义和解读方法';
+
+  @override
+  String get palmEduIntroTitle => '手相学基础';
+
+  @override
+  String get palmEduIntroDesc => '手相学是有数千年历史的自我认知工具。通过手掌的线条和形态，可以解读性格、才能和人生走向。';
+
+  @override
+  String get palmEduMajorLines => '四大主线';
+
+  @override
+  String get palmEduLifeLine => '生命线';
+
+  @override
+  String get palmEduLifeLineDesc => '从拇指和食指之间开始，向手腕方向延伸。代表生命力、健康和活力。';
+
+  @override
+  String get palmEduLifeLineTips =>
+      '生命线的长度与寿命没有直接关系。线的深度和清晰度更重要——越深越清晰表示生命力越强。';
+
+  @override
+  String get palmEduHeadLine => '智慧线';
+
+  @override
+  String get palmEduHeadLineDesc => '从拇指和食指之间开始，横穿手掌。展示思维方式、智力和学习风格。';
+
+  @override
+  String get palmEduHeadLineTips => '直线型表示逻辑分析型思维，曲线型表示创意直觉型思维。线越长代表越喜欢深度思考。';
+
+  @override
+  String get palmEduHeartLine => '感情线';
+
+  @override
+  String get palmEduHeartLineDesc => '从小指下方开始，向食指方向延伸。代表情感表达、爱情和人际关系风格。';
+
+  @override
+  String get palmEduHeartLineTips =>
+      '延伸到食指表示追求理想爱情，在中指处结束表示务实的恋爱观。曲线越深表示情感越丰富。';
+
+  @override
+  String get palmEduFateLine => '命运线';
+
+  @override
+  String get palmEduFateLineDesc => '从手腕向中指方向垂直上升。展示职业方向、人生目标和社会成就。';
+
+  @override
+  String get palmEduFateLineTips => '没有命运线不用担心——自由生活的人常见。分成多条表示多才多艺。';
+
+  @override
+  String get palmEduMinorLines => '辅助线';
+
+  @override
+  String get palmEduSunLine => '太阳线（成功线）';
+
+  @override
+  String get palmEduSunLineDesc => '无名指下方的垂直线，与名誉、成功和艺术才能相关。';
+
+  @override
+  String get palmEduSunLineTips => '太阳线清晰表示有获得公众认可的可能。它可能较晚出现，持续努力很重要。';
+
+  @override
+  String get palmEduHealthLine => '健康线';
+
+  @override
+  String get palmEduHealthLineDesc => '从小指下方向手腕方向延伸，表示整体健康状况。';
+
+  @override
+  String get palmEduHealthLineTips => '没有健康线反而是好兆头。线条明显可能意味着需要更加关注健康。';
+
+  @override
+  String get palmEduMarriageLine => '婚姻线';
+
+  @override
+  String get palmEduMarriageLineDesc => '小指下方、感情线上方的短横线，表示重要姻缘和结婚时机。';
+
+  @override
+  String get palmEduMarriageLineTips =>
+      '线的数量不代表结婚次数——而是深厚缘分的数量。最长最清晰的线代表最重要的姻缘。';
+
+  @override
+  String get palmEduHandShape => '手型分析';
+
+  @override
+  String get palmEduHandShapeTitle => '手掌和手指形态';
+
+  @override
+  String get palmEduHandShapeDesc => '手掌大小、手指长度比例、关节形态等也是了解性格和才能的重要因素。';
+
+  @override
+  String get palmEduHandShapeTips => '宽手掌短手指表示务实性格，窄手掌长手指表示分析学术型。关节突出者偏好系统性思维。';
+
+  @override
+  String get palmEduTipTitle => '更准确的分析';
+
+  @override
+  String get palmEduTipDesc =>
+      '双手一起分析结果更准确。左手展示天生特质，右手展示后天努力的成果。在明亮光线下轻轻张开手掌拍照。';
+
+  @override
+  String get seasonNewYear => '新年运势';
+
+  @override
+  String get seasonNewYearDesc => '新年伊始，查看今年的运势吧';
+
+  @override
+  String get seasonSpring => '春季新起点';
+
+  @override
+  String get seasonSpringDesc => '新的开始，查看今日运势吧';
+
+  @override
+  String get seasonSummer => '夏季手相分析';
+
+  @override
+  String get seasonSummerDesc => '活力四射的夏天，通过手相读取你的能量';
+
+  @override
+  String get seasonAutumn => '秋季面相分析';
+
+  @override
+  String get seasonAutumnDesc => '收获的季节，读取你面相中的故事';
+
+  @override
+  String get seasonYearEnd => '明年运势预览';
+
+  @override
+  String get seasonYearEndDesc => '年末之际，提前查看明年的运势';
+
+  @override
+  String get seasonTagSpring => '春季推荐';
+
+  @override
+  String get seasonTagSummer => '夏季推荐';
+
+  @override
+  String get seasonTagAutumn => '秋季推荐';
+
+  @override
+  String get seasonTagWinter => '冬季推荐';
+
+  @override
+  String get seasonTagEvent => '季节活动';
+
+  @override
+  String get referralTitle => '邀请朋友';
+
+  @override
+  String get referralDesc => '邀请朋友，双方各获得2个免费积分！';
+
+  @override
+  String get referralMyCode => '我的代码';
+
+  @override
+  String get referralEnterCode => '有朋友的推荐码吗？';
+
+  @override
+  String get referralApply => '使用';
+
+  @override
+  String referralShareText(String code) {
+    return '在Fortella获取免费AI运势！推荐码：$code\nhttps://fortella.app';
+  }
+
+  @override
+  String referralCount(int count) {
+    return '$count位朋友接受了邀请';
+  }
+
+  @override
+  String referralSuccess(int credits) {
+    return '推荐码已使用！获得$credits个积分';
+  }
+
+  @override
+  String get referralInvalidCode => '无效的推荐码';
+
+  @override
+  String get referralOwnCode => '不能使用自己的推荐码';
+
+  @override
+  String get referralAlreadyUsed => '已经使用过推荐码';
+
+  @override
+  String get referralAlreadyApplied => '推荐码已使用';
+
+  @override
+  String get referralError => '处理推荐码时出错';
 }

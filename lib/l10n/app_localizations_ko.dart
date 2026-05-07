@@ -2012,4 +2012,228 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get czPig => '돼지띠';
+
+  @override
+  String get diaryTitle => '나의 운세 일기';
+
+  @override
+  String get diaryHint => '이 운세를 보고 느낀 점이나 메모를 남겨보세요...';
+
+  @override
+  String get diarySave => '저장';
+
+  @override
+  String get diarySaved => '일기가 저장되었습니다';
+
+  @override
+  String get diaryEmpty => '탭하여 오늘의 생각을 기록해보세요';
+
+  @override
+  String get palmEduTitle => '손금 가이드';
+
+  @override
+  String get palmEduBannerTitle => '손금 라인 배우기';
+
+  @override
+  String get palmEduBannerDesc => '각 손금선의 의미와 해석법을 알아보세요';
+
+  @override
+  String get palmEduIntroTitle => '손금학 기초';
+
+  @override
+  String get palmEduIntroDesc =>
+      '손금은 수천 년의 역사를 가진 자기이해 도구입니다. 손바닥의 선과 형태를 통해 성격, 재능, 삶의 흐름을 읽을 수 있습니다.';
+
+  @override
+  String get palmEduMajorLines => '주요 4대선';
+
+  @override
+  String get palmEduLifeLine => '생명선';
+
+  @override
+  String get palmEduLifeLineDesc =>
+      '엄지와 검지 사이에서 시작하여 손목 방향으로 내려가는 선입니다. 생명력, 건강, 활력을 나타냅니다.';
+
+  @override
+  String get palmEduLifeLineTips =>
+      '생명선의 길이는 수명과 직접 관계가 없습니다. 선의 깊이와 선명도가 더 중요하며, 깊고 선명할수록 강한 생명력을 의미합니다.';
+
+  @override
+  String get palmEduHeadLine => '두뇌선';
+
+  @override
+  String get palmEduHeadLineDesc =>
+      '엄지와 검지 사이에서 시작하여 손바닥을 가로지르는 선입니다. 사고방식, 지적 능력, 학습 스타일을 보여줍니다.';
+
+  @override
+  String get palmEduHeadLineTips =>
+      '직선형은 논리적·분석적 사고를, 곡선형은 창의적·직관적 사고를 의미합니다. 길이가 길수록 깊은 사색을 즐기는 타입입니다.';
+
+  @override
+  String get palmEduHeartLine => '감정선';
+
+  @override
+  String get palmEduHeartLineDesc =>
+      '새끼손가락 아래에서 시작하여 검지 방향으로 뻗는 선입니다. 감정 표현, 사랑, 대인관계 스타일을 나타냅니다.';
+
+  @override
+  String get palmEduHeartLineTips =>
+      '검지까지 길게 뻗으면 이상적인 사랑을 추구하고, 중지에서 끝나면 실용적인 연애관을 가집니다. 곡선이 깊을수록 감정이 풍부합니다.';
+
+  @override
+  String get palmEduFateLine => '운명선';
+
+  @override
+  String get palmEduFateLineDesc =>
+      '손목에서 중지 방향으로 수직 올라가는 선입니다. 직업, 인생 방향, 사회적 성취를 보여줍니다.';
+
+  @override
+  String get palmEduFateLineTips =>
+      '운명선이 없다고 걱정할 필요는 없습니다. 자유로운 삶을 사는 사람에게 흔합니다. 여러 갈래로 나뉘면 다재다능함을 뜻합니다.';
+
+  @override
+  String get palmEduMinorLines => '보조선';
+
+  @override
+  String get palmEduSunLine => '태양선 (성공선)';
+
+  @override
+  String get palmEduSunLineDesc => '약지 아래로 향하는 수직선으로, 명예, 성공, 예술적 재능과 관련됩니다.';
+
+  @override
+  String get palmEduSunLineTips =>
+      '태양선이 선명하면 대중적 인정을 받을 가능성이 높습니다. 늦게 나타나는 경우도 있으니 꾸준한 노력이 중요합니다.';
+
+  @override
+  String get palmEduHealthLine => '건강선';
+
+  @override
+  String get palmEduHealthLineDesc =>
+      '새끼손가락 아래에서 손목 방향으로 내려가는 선으로, 전반적 건강 상태를 나타냅니다.';
+
+  @override
+  String get palmEduHealthLineTips =>
+      '건강선이 없는 것이 오히려 좋은 징조입니다. 선이 뚜렷하면 건강에 더 신경 쓸 필요가 있다는 의미일 수 있습니다.';
+
+  @override
+  String get palmEduMarriageLine => '결혼선';
+
+  @override
+  String get palmEduMarriageLineDesc =>
+      '새끼손가락 아래, 감정선 위에 있는 짧은 수평선으로, 중요한 인연과 결혼 시기를 나타냅니다.';
+
+  @override
+  String get palmEduMarriageLineTips =>
+      '결혼선의 수는 결혼 횟수가 아니라 깊은 인연의 수를 뜻합니다. 길고 선명한 선이 가장 중요한 인연입니다.';
+
+  @override
+  String get palmEduHandShape => '손 형태 분석';
+
+  @override
+  String get palmEduHandShapeTitle => '손바닥과 손가락 형태';
+
+  @override
+  String get palmEduHandShapeDesc =>
+      '손바닥의 크기, 손가락 길이 비율, 마디 형태 등도 성격과 재능을 파악하는 데 중요한 요소입니다.';
+
+  @override
+  String get palmEduHandShapeTips =>
+      '넓은 손바닥에 짧은 손가락은 실용적 성격, 좁은 손바닥에 긴 손가락은 분석적·학문적 성향을 나타냅니다. 손가락 마디가 굵으면 체계적 사고를 선호합니다.';
+
+  @override
+  String get palmEduTipTitle => '더 정확한 분석을 위해';
+
+  @override
+  String get palmEduTipDesc =>
+      '양손을 함께 분석하면 더 정확합니다. 왼손은 타고난 성향을, 오른손은 현재 노력의 결과를 보여줍니다. 밝은 조명에서 손바닥을 가볍게 펴고 촬영하세요.';
+
+  @override
+  String get seasonNewYear => '새해 운세';
+
+  @override
+  String get seasonNewYearDesc => '새해를 맞아 올해의 사주를 확인해보세요';
+
+  @override
+  String get seasonSpring => '봄의 새 출발';
+
+  @override
+  String get seasonSpringDesc => '새로운 시작에 맞는 오늘의 운세를 확인해보세요';
+
+  @override
+  String get seasonSummer => '여름 손금 분석';
+
+  @override
+  String get seasonSummerDesc => '활기찬 여름, 손금으로 당신의 에너지를 읽어보세요';
+
+  @override
+  String get seasonAutumn => '가을 관상 분석';
+
+  @override
+  String get seasonAutumnDesc => '결실의 계절, 얼굴에 담긴 당신의 이야기를 읽어보세요';
+
+  @override
+  String get seasonYearEnd => '내년 운세 미리보기';
+
+  @override
+  String get seasonYearEndDesc => '한 해를 마무리하며 내년의 사주를 미리 확인해보세요';
+
+  @override
+  String get seasonTagSpring => '봄 추천';
+
+  @override
+  String get seasonTagSummer => '여름 추천';
+
+  @override
+  String get seasonTagAutumn => '가을 추천';
+
+  @override
+  String get seasonTagWinter => '겨울 추천';
+
+  @override
+  String get seasonTagEvent => '시즌 이벤트';
+
+  @override
+  String get referralTitle => '친구 초대';
+
+  @override
+  String get referralDesc => '친구를 초대하면 나와 친구 모두 크레딧 2개를 받아요!';
+
+  @override
+  String get referralMyCode => '내 코드';
+
+  @override
+  String get referralEnterCode => '친구의 추천 코드가 있나요?';
+
+  @override
+  String get referralApply => '적용';
+
+  @override
+  String referralShareText(String code) {
+    return 'Fortella에서 AI 운세를 무료로 받아보세요! 추천 코드: $code\nhttps://fortella.app';
+  }
+
+  @override
+  String referralCount(int count) {
+    return '$count명의 친구가 초대를 수락했어요';
+  }
+
+  @override
+  String referralSuccess(int credits) {
+    return '추천 코드가 적용되었습니다! 크레딧 $credits개를 받았어요';
+  }
+
+  @override
+  String get referralInvalidCode => '존재하지 않는 추천 코드입니다';
+
+  @override
+  String get referralOwnCode => '본인의 추천 코드는 사용할 수 없습니다';
+
+  @override
+  String get referralAlreadyUsed => '이미 추천 코드를 사용했습니다';
+
+  @override
+  String get referralAlreadyApplied => '추천 코드 적용 완료';
+
+  @override
+  String get referralError => '추천 코드 처리 중 오류가 발생했습니다';
 }

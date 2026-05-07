@@ -1,7 +1,6 @@
 import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:image_picker/image_picker.dart';
 import 'package:provider/provider.dart';
 import 'package:share_plus/share_plus.dart';
 import '../services/image_service.dart';
@@ -21,6 +20,7 @@ import '../services/report_history_service.dart';
 import '../services/feature_usage_service.dart';
 import '../widgets/fortune_result_view.dart';
 import '../widgets/credit_purchase_sheet.dart';
+import '../widgets/observatory.dart';
 
 class CoupleCompatibilityScreen extends StatefulWidget {
   const CoupleCompatibilityScreen({super.key});
@@ -167,17 +167,11 @@ class _CoupleCompatibilityScreenState extends State<CoupleCompatibilityScreen> {
           return;
         }
       } else {
-        // 카메라 또는 갤러리에서 이미지 가져오기
-        final picker = ImagePicker();
-        final source = imageSource == 'camera' ? ImageSource.camera : ImageSource.gallery;
-        final pickedFile = await picker.pickImage(
-          source: source,
-          imageQuality: 80,
-        );
-
-        if (pickedFile != null) {
-          image = File(pickedFile.path);
-        }
+        // ImageService 내부에서 image_picker 파일 충돌 방지(고유 경로 복사) 처리
+        final prefix = 'p${person}_${isLeftHand ? "L" : "R"}';
+        image = imageSource == 'camera'
+            ? await ImageService.pickImageFromCamera(prefix: prefix)
+            : await ImageService.pickImageFromGallery(prefix: prefix);
       }
 
       if (image != null) {
@@ -426,31 +420,11 @@ class _CoupleCompatibilityScreenState extends State<CoupleCompatibilityScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.background,
-      appBar: AppBar(
-        title: Text(
-          AppLocalizations.of(context)!.coupleCompatibilityAnalysis,
-          style: const TextStyle(
-            color: AppColors.textPrimary,
-            fontWeight: FontWeight.bold,
-          ),
-        ),
-        backgroundColor: Colors.transparent,
-        elevation: 0,
-        iconTheme: const IconThemeData(color: AppColors.primary),
+      extendBodyBehindAppBar: true,
+      appBar: ObservatoryAppBar(
+        title: '· together · 궁합 ·',
       ),
-      body: Container(
-        decoration: const BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            colors: [
-              AppColors.background,
-              AppColors.surface,
-              AppColors.surfaceLight,
-            ],
-          ),
-        ),
+      body: StarfieldBackground(
         child: SafeArea(
           child: SingleChildScrollView(
             controller: _scrollController,
@@ -707,17 +681,19 @@ class _CoupleCompatibilityScreenState extends State<CoupleCompatibilityScreen> {
         Row(
           children: [
             Expanded(
-              child: ElevatedButton.icon(
+              child: OutlinedButton.icon(
                 onPressed: () => _copyResult(),
-                icon: const Icon(Icons.copy, size: 18),
+                icon: const Icon(Icons.copy, size: 18, color: AppColors.accent),
                 label: Consumer<LanguageService>(
                   builder: (context, languageService, child) {
-                    return Text(AppLocalizations.of(context)!.copyResult);
+                    return Text(
+                      AppLocalizations.of(context)!.copyResult,
+                      style: const TextStyle(color: AppColors.accent),
+                    );
                   },
                 ),
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: AppColors.surfaceLight,
-                  foregroundColor: AppColors.textOnPrimary,
+                style: OutlinedButton.styleFrom(
+                  side: const BorderSide(color: AppColors.accent, width: 1),
                   padding: const EdgeInsets.symmetric(vertical: 12),
                   shape: RoundedRectangleBorder(
                     borderRadius: AppRadius.smAll,

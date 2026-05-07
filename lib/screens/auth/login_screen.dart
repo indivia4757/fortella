@@ -5,7 +5,7 @@ import '../../config/app_colors.dart';
 import '../../config/app_theme.dart';
 import '../../l10n/app_localizations.dart';
 import '../../services/auth_service.dart';
-import '../../widgets/social_sign_in_button.dart';
+import '../../widgets/observatory.dart';
 import '../../utils/page_transitions.dart';
 import '../onboarding_screen.dart';
 import '../main_shell.dart';
@@ -79,16 +79,7 @@ class _LoginScreenState extends State<LoginScreen> {
     final authService = context.read<AuthService>();
 
     return Scaffold(
-      body: Container(
-        width: double.infinity,
-        height: double.infinity,
-        decoration: const BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            colors: AppColors.backgroundGradient,
-          ),
-        ),
+      body: StarfieldBackground(
         child: SafeArea(
           child: Padding(
             padding: EdgeInsets.symmetric(
@@ -97,84 +88,72 @@ class _LoginScreenState extends State<LoginScreen> {
             child: Column(
               children: [
                 const Spacer(flex: 2),
-                // App logo & welcome
-                Container(
-                  width: 100,
-                  height: 100,
-                  decoration: BoxDecoration(
-                    gradient: const LinearGradient(
-                      colors: AppColors.buttonGradient,
-                    ),
-                    borderRadius: BorderRadius.circular(25),
-                  ),
-                  child: const Icon(
-                    Icons.auto_awesome,
-                    size: 48,
-                    color: Colors.white,
-                  ),
+                const Crest(size: 64),
+                const SizedBox(height: 28),
+                SerifHeadline(
+                  text: l10n.signInTitle,
+                  size: 30,
+                  align: TextAlign.center,
                 ),
-                const SizedBox(height: 24),
-                Text(
-                  l10n.signInTitle,
-                  style: AppTypography.headingLarge.copyWith(
-                    color: AppColors.textPrimary,
-                  ),
-                ),
-                const SizedBox(height: 8),
+                const SizedBox(height: 10),
                 Text(
                   l10n.signInSubtitle,
-                  style: AppTypography.bodyMedium.copyWith(
-                    color: AppColors.textSecondary,
-                  ),
+                  style: AppTypography.serifBody(size: 14, color: AppColors.textSecondary),
                   textAlign: TextAlign.center,
                 ),
                 const Spacer(flex: 2),
-                // Sign in buttons
-                SocialSignInButton(
-                  provider: SocialProvider.apple,
-                  isLoading: _isAppleLoading,
-                  onPressed: _isAnyLoading
-                      ? () {}
-                      : () => _handleSignIn(
-                            () => authService.signInWithApple(),
-                            'apple',
-                          ),
+                // Apple — cream pill
+                _SocialButton(
+                  onTap: _isAnyLoading ? null : () => _handleSignIn(() => authService.signInWithApple(), 'apple'),
+                  loading: _isAppleLoading,
+                  cream: true,
+                  leading: const Icon(Icons.apple, size: 18, color: AppColors.midnight),
+                  label: l10n.signInWithApple,
                 ),
-                const SizedBox(height: 12),
-                SocialSignInButton(
-                  provider: SocialProvider.google,
-                  isLoading: _isGoogleLoading,
-                  onPressed: _isAnyLoading
-                      ? () {}
-                      : () => _handleSignIn(
-                            () => authService.signInWithGoogle(),
-                            'google',
-                          ),
+                const SizedBox(height: 10),
+                // Google — ghost pill
+                _SocialButton(
+                  onTap: _isAnyLoading ? null : () => _handleSignIn(() => authService.signInWithGoogle(), 'google'),
+                  loading: _isGoogleLoading,
+                  cream: false,
+                  leading: const Icon(Icons.g_mobiledata, size: 24, color: AppColors.gold),
+                  label: l10n.signInWithGoogle,
                 ),
-                const SizedBox(height: 20),
+                const SizedBox(height: 22),
+                // subtle "or" divider
+                Row(
+                  children: [
+                    Expanded(child: GoldHairline()),
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 12),
+                      child: MonoLabel('or', size: 9, color: AppColors.textTertiary),
+                    ),
+                    Expanded(child: GoldHairline()),
+                  ],
+                ),
+                const SizedBox(height: 18),
                 // Continue without account
                 TextButton(
                   onPressed: _isAnyLoading
                       ? null
-                      : () => _handleSignIn(
-                            () => authService.signInAnonymously(),
-                            'anonymous',
-                          ),
+                      : () => _handleSignIn(() => authService.signInAnonymously(), 'anonymous'),
                   child: _isAnonymousLoading
                       ? const SizedBox(
-                          width: 20,
-                          height: 20,
+                          width: 18, height: 18,
                           child: CircularProgressIndicator(
-                            strokeWidth: 2,
-                            color: AppColors.textSecondary,
+                            strokeWidth: 1.5,
+                            color: AppColors.gold,
                           ),
                         )
                       : Text(
                           l10n.continueWithoutAccount,
-                          style: AppTypography.bodyMedium.copyWith(
-                            color: AppColors.textSecondary,
+                          style: AppTypography.serifBody(
+                            size: 14,
+                            color: AppColors.gold,
+                          ).copyWith(
                             decoration: TextDecoration.underline,
-                            decorationColor: AppColors.textSecondary,
+                            decorationColor: AppColors.goldLine,
+                            decorationThickness: 1,
                           ),
                         ),
                 ),
@@ -192,17 +171,86 @@ class _LoginScreenState extends State<LoginScreen> {
                     padding: const EdgeInsets.symmetric(vertical: 16),
                     child: Text(
                       l10n.privacyPolicy,
-                      style: AppTypography.caption.copyWith(
-                        color: AppColors.textTertiary,
+                      style: AppTypography.mono(
+                        size: 9,
+                        color: AppColors.textMuted,
+                        letterSpacing: 2.4,
+                      ).copyWith(
                         decoration: TextDecoration.underline,
-                        decorationColor: AppColors.textTertiary,
+                        decorationColor: AppColors.textMuted,
                       ),
                     ),
                   ),
                 ),
-                const SizedBox(height: 16),
+                const SizedBox(height: 12),
               ],
             ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _SocialButton extends StatelessWidget {
+  final VoidCallback? onTap;
+  final bool loading;
+  final bool cream;
+  final Widget leading;
+  final String label;
+
+  const _SocialButton({
+    required this.onTap,
+    required this.loading,
+    required this.cream,
+    required this.leading,
+    required this.label,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Opacity(
+      opacity: onTap == null ? 0.6 : 1.0,
+      child: Material(
+        color: Colors.transparent,
+        child: InkWell(
+          onTap: onTap,
+          borderRadius: AppRadius.pillAll,
+          child: Container(
+            height: 52,
+            decoration: BoxDecoration(
+              color: cream ? AppColors.textPrimary : Colors.transparent,
+              borderRadius: AppRadius.pillAll,
+              border: Border.all(
+                color: cream ? const Color(0xFFE6DFCD) : AppColors.hairGold,
+                width: 1,
+              ),
+            ),
+            child: loading
+                ? Center(
+                    child: SizedBox(
+                      width: 18, height: 18,
+                      child: CircularProgressIndicator(
+                        strokeWidth: 1.5,
+                        color: cream ? AppColors.midnight : AppColors.gold,
+                      ),
+                    ),
+                  )
+                : Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      leading,
+                      const SizedBox(width: 10),
+                      Text(
+                        label,
+                        style: AppTypography.sans(
+                          size: 14,
+                          weight: FontWeight.w600,
+                          color: cream ? AppColors.midnight : AppColors.textPrimary,
+                        ),
+                      ),
+                    ],
+                  ),
           ),
         ),
       ),

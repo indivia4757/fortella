@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
 import '../config/app_colors.dart';
 import '../config/app_theme.dart';
+import 'observatory.dart';
 
-/// 브랜디드 로딩 위젯 - 여러 화면에서 공통 사용
-class AppLoadingWidget extends StatelessWidget {
+/// Observatory loading — cream pulse ring with Fraunces serif caption
+class AppLoadingWidget extends StatefulWidget {
   final String message;
   final String? subMessage;
 
@@ -14,40 +15,86 @@ class AppLoadingWidget extends StatelessWidget {
   });
 
   @override
+  State<AppLoadingWidget> createState() => _AppLoadingWidgetState();
+}
+
+class _AppLoadingWidgetState extends State<AppLoadingWidget>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _ctrl;
+
+  @override
+  void initState() {
+    super.initState();
+    _ctrl = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 2400),
+    )..repeat();
+  }
+
+  @override
+  void dispose() {
+    _ctrl.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.all(40),
-      decoration: BoxDecoration(
-        color: AppColors.cardBackground,
-        borderRadius: AppRadius.lgAll,
-        border: Border.all(color: AppColors.cardBorder),
-      ),
+    return GlassCard(
+      gold: true,
+      padding: const EdgeInsets.all(36),
       child: Column(
         children: [
-          const SizedBox(
-            width: AppSizes.minTapTarget,
-            height: AppSizes.minTapTarget,
-            child: CircularProgressIndicator(
-              valueColor: AlwaysStoppedAnimation<Color>(AppColors.accent),
-              strokeWidth: 3,
-            ),
+          AnimatedBuilder(
+            animation: _ctrl,
+            builder: (_, __) {
+              return SizedBox(
+                width: 56, height: 56,
+                child: Stack(
+                  alignment: Alignment.center,
+                  children: [
+                    // outer ring
+                    SizedBox(
+                      width: 56, height: 56,
+                      child: CircularProgressIndicator(
+                        value: null,
+                        strokeWidth: 1,
+                        valueColor: AlwaysStoppedAnimation(AppColors.goldLine),
+                      ),
+                    ),
+                    // inner glow dot
+                    Container(
+                      width: 12, height: 12,
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        color: AppColors.gold,
+                        boxShadow: [
+                          BoxShadow(
+                            color: AppColors.goldGlow,
+                            blurRadius: 16 + 8 * _ctrl.value,
+                            spreadRadius: 2 * _ctrl.value,
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+              );
+            },
           ),
-          const SizedBox(height: AppSpacing.xxl),
+          const SizedBox(height: 24),
           Text(
-            message,
-            style: AppTypography.headingSmall.copyWith(
-              color: AppColors.textPrimary,
-              fontWeight: FontWeight.w600,
-            ),
+            widget.message,
+            style: AppTypography.serifTitle(size: 18),
             textAlign: TextAlign.center,
           ),
-          if (subMessage != null) ...[
-            const SizedBox(height: AppSpacing.sm),
+          if (widget.subMessage != null) ...[
+            const SizedBox(height: 8),
             Text(
-              subMessage!,
-              style: AppTypography.caption.copyWith(
-                color: AppColors.accent.withValues(alpha: 0.7),
+              widget.subMessage!,
+              style: AppTypography.serifBody(
+                size: 12, color: AppColors.gold, italic: true,
               ),
+              textAlign: TextAlign.center,
             ),
           ],
         ],
@@ -56,16 +103,12 @@ class AppLoadingWidget extends StatelessWidget {
   }
 }
 
-/// Step-by-step loading animation widget (Phase 4 UX)
+/// Step-by-step loading — editorial style with mono step numbers
 class StepLoadingWidget extends StatefulWidget {
   final List<String> steps;
   final String? subMessage;
 
-  const StepLoadingWidget({
-    super.key,
-    required this.steps,
-    this.subMessage,
-  });
+  const StepLoadingWidget({super.key, required this.steps, this.subMessage});
 
   @override
   State<StepLoadingWidget> createState() => _StepLoadingWidgetState();
@@ -81,7 +124,7 @@ class _StepLoadingWidgetState extends State<StepLoadingWidget>
     super.initState();
     _pulseController = AnimationController(
       vsync: this,
-      duration: const Duration(milliseconds: 1200),
+      duration: const Duration(milliseconds: 1400),
     )..repeat(reverse: true);
     _startStepCycle();
   }
@@ -103,91 +146,84 @@ class _StepLoadingWidgetState extends State<StepLoadingWidget>
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.all(32),
-      decoration: BoxDecoration(
-        color: AppColors.cardBackground,
-        borderRadius: AppRadius.lgAll,
-        border: Border.all(color: AppColors.cardBorder),
-      ),
+    return GlassCard(
+      gold: true,
+      padding: const EdgeInsets.all(28),
       child: Column(
         children: [
+          // pulsing crest
           AnimatedBuilder(
             animation: _pulseController,
             builder: (context, child) {
               return Transform.scale(
-                scale: 1.0 + (_pulseController.value * 0.1),
+                scale: 1.0 + (_pulseController.value * 0.06),
                 child: child,
               );
             },
-            child: Container(
-              width: 64,
-              height: 64,
-              decoration: BoxDecoration(
-                gradient: const LinearGradient(colors: AppColors.buttonGradient),
-                borderRadius: BorderRadius.circular(32),
-              ),
-              child: const Icon(Icons.auto_awesome, color: Colors.white, size: 30),
-            ),
+            child: const Crest(size: 64, icon: Icons.auto_awesome),
           ),
           const SizedBox(height: 28),
+          // steps
           ...List.generate(widget.steps.length, (index) {
             final isActive = index == _currentStep;
             final isDone = index < _currentStep;
             return Padding(
-              padding: const EdgeInsets.only(bottom: 12),
+              padding: const EdgeInsets.only(bottom: 14),
               child: Row(
+                crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
                   AnimatedContainer(
-                    duration: const Duration(milliseconds: 300),
-                    width: 28,
-                    height: 28,
+                    duration: AppDurations.normal,
+                    width: 28, height: 28,
                     decoration: BoxDecoration(
                       color: isDone
-                          ? AppColors.success
+                          ? AppColors.gold
                           : isActive
-                              ? AppColors.accent
-                              : AppColors.surface,
+                              ? AppColors.goldSoft
+                              : Colors.transparent,
                       shape: BoxShape.circle,
                       border: Border.all(
-                        color: isDone || isActive
-                            ? Colors.transparent
-                            : AppColors.cardBorder,
+                        color: isDone
+                            ? AppColors.gold
+                            : isActive
+                                ? AppColors.goldLine
+                                : AppColors.hair,
+                        width: 1,
                       ),
                     ),
                     child: Center(
                       child: isDone
-                          ? const Icon(Icons.check, color: Colors.white, size: 16)
+                          ? const Icon(Icons.check, color: AppColors.midnight, size: 14)
                           : isActive
                               ? const SizedBox(
-                                  width: 14,
-                                  height: 14,
+                                  width: 10, height: 10,
                                   child: CircularProgressIndicator(
-                                    strokeWidth: 2,
-                                    valueColor: AlwaysStoppedAnimation<Color>(Colors.white),
+                                    strokeWidth: 1,
+                                    valueColor: AlwaysStoppedAnimation(AppColors.gold),
                                   ),
                                 )
                               : Text(
                                   '${index + 1}',
-                                  style: const TextStyle(
+                                  style: AppTypography.mono(
+                                    size: 10,
                                     color: AppColors.textTertiary,
-                                    fontSize: 12,
+                                    letterSpacing: 0,
                                   ),
                                 ),
                     ),
                   ),
-                  const SizedBox(width: 12),
+                  const SizedBox(width: 14),
                   Expanded(
                     child: AnimatedDefaultTextStyle(
-                      duration: const Duration(milliseconds: 300),
-                      style: TextStyle(
+                      duration: AppDurations.normal,
+                      style: AppTypography.serifTitle(
+                        size: 15,
                         color: isDone
-                            ? AppColors.success
+                            ? AppColors.textTertiary
                             : isActive
                                 ? AppColors.textPrimary
-                                : AppColors.textTertiary,
-                        fontSize: 14,
-                        fontWeight: isActive ? FontWeight.w600 : FontWeight.normal,
+                                : AppColors.textMuted,
+                        italic: isActive,
                       ),
                       child: Text(widget.steps[index]),
                     ),
@@ -200,9 +236,10 @@ class _StepLoadingWidgetState extends State<StepLoadingWidget>
             const SizedBox(height: 8),
             Text(
               widget.subMessage!,
-              style: AppTypography.caption.copyWith(
-                color: AppColors.accent.withValues(alpha: 0.7),
+              style: AppTypography.serifBody(
+                size: 12, color: AppColors.gold, italic: true,
               ),
+              textAlign: TextAlign.center,
             ),
           ],
         ],
@@ -211,7 +248,7 @@ class _StepLoadingWidgetState extends State<StepLoadingWidget>
   }
 }
 
-/// 프로필 필요 화면 - 여러 화면에서 공통 사용
+/// Profile-required screen — when a feature needs the user's profile
 class AppProfileRequiredScreen extends StatelessWidget {
   final String appBarTitle;
   final IconData icon;
@@ -233,78 +270,41 @@ class AppProfileRequiredScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.background,
-      appBar: AppBar(
-        title: Text(
-          appBarTitle,
-          style: AppTypography.headingMedium.copyWith(
-            color: AppColors.textPrimary,
-          ),
-        ),
-        backgroundColor: AppColors.surface,
-        elevation: 0,
-        iconTheme: const IconThemeData(color: AppColors.textPrimary),
-      ),
-      body: Container(
-        decoration: const BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            colors: AppColors.backgroundGradient,
-          ),
-        ),
-        child: Center(
-          child: Container(
-            margin: const EdgeInsets.all(AppSpacing.xl),
-            padding: const EdgeInsets.all(30),
-            decoration: BoxDecoration(
-              color: AppColors.cardBackground,
-              borderRadius: AppRadius.lgAll,
-              border: Border.all(color: AppColors.cardBorder),
-            ),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Icon(icon, size: 80, color: AppColors.accent),
-                const SizedBox(height: AppSpacing.xl),
-                Text(
-                  title,
-                  style: const TextStyle(
-                    color: AppColors.textPrimary,
-                    fontSize: 20,
-                    fontWeight: FontWeight.bold,
-                  ),
-                  textAlign: TextAlign.center,
-                ),
-                const SizedBox(height: 10),
-                Text(
-                  message,
-                  style: AppTypography.bodyLarge.copyWith(
-                    color: AppColors.textSecondary,
-                    fontSize: 16,
-                  ),
-                  textAlign: TextAlign.center,
-                ),
-                const SizedBox(height: 30),
-                ElevatedButton(
-                  onPressed: onAction,
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: AppColors.accent,
-                    foregroundColor: Colors.white,
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 30,
-                      vertical: 15,
+      extendBodyBehindAppBar: true,
+      appBar: ObservatoryAppBar(title: '· ${appBarTitle.toLowerCase()} ·'),
+      body: StarfieldBackground(
+        child: SafeArea(
+          child: Center(
+            child: Padding(
+              padding: const EdgeInsets.all(24),
+              child: GlassCard(
+                gold: true,
+                padding: const EdgeInsets.fromLTRB(24, 32, 24, 24),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Crest(size: 64, icon: icon),
+                    const SizedBox(height: 20),
+                    Text(
+                      title,
+                      style: AppTypography.serifHeadline(size: 22),
+                      textAlign: TextAlign.center,
                     ),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: AppRadius.mdAll,
+                    const SizedBox(height: 10),
+                    Text(
+                      message,
+                      style: AppTypography.serifBody(size: 14, color: AppColors.textSecondary),
+                      textAlign: TextAlign.center,
                     ),
-                  ),
-                  child: Text(
-                    actionLabel,
-                    style: const TextStyle(fontWeight: FontWeight.bold),
-                  ),
+                    const SizedBox(height: 22),
+                    PillButton(
+                      label: actionLabel,
+                      trailingIcon: Icons.arrow_forward,
+                      onTap: onAction,
+                    ),
+                  ],
                 ),
-              ],
+              ),
             ),
           ),
         ),
@@ -313,7 +313,7 @@ class AppProfileRequiredScreen extends StatelessWidget {
   }
 }
 
-/// 공통 에러 다이얼로그 헬퍼
+/// Error dialog — gold-edged, serif title
 Future<void> showAppErrorDialog(
   BuildContext context, {
   required String title,
@@ -324,40 +324,33 @@ Future<void> showAppErrorDialog(
     context: context,
     barrierDismissible: true,
     builder: (context) => AlertDialog(
-      backgroundColor: AppColors.surface,
+      backgroundColor: AppColors.ink,
+      surfaceTintColor: Colors.transparent,
       shape: RoundedRectangleBorder(
         borderRadius: AppRadius.xlAll,
+        side: BorderSide(color: AppColors.hairGold, width: 1),
       ),
-      title: Text(
-        title,
-        style: AppTypography.headingSmall.copyWith(
-          color: AppColors.textPrimary,
-        ),
-      ),
+      titlePadding: const EdgeInsets.fromLTRB(24, 24, 24, 8),
+      contentPadding: const EdgeInsets.fromLTRB(24, 0, 24, 12),
+      actionsPadding: const EdgeInsets.fromLTRB(24, 0, 24, 20),
+      title: Text(title, style: AppTypography.serifTitle(size: 20)),
       content: Text(
         message,
-        style: AppTypography.bodyLarge.copyWith(
-          color: AppColors.textSecondary,
-        ),
+        style: AppTypography.serifBody(size: 14, color: AppColors.textSecondary),
       ),
       actions: [
         TextButton(
           onPressed: () => Navigator.pop(context),
           style: TextButton.styleFrom(
-            padding: const EdgeInsets.symmetric(
-              horizontal: AppSpacing.xl,
-              vertical: AppSpacing.md,
-            ),
-            backgroundColor: AppColors.accent.withValues(alpha: 0.1),
-            side: const BorderSide(color: AppColors.accent, width: 1),
-            shape: RoundedRectangleBorder(
-              borderRadius: AppRadius.mdAll,
-            ),
+            foregroundColor: AppColors.gold,
+            padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
           ),
           child: Text(
             buttonText,
-            style: AppTypography.labelLarge.copyWith(
-              color: AppColors.accent,
+            style: AppTypography.mono(
+              size: 11,
+              color: AppColors.gold,
+              letterSpacing: 2.4,
             ),
           ),
         ),

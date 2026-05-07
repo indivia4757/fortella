@@ -68,9 +68,14 @@ class _CreditPurchaseSheetState extends State<_CreditPurchaseSheet> {
     final creditService = context.watch<CreditService>();
 
     return Container(
-      decoration: const BoxDecoration(
-        color: AppColors.surface,
-        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+      decoration: BoxDecoration(
+        color: AppColors.ink,
+        borderRadius: const BorderRadius.vertical(top: Radius.circular(26)),
+        border: Border(
+          top: BorderSide(color: AppColors.hairGold, width: 1),
+          left: BorderSide(color: AppColors.hairGold, width: 1),
+          right: BorderSide(color: AppColors.hairGold, width: 1),
+        ),
       ),
       child: SafeArea(
         child: Padding(

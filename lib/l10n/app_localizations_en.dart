@@ -2128,4 +2128,234 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get czPig => 'Pig';
+
+  @override
+  String get diaryTitle => 'My Fortune Diary';
+
+  @override
+  String get diaryHint => 'Write your thoughts about this reading...';
+
+  @override
+  String get diarySave => 'Save';
+
+  @override
+  String get diarySaved => 'Diary saved';
+
+  @override
+  String get diaryEmpty => 'Tap to record your thoughts';
+
+  @override
+  String get palmEduTitle => 'Palm Reading Guide';
+
+  @override
+  String get palmEduBannerTitle => 'Learn Palm Lines';
+
+  @override
+  String get palmEduBannerDesc => 'Discover the meaning behind each palm line';
+
+  @override
+  String get palmEduIntroTitle => 'Palm Reading Basics';
+
+  @override
+  String get palmEduIntroDesc =>
+      'Palm reading is a self-discovery tool with thousands of years of history. Through the lines and shape of your palm, you can read personality, talents, and life flow.';
+
+  @override
+  String get palmEduMajorLines => 'MAJOR LINES';
+
+  @override
+  String get palmEduLifeLine => 'Life Line';
+
+  @override
+  String get palmEduLifeLineDesc =>
+      'Runs from between the thumb and index finger down toward the wrist. Represents vitality, health, and energy.';
+
+  @override
+  String get palmEduLifeLineTips =>
+      'The length of the life line is not directly related to lifespan. Depth and clarity matter more — a deep, clear line indicates strong vitality.';
+
+  @override
+  String get palmEduHeadLine => 'Head Line';
+
+  @override
+  String get palmEduHeadLineDesc =>
+      'Starts between the thumb and index finger and crosses the palm. Shows thinking style, intellectual ability, and learning approach.';
+
+  @override
+  String get palmEduHeadLineTips =>
+      'A straight line indicates logical/analytical thinking, while a curved line suggests creative/intuitive thinking. Longer lines mean deeper contemplation.';
+
+  @override
+  String get palmEduHeartLine => 'Heart Line';
+
+  @override
+  String get palmEduHeartLineDesc =>
+      'Starts below the little finger and extends toward the index finger. Represents emotional expression, love, and relationship style.';
+
+  @override
+  String get palmEduHeartLineTips =>
+      'A long line reaching the index finger suggests idealistic love; ending at the middle finger indicates a practical approach. Deeper curves mean richer emotions.';
+
+  @override
+  String get palmEduFateLine => 'Fate Line';
+
+  @override
+  String get palmEduFateLineDesc =>
+      'Runs vertically from the wrist toward the middle finger. Shows career direction, life purpose, and social achievement.';
+
+  @override
+  String get palmEduFateLineTips =>
+      'No fate line? Don\'t worry — it\'s common for free-spirited individuals. Multiple branches indicate versatility and diverse talents.';
+
+  @override
+  String get palmEduMinorLines => 'MINOR LINES';
+
+  @override
+  String get palmEduSunLine => 'Sun Line (Success Line)';
+
+  @override
+  String get palmEduSunLineDesc =>
+      'A vertical line below the ring finger, associated with fame, success, and artistic talent.';
+
+  @override
+  String get palmEduSunLineTips =>
+      'A clear sun line suggests public recognition. It can appear later in life, so consistent effort matters.';
+
+  @override
+  String get palmEduHealthLine => 'Health Line';
+
+  @override
+  String get palmEduHealthLineDesc =>
+      'Runs from below the little finger toward the wrist, indicating overall health status.';
+
+  @override
+  String get palmEduHealthLineTips =>
+      'Having no health line is actually a good sign. A prominent line may suggest areas needing health attention.';
+
+  @override
+  String get palmEduMarriageLine => 'Marriage Line';
+
+  @override
+  String get palmEduMarriageLineDesc =>
+      'Short horizontal lines below the little finger, above the heart line. Indicates significant relationships and marriage timing.';
+
+  @override
+  String get palmEduMarriageLineTips =>
+      'The number of lines doesn\'t mean number of marriages — they represent deep connections. The longest, clearest line is your most significant bond.';
+
+  @override
+  String get palmEduHandShape => 'HAND SHAPE ANALYSIS';
+
+  @override
+  String get palmEduHandShapeTitle => 'Palm and Finger Shape';
+
+  @override
+  String get palmEduHandShapeDesc =>
+      'Palm size, finger length ratio, and knuckle shape are also important factors in understanding personality and talents.';
+
+  @override
+  String get palmEduHandShapeTips =>
+      'Wide palms with short fingers indicate practical nature; narrow palms with long fingers suggest analytical/scholarly tendencies. Prominent knuckles prefer systematic thinking.';
+
+  @override
+  String get palmEduTipTitle => 'For More Accurate Readings';
+
+  @override
+  String get palmEduTipDesc =>
+      'Analyzing both hands together gives better results. The left hand shows innate traits, the right hand shows current efforts. Take photos in bright lighting with your palm gently open.';
+
+  @override
+  String get seasonNewYear => 'New Year Fortune';
+
+  @override
+  String get seasonNewYearDesc =>
+      'Start the year by checking your fortune for the year ahead';
+
+  @override
+  String get seasonSpring => 'Spring New Beginnings';
+
+  @override
+  String get seasonSpringDesc =>
+      'Check today\'s fortune for your fresh start this spring';
+
+  @override
+  String get seasonSummer => 'Summer Palm Analysis';
+
+  @override
+  String get seasonSummerDesc =>
+      'Read your energy through palm reading this vibrant summer';
+
+  @override
+  String get seasonAutumn => 'Autumn Face Reading';
+
+  @override
+  String get seasonAutumnDesc =>
+      'In this season of harvest, discover the story in your face';
+
+  @override
+  String get seasonYearEnd => 'Next Year Preview';
+
+  @override
+  String get seasonYearEndDesc =>
+      'As the year wraps up, preview your fortune for next year';
+
+  @override
+  String get seasonTagSpring => 'Spring Pick';
+
+  @override
+  String get seasonTagSummer => 'Summer Pick';
+
+  @override
+  String get seasonTagAutumn => 'Autumn Pick';
+
+  @override
+  String get seasonTagWinter => 'Winter Pick';
+
+  @override
+  String get seasonTagEvent => 'Seasonal Event';
+
+  @override
+  String get referralTitle => 'Invite Friends';
+
+  @override
+  String get referralDesc => 'Invite a friend and you both get 2 free credits!';
+
+  @override
+  String get referralMyCode => 'My Code';
+
+  @override
+  String get referralEnterCode => 'Have a friend\'s referral code?';
+
+  @override
+  String get referralApply => 'Apply';
+
+  @override
+  String referralShareText(String code) {
+    return 'Get free AI fortune readings on Fortella! Referral code: $code\nhttps://fortella.app';
+  }
+
+  @override
+  String referralCount(int count) {
+    return '$count friends accepted your invitation';
+  }
+
+  @override
+  String referralSuccess(int credits) {
+    return 'Referral code applied! You received $credits credits';
+  }
+
+  @override
+  String get referralInvalidCode => 'Invalid referral code';
+
+  @override
+  String get referralOwnCode => 'You cannot use your own referral code';
+
+  @override
+  String get referralAlreadyUsed => 'You have already used a referral code';
+
+  @override
+  String get referralAlreadyApplied => 'Referral code applied';
+
+  @override
+  String get referralError => 'Error processing referral code';
 }

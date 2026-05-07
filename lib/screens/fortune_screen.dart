@@ -2,6 +2,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:path_provider/path_provider.dart';
 import 'package:provider/provider.dart';
 import 'package:share_plus/share_plus.dart';
 import '../services/image_service.dart';
@@ -563,13 +564,15 @@ class _FortuneScreenState extends State<FortuneScreen> {
         Row(
           children: [
             Expanded(
-              child: ElevatedButton.icon(
+              child: OutlinedButton.icon(
                 onPressed: () => _copyResult(),
-                icon: const Icon(Icons.copy, size: 18),
-                label: Text(AppLocalizations.of(context)!.copyResult),
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: AppColors.surfaceLight,
-                  foregroundColor: AppColors.textOnPrimary,
+                icon: const Icon(Icons.copy, size: 18, color: AppColors.accent),
+                label: Text(
+                  AppLocalizations.of(context)!.copyResult,
+                  style: const TextStyle(color: AppColors.accent),
+                ),
+                style: OutlinedButton.styleFrom(
+                  side: const BorderSide(color: AppColors.accent, width: 1),
                   padding: const EdgeInsets.symmetric(vertical: 12),
                   shape: RoundedRectangleBorder(
                     borderRadius: AppRadius.smAll,
@@ -658,7 +661,12 @@ class _FortuneScreenState extends State<FortuneScreen> {
         );
 
         if (pickedFile != null) {
-          image = File(pickedFile.path);
+          // image_picker가 imageQuality 적용 시 고정 경로(scaled_*.jpg)에 저장하여
+          // 왼손/오른손 연속 촬영 시 파일이 덮어써지는 문제 회피
+          final tempDir = await getTemporaryDirectory();
+          final uniqueName =
+              'palm_${isLeftHand ? "L" : "R"}_${DateTime.now().microsecondsSinceEpoch}.jpg';
+          image = await File(pickedFile.path).copy('${tempDir.path}/$uniqueName');
         }
       }
 

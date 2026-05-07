@@ -12,6 +12,7 @@ import '../widgets/star_particle_background.dart';
 import 'hand_insight_screen.dart';
 import 'face_reading_screen.dart';
 import 'couple_compatibility_screen.dart';
+import 'palm_education_screen.dart';
 import 'tarot_screen.dart';
 import 'today_fortune_screen.dart';
 import 'saju_fortune_screen.dart';
@@ -101,6 +102,13 @@ class ExploreScreen extends StatelessWidget {
                   ]),
                 ),
               ),
+              // ── 손금 교육 배너 ──
+              SliverToBoxAdapter(
+                child: Padding(
+                  padding: EdgeInsets.fromLTRB(padding, 20, padding, 0),
+                  child: _buildEducationBanner(context, l10n),
+                ),
+              ),
               // ── Tier 2: 보조 수익 ──
               SliverToBoxAdapter(
                 child: Padding(
@@ -172,36 +180,83 @@ class ExploreScreen extends StatelessWidget {
     );
   }
 
-  /// 히어로 추천 카드 (시기별 주제)
+  /// 히어로 추천 카드 (시기별 주제 + 절기/이벤트)
   Widget _buildHeroCard(BuildContext context, AppLocalizations l10n) {
-    final month = DateTime.now().month;
+    final now = DateTime.now();
+    final month = now.month;
+    final day = now.day;
     // 시기별 추천 운세
     final Widget targetPage;
     final String heroTitle;
     final String heroDesc;
     final IconData heroIcon;
     final List<Color> heroGradient;
+    String seasonTag;
 
-    if (month == 1 || month == 2) {
+    if (month == 1 && day <= 10) {
+      // 새해 첫 주
+      heroTitle = l10n.seasonNewYear;
+      heroDesc = l10n.seasonNewYearDesc;
+      heroIcon = Icons.auto_graph;
+      targetPage = const SajuFortuneScreen();
+      heroGradient = const [Color(0xFFE84393), Color(0xFFFF6B8A)];
+      seasonTag = l10n.seasonTagEvent;
+    } else if (month == 1 || month == 2) {
       // 새해 시즌
       heroTitle = l10n.sajuFortune;
       heroDesc = l10n.sajuFortuneDescription;
       heroIcon = Icons.auto_graph;
       targetPage = const SajuFortuneScreen();
       heroGradient = const [Color(0xFF6D5CFF), Color(0xFFE84393)];
+      seasonTag = l10n.seasonTagWinter;
+    } else if (month == 3 || month == 4) {
+      // 봄 시즌 — 새 시작
+      heroTitle = l10n.seasonSpring;
+      heroDesc = l10n.seasonSpringDesc;
+      heroIcon = Icons.eco_outlined;
+      targetPage = const TodayFortuneScreen();
+      heroGradient = const [Color(0xFF2DCE89), Color(0xFF5B8DFF)];
+      seasonTag = l10n.seasonTagSpring;
     } else if (month == 5 || month == 6) {
-      // 여름 시즌
+      // 여름 시즌 — 연애
       heroTitle = l10n.coupleCompatibility;
       heroDesc = l10n.coupleCompatibilityDescription;
       heroIcon = Icons.favorite;
       targetPage = const CoupleCompatibilityScreen();
       heroGradient = const [Color(0xFFFB8C4A), Color(0xFFF5365C)];
+      seasonTag = l10n.seasonTagSummer;
+    } else if (month == 7 || month == 8) {
+      // 한여름 — 손금
+      heroTitle = l10n.seasonSummer;
+      heroDesc = l10n.seasonSummerDesc;
+      heroIcon = Icons.pan_tool;
+      targetPage = const HandInsightScreen();
+      heroGradient = const [Color(0xFFFF6B8A), Color(0xFFFFD166)];
+      seasonTag = l10n.seasonTagSummer;
+    } else if (month == 9 || month == 10) {
+      // 가을 — 관상
+      heroTitle = l10n.seasonAutumn;
+      heroDesc = l10n.seasonAutumnDesc;
+      heroIcon = Icons.face;
+      targetPage = const FaceReadingScreen();
+      heroGradient = const [Color(0xFFFB8C4A), Color(0xFF6D5CFF)];
+      seasonTag = l10n.seasonTagAutumn;
+    } else if (month == 12 && day >= 20) {
+      // 연말 — 내년 운세
+      heroTitle = l10n.seasonYearEnd;
+      heroDesc = l10n.seasonYearEndDesc;
+      heroIcon = Icons.auto_graph;
+      targetPage = const SajuFortuneScreen();
+      heroGradient = const [Color(0xFF6D5CFF), Color(0xFFE84393)];
+      seasonTag = l10n.seasonTagEvent;
     } else {
+      // 11~12월 초
       heroTitle = l10n.todayFortune;
       heroDesc = l10n.todayFortuneDescription;
       heroIcon = Icons.wb_sunny;
       targetPage = const TodayFortuneScreen();
       heroGradient = AppColors.buttonGradient;
+      seasonTag = l10n.seasonTagWinter;
     }
 
     return InkWell(
@@ -225,7 +280,29 @@ class ExploreScreen extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           mainAxisAlignment: MainAxisAlignment.end,
           children: [
-            Icon(heroIcon, color: Colors.white, size: 32),
+            Row(
+              children: [
+                Icon(heroIcon, color: Colors.white, size: 32),
+                ...[
+                  const Spacer(),
+                  Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                    decoration: BoxDecoration(
+                      color: Colors.white.withValues(alpha: 0.2),
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                    child: Text(
+                      seasonTag,
+                      style: AppTypography.labelSmall.copyWith(
+                        color: Colors.white,
+                        fontWeight: FontWeight.bold,
+                        fontSize: 11,
+                      ),
+                    ),
+                  ),
+                ],
+              ],
+            ),
             const SizedBox(height: 12),
             Text(
               heroTitle,
@@ -336,6 +413,59 @@ class ExploreScreen extends StatelessWidget {
             ),
           ),
         ],
+      ),
+    );
+  }
+
+  Widget _buildEducationBanner(BuildContext context, AppLocalizations l10n) {
+    return InkWell(
+      onTap: () {
+        HapticFeedback.lightImpact();
+        Navigator.push(context, SlideUpRoute(page: const PalmEducationScreen()));
+      },
+      borderRadius: AppRadius.lgAll,
+      child: Ink(
+        padding: const EdgeInsets.all(16),
+        decoration: BoxDecoration(
+          color: AppColors.cardBackground,
+          borderRadius: AppRadius.lgAll,
+          border: Border.all(color: AppColors.accent.withValues(alpha: 0.3)),
+        ),
+        child: Row(
+          children: [
+            Container(
+              width: 44,
+              height: 44,
+              decoration: BoxDecoration(
+                color: AppColors.accent.withValues(alpha: 0.15),
+                borderRadius: BorderRadius.circular(12),
+              ),
+              child: const Icon(Icons.auto_stories, color: AppColors.accent, size: 24),
+            ),
+            const SizedBox(width: 14),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    l10n.palmEduBannerTitle,
+                    style: AppTypography.labelLarge.copyWith(
+                      color: AppColors.textPrimary,
+                    ),
+                  ),
+                  const SizedBox(height: 2),
+                  Text(
+                    l10n.palmEduBannerDesc,
+                    style: AppTypography.caption.copyWith(
+                      color: AppColors.textSecondary,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            const Icon(Icons.chevron_right, color: AppColors.textTertiary),
+          ],
+        ),
       ),
     );
   }

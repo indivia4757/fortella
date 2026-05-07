@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../../config/app_colors.dart';
 import '../../config/app_theme.dart';
 import '../../l10n/app_localizations.dart';
+import '../../widgets/observatory.dart';
 
 class PrivacyPolicyScreen extends StatelessWidget {
   const PrivacyPolicyScreen({super.key});
@@ -11,37 +12,26 @@ class PrivacyPolicyScreen extends StatelessWidget {
     final l10n = AppLocalizations.of(context)!;
 
     return Scaffold(
-      backgroundColor: AppColors.background,
-      appBar: AppBar(
-        title: Text(
-          l10n.privacyPolicy,
-          style: AppTypography.headingSmall.copyWith(
-            color: AppColors.textPrimary,
-          ),
-        ),
-        backgroundColor: Colors.transparent,
-        elevation: 0,
+      extendBodyBehindAppBar: true,
+      appBar: ObservatoryAppBar(
+        title: '· ${l10n.privacyPolicy.toLowerCase()} ·',
       ),
-      body: Container(
-        decoration: const BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            colors: AppColors.backgroundGradient,
-          ),
-        ),
-        child: SingleChildScrollView(
-          padding: EdgeInsets.fromLTRB(
-            AppResponsive.horizontalPadding(context),
-            16,
-            AppResponsive.horizontalPadding(context),
-            40,
-          ),
-          child: Text(
-            l10n.privacyPolicyContent,
-            style: AppTypography.bodyMedium.copyWith(
-              color: AppColors.textSecondary,
-              height: 1.8,
+      body: StarfieldBackground(
+        child: SafeArea(
+          child: SingleChildScrollView(
+            padding: EdgeInsets.fromLTRB(
+              AppResponsive.horizontalPadding(context),
+              16,
+              AppResponsive.horizontalPadding(context),
+              48,
+            ),
+            child: Text(
+              l10n.privacyPolicyContent,
+              style: AppTypography.sans(
+                size: 14,
+                color: AppColors.textSecondary,
+                height: 1.75,
+              ),
             ),
           ),
         ),

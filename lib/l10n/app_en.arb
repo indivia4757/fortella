@@ -666,5 +666,91 @@
   "czMonkey": "Monkey",
   "czRooster": "Rooster",
   "czDog": "Dog",
-  "czPig": "Pig"
+  "czPig": "Pig",
+
+  "diaryTitle": "My Fortune Diary",
+  "diaryHint": "Write your thoughts about this reading...",
+  "diarySave": "Save",
+  "diarySaved": "Diary saved",
+  "diaryEmpty": "Tap to record your thoughts",
+
+  "palmEduTitle": "Palm Reading Guide",
+  "palmEduBannerTitle": "Learn Palm Lines",
+  "palmEduBannerDesc": "Discover the meaning behind each palm line",
+  "palmEduIntroTitle": "Palm Reading Basics",
+  "palmEduIntroDesc": "Palm reading is a self-discovery tool with thousands of years of history. Through the lines and shape of your palm, you can read personality, talents, and life flow.",
+  "palmEduMajorLines": "MAJOR LINES",
+  "palmEduLifeLine": "Life Line",
+  "palmEduLifeLineDesc": "Runs from between the thumb and index finger down toward the wrist. Represents vitality, health, and energy.",
+  "palmEduLifeLineTips": "The length of the life line is not directly related to lifespan. Depth and clarity matter more — a deep, clear line indicates strong vitality.",
+  "palmEduHeadLine": "Head Line",
+  "palmEduHeadLineDesc": "Starts between the thumb and index finger and crosses the palm. Shows thinking style, intellectual ability, and learning approach.",
+  "palmEduHeadLineTips": "A straight line indicates logical/analytical thinking, while a curved line suggests creative/intuitive thinking. Longer lines mean deeper contemplation.",
+  "palmEduHeartLine": "Heart Line",
+  "palmEduHeartLineDesc": "Starts below the little finger and extends toward the index finger. Represents emotional expression, love, and relationship style.",
+  "palmEduHeartLineTips": "A long line reaching the index finger suggests idealistic love; ending at the middle finger indicates a practical approach. Deeper curves mean richer emotions.",
+  "palmEduFateLine": "Fate Line",
+  "palmEduFateLineDesc": "Runs vertically from the wrist toward the middle finger. Shows career direction, life purpose, and social achievement.",
+  "palmEduFateLineTips": "No fate line? Don't worry — it's common for free-spirited individuals. Multiple branches indicate versatility and diverse talents.",
+  "palmEduMinorLines": "MINOR LINES",
+  "palmEduSunLine": "Sun Line (Success Line)",
+  "palmEduSunLineDesc": "A vertical line below the ring finger, associated with fame, success, and artistic talent.",
+  "palmEduSunLineTips": "A clear sun line suggests public recognition. It can appear later in life, so consistent effort matters.",
+  "palmEduHealthLine": "Health Line",
+  "palmEduHealthLineDesc": "Runs from below the little finger toward the wrist, indicating overall health status.",
+  "palmEduHealthLineTips": "Having no health line is actually a good sign. A prominent line may suggest areas needing health attention.",
+  "palmEduMarriageLine": "Marriage Line",
+  "palmEduMarriageLineDesc": "Short horizontal lines below the little finger, above the heart line. Indicates significant relationships and marriage timing.",
+  "palmEduMarriageLineTips": "The number of lines doesn't mean number of marriages — they represent deep connections. The longest, clearest line is your most significant bond.",
+  "palmEduHandShape": "HAND SHAPE ANALYSIS",
+  "palmEduHandShapeTitle": "Palm and Finger Shape",
+  "palmEduHandShapeDesc": "Palm size, finger length ratio, and knuckle shape are also important factors in understanding personality and talents.",
+  "palmEduHandShapeTips": "Wide palms with short fingers indicate practical nature; narrow palms with long fingers suggest analytical/scholarly tendencies. Prominent knuckles prefer systematic thinking.",
+  "palmEduTipTitle": "For More Accurate Readings",
+  "palmEduTipDesc": "Analyzing both hands together gives better results. The left hand shows innate traits, the right hand shows current efforts. Take photos in bright lighting with your palm gently open.",
+
+  "seasonNewYear": "New Year Fortune",
+  "seasonNewYearDesc": "Start the year by checking your fortune for the year ahead",
+  "seasonSpring": "Spring New Beginnings",
+  "seasonSpringDesc": "Check today's fortune for your fresh start this spring",
+  "seasonSummer": "Summer Palm Analysis",
+  "seasonSummerDesc": "Read your energy through palm reading this vibrant summer",
+  "seasonAutumn": "Autumn Face Reading",
+  "seasonAutumnDesc": "In this season of harvest, discover the story in your face",
+  "seasonYearEnd": "Next Year Preview",
+  "seasonYearEndDesc": "As the year wraps up, preview your fortune for next year",
+  "seasonTagSpring": "Spring Pick",
+  "seasonTagSummer": "Summer Pick",
+  "seasonTagAutumn": "Autumn Pick",
+  "seasonTagWinter": "Winter Pick",
+  "seasonTagEvent": "Seasonal Event",
+
+  "referralTitle": "Invite Friends",
+  "referralDesc": "Invite a friend and you both get 2 free credits!",
+  "referralMyCode": "My Code",
+  "referralEnterCode": "Have a friend's referral code?",
+  "referralApply": "Apply",
+  "referralShareText": "Get free AI fortune readings on Fortella! Referral code: {code}\nhttps://fortella.app",
+  "@referralShareText": {
+    "placeholders": {
+      "code": { "type": "String" }
+    }
+  },
+  "referralCount": "{count} friends accepted your invitation",
+  "@referralCount": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "referralSuccess": "Referral code applied! You received {credits} credits",
+  "@referralSuccess": {
+    "placeholders": {
+      "credits": { "type": "int" }
+    }
+  },
+  "referralInvalidCode": "Invalid referral code",
+  "referralOwnCode": "You cannot use your own referral code",
+  "referralAlreadyUsed": "You have already used a referral code",
+  "referralAlreadyApplied": "Referral code applied",
+  "referralError": "Error processing referral code"
 }

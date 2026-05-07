@@ -5,11 +5,12 @@ import '../config/app_theme.dart';
 import '../l10n/app_localizations.dart';
 import '../models/report_history.dart';
 import '../services/report_history_service.dart';
-import '../services/language_service.dart';
 import '../services/user_profile_service.dart';
+import '../widgets/language_selector.dart';
 import '../utils/page_transitions.dart';
 import '../widgets/empty_state.dart';
 import '../widgets/report_filter_chips.dart';
+import '../widgets/observatory.dart';
 import 'profile_screen.dart';
 import 'report_detail_screen.dart';
 import 'today_fortune_screen.dart';
@@ -29,35 +30,35 @@ class _MyReportsScreenState extends State<MyReportsScreen> {
     final l10n = AppLocalizations.of(context)!;
 
     return Scaffold(
-      backgroundColor: AppColors.background,
-      body: Container(
-        decoration: const BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            colors: AppColors.backgroundGradient,
-          ),
-        ),
+      body: StarfieldBackground(
         child: SafeArea(
           child: CustomScrollView(
             slivers: [
               SliverToBoxAdapter(
                 child: Padding(
                   padding: EdgeInsets.fromLTRB(
-                    AppResponsive.horizontalPadding(context), 16,
-                    AppResponsive.horizontalPadding(context), 0,
+                    AppResponsive.horizontalPadding(context), 14,
+                    8, 0,
                   ),
                   child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      Text(
-                        l10n.myReportsTitle,
-                        style: AppTypography.headingLarge.copyWith(
-                          color: AppColors.textPrimary,
-                        ),
-                      ),
-                      const Spacer(),
-                      _buildLanguageSelector(context),
+                      const MonoLabel('· history · 기록 ·'),
+                      const LanguageSelector(),
                     ],
+                  ),
+                ),
+              ),
+              SliverToBoxAdapter(
+                child: Padding(
+                  padding: EdgeInsets.fromLTRB(
+                    AppResponsive.horizontalPadding(context), 14,
+                    AppResponsive.horizontalPadding(context), 10,
+                  ),
+                  child: SerifHeadline(
+                    text: '당신의 ',
+                    italicAccent: '기록',
+                    size: 30,
                   ),
                 ),
               ),
@@ -123,10 +124,11 @@ class _MyReportsScreenState extends State<MyReportsScreen> {
     if (reports.isEmpty) return const SizedBox.shrink();
 
     final totalCount = reports.length;
-    final avgScore = reports
-            .where((r) => r.result.overallScore > 0)
-            .fold<int>(0, (sum, r) => sum + r.result.overallScore) /
-        reports.where((r) => r.result.overallScore > 0).length.clamp(1, 99999);
+    final scoredReports = reports.where((r) => r.result.overallScore > 0).toList();
+    final avgScore = scoredReports.isNotEmpty
+        ? scoredReports.fold<int>(0, (sum, r) => sum + r.result.overallScore) /
+            scoredReports.length
+        : 0.0;
 
     // 가장 많이 한 유형
     final typeCounts = <ReportType, int>{};
@@ -187,47 +189,6 @@ class _MyReportsScreenState extends State<MyReportsScreen> {
     );
   }
 
-  Widget _buildLanguageSelector(BuildContext context) {
-    return Consumer<LanguageService>(
-      builder: (context, languageService, child) {
-        return Theme(
-          data: Theme.of(context).copyWith(
-            popupMenuTheme: PopupMenuThemeData(
-              color: AppColors.surface,
-              textStyle: const TextStyle(color: AppColors.textPrimary),
-            ),
-          ),
-          child: PopupMenuButton<String>(
-            icon: const Icon(Icons.language, color: AppColors.textPrimary),
-            onSelected: (String code) => languageService.changeLanguage(code),
-            itemBuilder: (BuildContext context) {
-              return LanguageService.supportedLanguages.map((language) {
-                return PopupMenuItem<String>(
-                  value: language['code'],
-                  child: Row(
-                    children: [
-                      Text(language['flag']!, style: const TextStyle(fontSize: 18)),
-                      const SizedBox(width: 10),
-                      Text(
-                        language['name']!,
-                        style: TextStyle(
-                          color: AppColors.textPrimary,
-                          fontSize: 14,
-                          fontWeight: languageService.currentLocale.languageCode == language['code']
-                              ? FontWeight.bold
-                              : FontWeight.normal,
-                        ),
-                      ),
-                    ],
-                  ),
-                );
-              }).toList();
-            },
-          ),
-        );
-      },
-    );
-  }
 }
 
 class _ProfileCard extends StatelessWidget {
@@ -442,13 +403,27 @@ class _ReportCard extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(
-                      report.result.title.isNotEmpty ? report.result.title : typeName,
-                      style: AppTypography.labelLarge.copyWith(
-                        color: AppColors.textPrimary,
-                      ),
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
+                    Row(
+                      children: [
+                        Flexible(
+                          child: Text(
+                            report.result.title.isNotEmpty ? report.result.title : typeName,
+                            style: AppTypography.labelLarge.copyWith(
+                              color: AppColors.textPrimary,
+                            ),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                        ),
+                        if (report.mood != null) ...[
+                          const SizedBox(width: 6),
+                          Text(report.mood!, style: const TextStyle(fontSize: 14)),
+                        ],
+                        if (report.hasDiary && report.mood == null) ...[
+                          const SizedBox(width: 6),
+                          Icon(Icons.book_outlined, size: 14, color: AppColors.accent.withValues(alpha: 0.6)),
+                        ],
+                      ],
                     ),
                     const SizedBox(height: 2),
                     Text(

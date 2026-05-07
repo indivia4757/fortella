@@ -14,8 +14,13 @@ class ReportHistoryService extends ChangeNotifier {
   List<ReportHistory> get reports => List.unmodifiable(_reports);
   bool get isLoaded => _isLoaded;
 
-  List<ReportHistory> getByType(ReportType type) =>
-      _reports.where((r) => r.type == type).toList();
+  List<ReportHistory> getByType(ReportType type, {bool newestFirst = true}) {
+    final filtered = _reports.where((r) => r.type == type).toList();
+    if (!newestFirst) {
+      filtered.sort((a, b) => a.createdAt.compareTo(b.createdAt));
+    }
+    return filtered;
+  }
 
   ReportHistory? get latest => _reports.isNotEmpty ? _reports.first : null;
 
@@ -51,7 +56,7 @@ class ReportHistoryService extends ChangeNotifier {
     _reports.insert(0, report);
 
     if (_reports.length > _maxReports) {
-      _reports = _reports.sublist(0, _maxReports);
+      _reports.removeRange(_maxReports, _reports.length);
     }
 
     await _persist();
@@ -77,6 +82,22 @@ class ReportHistoryService extends ChangeNotifier {
     await prefs.remove(_storageKey);
     notifyListeners();
   }
+
+  /// 일기 메모/감정 태그 업데이트
+  Future<void> updateDiary(String id, {String? diaryNote, String? mood}) async {
+    final index = _reports.indexWhere((r) => r.id == id);
+    if (index == -1) return;
+    _reports[index] = _reports[index].copyWith(
+      diaryNote: diaryNote,
+      mood: mood,
+    );
+    await _persist();
+    notifyListeners();
+  }
+
+  /// 일기가 있는 리포트만 반환
+  List<ReportHistory> get diaryReports =>
+      _reports.where((r) => r.hasDiary).toList();
 
   int countByType(ReportType type) =>
       _reports.where((r) => r.type == type).length;

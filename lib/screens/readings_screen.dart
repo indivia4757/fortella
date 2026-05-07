@@ -3,6 +3,8 @@ import 'package:flutter/services.dart';
 import '../config/app_colors.dart';
 import '../config/app_theme.dart';
 import '../l10n/app_localizations.dart';
+import '../widgets/observatory.dart';
+import '../utils/page_transitions.dart';
 import 'hand_insight_screen.dart';
 import 'face_reading_screen.dart';
 import 'couple_compatibility_screen.dart';
@@ -10,8 +12,9 @@ import 'tarot_screen.dart';
 import 'today_fortune_screen.dart';
 import 'saju_fortune_screen.dart';
 import 'monthly_fortune_screen.dart';
-import '../utils/page_transitions.dart';
+import 'biorhythm_screen.dart';
 
+/// Observatory Readings Hub — all 8 features, grouped by intent.
 class ReadingsScreen extends StatelessWidget {
   const ReadingsScreen({super.key});
 
@@ -20,203 +23,148 @@ class ReadingsScreen extends StatelessWidget {
     final l10n = AppLocalizations.of(context)!;
 
     return Scaffold(
-      backgroundColor: AppColors.background,
-      appBar: AppBar(
-        title: Text(
-          l10n.readingsHubTitle,
-          style: const TextStyle(
-            color: AppColors.textPrimary,
-            fontWeight: FontWeight.bold,
-          ),
-        ),
-        backgroundColor: Colors.transparent,
-        elevation: 0,
-        iconTheme: const IconThemeData(color: AppColors.textPrimary),
-      ),
-      body: Container(
-        decoration: const BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            colors: AppColors.backgroundGradient,
-          ),
-        ),
-        child: ListView(
-          padding: const EdgeInsets.all(20),
-          children: [
-            _buildSectionTitle(l10n.readingsSectionTitle),
-            const SizedBox(height: 12),
-            _buildCard(
-              context,
-              title: l10n.palmReading,
-              subtitle: l10n.palmInstruction,
-              icon: Icons.pan_tool,
-              onTap: () => Navigator.push(
-                context,
-                SlideUpRoute(page: const HandInsightScreen()),
+      body: StarfieldBackground(
+        child: SafeArea(
+          child: CustomScrollView(
+            slivers: [
+              const SliverToBoxAdapter(
+                child: ObservatoryAppBar(
+                  title: '· ALL READINGS ·',
+                  showBack: false,
+                ),
               ),
-            ),
-            const SizedBox(height: 12),
-            _buildCard(
-              context,
-              title: l10n.faceReadingTitle,
-              subtitle: l10n.faceReadingDesc,
-              icon: Icons.face,
-              onTap: () => Navigator.push(
-                context,
-                SlideUpRoute(page: const FaceReadingScreen()),
-              ),
-            ),
-            const SizedBox(height: 12),
-            _buildCard(
-              context,
-              title: l10n.tarotReading,
-              subtitle: l10n.tarotDescription,
-              icon: Icons.auto_awesome,
-              onTap: () => Navigator.push(
-                context,
-                SlideUpRoute(page: const TarotScreen()),
-              ),
-            ),
-            const SizedBox(height: 20),
-            _buildSectionTitle(l10n.dailyInsightsTitle),
-            const SizedBox(height: 12),
-            _buildCard(
-              context,
-              title: l10n.todayFortune,
-              subtitle: l10n.todayFortuneDescription,
-              icon: Icons.wb_sunny_outlined,
-              onTap: () => Navigator.push(
-                context,
-                SlideUpRoute(page: const TodayFortuneScreen()),
-              ),
-            ),
-            const SizedBox(height: 20),
-            _buildSectionTitle(l10n.relationshipInsightsTitle),
-            const SizedBox(height: 12),
-            _buildCard(
-              context,
-              title: l10n.coupleCompatibility,
-              subtitle: l10n.coupleCompatibilityDescription,
-              icon: Icons.favorite,
-              onTap: () => Navigator.push(
-                context,
-                SlideUpRoute(page: const CoupleCompatibilityScreen()),
-              ),
-            ),
-            const SizedBox(height: 12),
-            _buildCard(
-              context,
-              title: l10n.sajuFortune,
-              subtitle: l10n.sajuFortuneDescription,
-              icon: Icons.auto_graph,
-              onTap: () => Navigator.push(
-                context,
-                SlideUpRoute(page: const SajuFortuneScreen()),
-              ),
-            ),
-            const SizedBox(height: 12),
-            _buildCard(
-              context,
-              title: l10n.monthlyFortune,
-              subtitle: l10n.monthlyFortuneDescription,
-              icon: Icons.calendar_month,
-              onTap: () => Navigator.push(
-                context,
-                SlideUpRoute(page: const MonthlyFortuneScreen()),
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
-  Widget _buildSectionTitle(String title) {
-    return Text(
-      title,
-      style: const TextStyle(
-        color: AppColors.textPrimary,
-        fontSize: 18,
-        fontWeight: FontWeight.bold,
-      ),
-    );
-  }
-
-  Widget _buildCard(
-    BuildContext context, {
-    required String title,
-    required String subtitle,
-    required IconData icon,
-    required VoidCallback onTap,
-  }) {
-    return Semantics(
-      label: '$title: $subtitle',
-      button: true,
-      child: InkWell(
-      onTap: () {
-        HapticFeedback.lightImpact();
-        onTap();
-      },
-      borderRadius: AppRadius.lgAll,
-      child: Ink(
-        decoration: BoxDecoration(
-          color: AppColors.cardBackground,
-          borderRadius: AppRadius.lgAll,
-          border: Border.all(color: AppColors.cardBorder),
-          boxShadow: [
-            BoxShadow(
-              color: AppColors.shadow,
-              blurRadius: 10,
-              offset: const Offset(0, 6),
-            ),
-          ],
-        ),
-        child: Padding(
-          padding: const EdgeInsets.all(16),
-          child: Row(
-            children: [
-              Container(
-                width: 44,
-                height: 44,
-                decoration: BoxDecoration(
-                  gradient: const LinearGradient(
-                    colors: AppColors.buttonGradient,
+              SliverPadding(
+                padding: EdgeInsets.symmetric(
+                  horizontal: AppResponsive.horizontalPadding(context),
+                ),
+                sliver: SliverToBoxAdapter(
+                  child: Padding(
+                    padding: const EdgeInsets.only(top: 4, bottom: 22),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        SerifHeadline(
+                          text: '무엇을 ',
+                          italicAccent: '알고 싶으세요',
+                          size: 30,
+                        ),
+                        const SizedBox(height: 6),
+                        Text(
+                          '여덟 가지 방법으로 당신을 읽습니다.',
+                          style: AppTypography.serifBody(size: 13, color: AppColors.textSecondary),
+                        ),
+                      ],
+                    ),
                   ),
-                  borderRadius: AppRadius.mdAll,
-                ),
-                child: Icon(icon, color: AppColors.textOnPrimary, size: 22),
-              ),
-              const SizedBox(width: 14),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      title,
-                      style: const TextStyle(
-                        color: AppColors.textPrimary,
-                        fontSize: 16,
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
-                    const SizedBox(height: 4),
-                    Text(
-                      subtitle,
-                      style: const TextStyle(
-                        color: AppColors.textSecondary,
-                        fontSize: 12,
-                      ),
-                    ),
-                  ],
                 ),
               ),
-              const Icon(Icons.chevron_right, color: AppColors.textTertiary),
+              SliverPadding(
+                padding: EdgeInsets.symmetric(
+                  horizontal: AppResponsive.horizontalPadding(context),
+                ),
+                sliver: SliverList(
+                  delegate: SliverChildListDelegate([
+                    // ── YOU · ANALYSIS ─────────────────────────────
+                    const _GroupLabel('· you · analysis ·'),
+                    FeatureRow(
+                      icon: Icons.back_hand_outlined,
+                      name: '손금 — palm',
+                      description: 'the lines you were given',
+                      accent: AppColors.gold,
+                      credits: 1,
+                      onTap: () => _nav(context, const HandInsightScreen()),
+                    ),
+                    FeatureRow(
+                      icon: Icons.visibility_outlined,
+                      name: '관상 — face',
+                      description: 'what your features suggest',
+                      accent: AppColors.rose,
+                      credits: 1,
+                      onTap: () => _nav(context, const FaceReadingScreen()),
+                    ),
+                    FeatureRow(
+                      icon: Icons.explore_outlined,
+                      name: '사주 — saju',
+                      description: 'the four pillars of your birth',
+                      accent: AppColors.sage,
+                      credits: 2,
+                      onTap: () => _nav(context, const SajuFortuneScreen()),
+                    ),
+
+                    // ── TIME · RHYTHM ──────────────────────────────
+                    const SizedBox(height: 14),
+                    const _GroupLabel('· time · rhythm ·'),
+                    FeatureRow(
+                      icon: Icons.wb_twilight,
+                      name: '${l10n.todayFortune} — today',
+                      description: 'read every morning',
+                      accent: AppColors.azure,
+                      credits: null,
+                      onTap: () => _nav(context, const TodayFortuneScreen()),
+                    ),
+                    FeatureRow(
+                      icon: Icons.calendar_month_outlined,
+                      name: '${l10n.monthlyFortune} — monthly',
+                      description: 'a map of 30 days',
+                      accent: AppColors.lavender,
+                      credits: 1,
+                      onTap: () => _nav(context, const MonthlyFortuneScreen()),
+                    ),
+                    FeatureRow(
+                      icon: Icons.graphic_eq_rounded,
+                      name: '바이오리듬 — biorhythm',
+                      description: 'body · heart · mind',
+                      accent: AppColors.gold,
+                      credits: null,
+                      onTap: () => _nav(context, const BiorhythmScreen()),
+                    ),
+
+                    // ── TOGETHER ───────────────────────────────────
+                    const SizedBox(height: 14),
+                    const _GroupLabel('· together ·'),
+                    FeatureRow(
+                      icon: Icons.auto_awesome,
+                      name: '${l10n.tarotReading} — tarot',
+                      description: 'draw one question',
+                      accent: AppColors.lavender,
+                      credits: 1,
+                      onTap: () => _nav(context, const TarotScreen()),
+                    ),
+                    FeatureRow(
+                      icon: Icons.favorite_outline,
+                      name: '${l10n.coupleCompatibility} — compatibility',
+                      description: 'two palms, one story',
+                      accent: AppColors.coral,
+                      credits: 2,
+                      onTap: () => _nav(context, const CoupleCompatibilityScreen()),
+                    ),
+
+                    const SizedBox(height: 60),
+                  ]),
+                ),
+              ),
             ],
           ),
         ),
       ),
-    ),
+    );
+  }
+
+  void _nav(BuildContext context, Widget page) {
+    HapticFeedback.lightImpact();
+    Navigator.push(context, SlideUpRoute(page: page));
+  }
+}
+
+class _GroupLabel extends StatelessWidget {
+  final String text;
+  const _GroupLabel(this.text);
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 2),
+      child: MonoLabel(text, color: AppColors.textMuted),
     );
   }
 }

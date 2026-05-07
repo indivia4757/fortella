@@ -1998,4 +1998,223 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get czPig => '亥（いのしし）';
+
+  @override
+  String get diaryTitle => '占い日記';
+
+  @override
+  String get diaryHint => 'この鑑定を見て感じたことやメモを残しましょう...';
+
+  @override
+  String get diarySave => '保存';
+
+  @override
+  String get diarySaved => '日記が保存されました';
+
+  @override
+  String get diaryEmpty => 'タップして今日の感想を記録しましょう';
+
+  @override
+  String get palmEduTitle => '手相ガイド';
+
+  @override
+  String get palmEduBannerTitle => '手相の線を学ぶ';
+
+  @override
+  String get palmEduBannerDesc => '各手相線の意味と読み方を学びましょう';
+
+  @override
+  String get palmEduIntroTitle => '手相学の基本';
+
+  @override
+  String get palmEduIntroDesc =>
+      '手相学は数千年の歴史を持つ自己理解のツールです。手のひらの線や形を通して、性格、才能、人生の流れを読み取ることができます。';
+
+  @override
+  String get palmEduMajorLines => '主要4大線';
+
+  @override
+  String get palmEduLifeLine => '生命線';
+
+  @override
+  String get palmEduLifeLineDesc => '親指と人差し指の間から手首方向に伸びる線です。生命力、健康、活力を表します。';
+
+  @override
+  String get palmEduLifeLineTips =>
+      '生命線の長さは寿命と直接関係ありません。線の深さと鮮明さがより重要で、深く鮮明なほど強い生命力を意味します。';
+
+  @override
+  String get palmEduHeadLine => '頭脳線';
+
+  @override
+  String get palmEduHeadLineDesc =>
+      '親指と人差し指の間から手のひらを横切る線です。思考方法、知的能力、学習スタイルを示します。';
+
+  @override
+  String get palmEduHeadLineTips =>
+      '直線型は論理的・分析的思考を、曲線型は創造的・直感的思考を意味します。長いほど深い思索を楽しむタイプです。';
+
+  @override
+  String get palmEduHeartLine => '感情線';
+
+  @override
+  String get palmEduHeartLineDesc =>
+      '小指の下から人差し指方向に伸びる線です。感情表現、恋愛、対人関係のスタイルを表します。';
+
+  @override
+  String get palmEduHeartLineTips =>
+      '人差し指まで長く伸びると理想的な恋愛を追求し、中指で終わると実用的な恋愛観を持ちます。曲線が深いほど感情が豊かです。';
+
+  @override
+  String get palmEduFateLine => '運命線';
+
+  @override
+  String get palmEduFateLineDesc => '手首から中指方向に垂直に上がる線です。職業、人生の方向、社会的成功を示します。';
+
+  @override
+  String get palmEduFateLineTips =>
+      '運命線がなくても心配不要です。自由な生き方をする人によくあります。複数に分かれると多才さを意味します。';
+
+  @override
+  String get palmEduMinorLines => '補助線';
+
+  @override
+  String get palmEduSunLine => '太陽線（成功線）';
+
+  @override
+  String get palmEduSunLineDesc => '薬指の下に向かう垂直線で、名誉、成功、芸術的才能に関連します。';
+
+  @override
+  String get palmEduSunLineTips =>
+      '太陽線が鮮明だと公の認知を受ける可能性が高いです。遅く現れることもあるので、継続的な努力が大切です。';
+
+  @override
+  String get palmEduHealthLine => '健康線';
+
+  @override
+  String get palmEduHealthLineDesc => '小指の下から手首方向に伸びる線で、全体的な健康状態を表します。';
+
+  @override
+  String get palmEduHealthLineTips =>
+      '健康線がないのはむしろ良い兆候です。線が目立つ場合は健康により気を配る必要があるかもしれません。';
+
+  @override
+  String get palmEduMarriageLine => '結婚線';
+
+  @override
+  String get palmEduMarriageLineDesc => '小指の下、感情線の上にある短い水平線で、重要な縁と結婚時期を表します。';
+
+  @override
+  String get palmEduMarriageLineTips =>
+      '線の数は結婚回数ではなく、深い縁の数を意味します。最も長く鮮明な線が最も重要な縁です。';
+
+  @override
+  String get palmEduHandShape => '手の形分析';
+
+  @override
+  String get palmEduHandShapeTitle => '手のひらと指の形';
+
+  @override
+  String get palmEduHandShapeDesc => '手のひらの大きさ、指の長さの比率、関節の形も性格や才能を把握する重要な要素です。';
+
+  @override
+  String get palmEduHandShapeTips =>
+      '広い手のひらに短い指は実用的な性格、狭い手のひらに長い指は分析的・学問的な傾向を表します。関節が太いと体系的思考を好みます。';
+
+  @override
+  String get palmEduTipTitle => 'より正確な分析のために';
+
+  @override
+  String get palmEduTipDesc =>
+      '両手を一緒に分析するとより正確です。左手は生まれ持った傾向を、右手は現在の努力の結果を表します。明るい照明で手のひらを軽く開いて撮影してください。';
+
+  @override
+  String get seasonNewYear => '新年の運勢';
+
+  @override
+  String get seasonNewYearDesc => '新年を迎え、今年の運勢を確認しましょう';
+
+  @override
+  String get seasonSpring => '春の新出発';
+
+  @override
+  String get seasonSpringDesc => '新しい始まりにふさわしい今日の運勢を確認しましょう';
+
+  @override
+  String get seasonSummer => '夏の手相分析';
+
+  @override
+  String get seasonSummerDesc => '活気ある夏、手相であなたのエネルギーを読みましょう';
+
+  @override
+  String get seasonAutumn => '秋の人相分析';
+
+  @override
+  String get seasonAutumnDesc => '実りの季節、顔に刻まれたあなたの物語を読みましょう';
+
+  @override
+  String get seasonYearEnd => '来年の運勢プレビュー';
+
+  @override
+  String get seasonYearEndDesc => '一年の締めくくりに、来年の運勢を先取りしましょう';
+
+  @override
+  String get seasonTagSpring => '春のおすすめ';
+
+  @override
+  String get seasonTagSummer => '夏のおすすめ';
+
+  @override
+  String get seasonTagAutumn => '秋のおすすめ';
+
+  @override
+  String get seasonTagWinter => '冬のおすすめ';
+
+  @override
+  String get seasonTagEvent => '季節イベント';
+
+  @override
+  String get referralTitle => '友達を招待';
+
+  @override
+  String get referralDesc => '友達を招待すると、お互いにクレジット2個もらえます！';
+
+  @override
+  String get referralMyCode => 'マイコード';
+
+  @override
+  String get referralEnterCode => '友達の紹介コードをお持ちですか？';
+
+  @override
+  String get referralApply => '適用';
+
+  @override
+  String referralShareText(String code) {
+    return 'Fortellaで無料AI占いを体験しよう！紹介コード：$code\nhttps://fortella.app';
+  }
+
+  @override
+  String referralCount(int count) {
+    return '$count人の友達が招待を受けました';
+  }
+
+  @override
+  String referralSuccess(int credits) {
+    return '紹介コードが適用されました！クレジット$credits個を獲得';
+  }
+
+  @override
+  String get referralInvalidCode => '無効な紹介コードです';
+
+  @override
+  String get referralOwnCode => '自分の紹介コードは使用できません';
+
+  @override
+  String get referralAlreadyUsed => 'すでに紹介コードを使用済みです';
+
+  @override
+  String get referralAlreadyApplied => '紹介コード適用済み';
+
+  @override
+  String get referralError => '紹介コードの処理中にエラーが発生しました';
 }

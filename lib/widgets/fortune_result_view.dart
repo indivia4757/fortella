@@ -1,4 +1,9 @@
-import 'dart:math' as math;
+// Fortella Observatory — unified result view used by every fortune feature.
+//
+// Palette: deep twilight + champagne gold + semantic accents
+// Layout:  arc gauge → italic serif pull-quote → section list
+//          (tap to expand, not all expanded by default)
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:share_plus/share_plus.dart';
@@ -6,13 +11,14 @@ import '../config/app_colors.dart';
 import '../config/app_theme.dart';
 import '../l10n/app_localizations.dart';
 import '../models/fortune_result.dart';
+import 'observatory.dart';
 
 class FortuneResultView extends StatefulWidget {
   final FortuneResult result;
   final VoidCallback? onShare;
-  /// Number of sections visible for free (0 = all visible, >0 = rest locked)
+
+  /// Number of sections visible for free (0 = all, >0 = rest locked)
   final int freeSectionCount;
-  /// Callback when user taps "unlock" on locked content
   final VoidCallback? onUnlock;
 
   const FortuneResultView({
@@ -29,899 +35,607 @@ class FortuneResultView extends StatefulWidget {
 
 class _FortuneResultViewState extends State<FortuneResultView>
     with TickerProviderStateMixin {
-  late AnimationController _animController;
-  late Animation<double> _scoreAnimation;
-  late AnimationController _glowController;
-  late Animation<double> _glowAnimation;
-  final Set<int> _expandedSections = {};
+  late AnimationController _scoreCtrl;
+  late Animation<double> _scoreAnim;
+  final Set<int> _expanded = {};
 
   @override
   void initState() {
     super.initState();
-    _animController = AnimationController(
+    _scoreCtrl = AnimationController(
       duration: AppDurations.scoreAnimation,
       vsync: this,
     );
-    _scoreAnimation = Tween<double>(
+    _scoreAnim = Tween<double>(
       begin: 0,
       end: widget.result.overallScore.toDouble(),
-    ).animate(CurvedAnimation(
-      parent: _animController,
-      curve: Curves.bounceOut,
-    ));
+    ).animate(CurvedAnimation(parent: _scoreCtrl, curve: Curves.easeOutCubic));
 
-    // 글로우 펄스 (점수 카운트 완료 후)
-    _glowController = AnimationController(
-      duration: const Duration(milliseconds: 800),
-      vsync: this,
-    );
-    _glowAnimation = Tween<double>(begin: 0, end: 1).animate(
-      CurvedAnimation(parent: _glowController, curve: Curves.easeInOut),
-    );
-
-    _animController.forward().then((_) {
-      if (mounted) {
-        _glowController.repeat(reverse: true);
-        HapticFeedback.mediumImpact();
-      }
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _scoreCtrl.forward().then((_) {
+        if (mounted) HapticFeedback.selectionClick();
+      });
     });
   }
 
   @override
   void dispose() {
-    _animController.dispose();
-    _glowController.dispose();
+    _scoreCtrl.dispose();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
     final result = widget.result;
-
     if (result.sections.isEmpty) {
-      return _buildRawTextFallback(result.overallSummary);
+      return _rawTextFallback(result.overallSummary);
     }
 
     final hasLock = widget.freeSectionCount > 0;
-    final freeCount = hasLock ? widget.freeSectionCount : result.sections.length;
+    final freeCount =
+        hasLock ? widget.freeSectionCount : result.sections.length;
 
     return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        if (result.overallScore > 0) _buildOverallScoreCard(result),
-        if (result.overallScore > 0) const SizedBox(height: 16),
-        _buildSummaryCard(result),
-        const SizedBox(height: 16),
-        if (result.keywords.isNotEmpty) ...[
-          _buildKeywordsChips(result.keywords),
-          const SizedBox(height: 16),
+        // Hero — score arc + title
+        if (result.overallScore > 0) _heroArcHeader(result),
+        if (result.overallSummary.isNotEmpty) ...[
+          _pullQuote(result.overallSummary),
+          const SizedBox(height: 18),
         ],
-        ...List.generate(freeCount.clamp(0, result.sections.length), (index) {
-          return Padding(
-            padding: const EdgeInsets.only(bottom: 12),
-            child: _buildSectionCard(result.sections[index], index),
+        if (result.keywords.isNotEmpty) ...[
+          _keywords(result.keywords),
+          const SizedBox(height: 18),
+        ],
+
+        // Section list
+        _sectionsHeader(),
+        const SizedBox(height: 10),
+
+        ...List.generate(freeCount.clamp(0, result.sections.length), (i) {
+          return _SectionTile(
+            section: result.sections[i],
+            index: i,
+            expanded: _expanded.contains(i),
+            onToggle: () {
+              HapticFeedback.selectionClick();
+              setState(() {
+                if (_expanded.contains(i)) {
+                  _expanded.remove(i);
+                } else {
+                  _expanded.add(i);
+                }
+              });
+            },
           );
         }),
+
         if (hasLock && freeCount < result.sections.length) ...[
-          _buildLockedOverlay(context),
-          const SizedBox(height: 12),
+          const SizedBox(height: 14),
+          _lockedOverlay(),
         ],
+
         if (!hasLock && result.actionItem != null) ...[
-          const SizedBox(height: 4),
-          _buildActionItemCard(result.actionItem!),
+          const SizedBox(height: 20),
+          _actionItem(result.actionItem!),
         ],
+
         if (!hasLock && widget.onShare != null) ...[
-          const SizedBox(height: 16),
-          _buildSharePromptCard(),
+          const SizedBox(height: 24),
+          _shareFooter(),
         ],
+
+        const SizedBox(height: 40),
       ],
     );
   }
 
-  Widget _buildSharePromptCard() {
-    final l10n = AppLocalizations.of(context);
-    return Container(
-      width: double.infinity,
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: AppColors.primary.withValues(alpha: 0.08),
-        borderRadius: AppRadius.lgAll,
-        border: Border.all(color: AppColors.primary.withValues(alpha: 0.2)),
-      ),
+  // ================================================================
+  // HERO — arc gauge + title
+  // ================================================================
+
+  Widget _heroArcHeader(FortuneResult result) {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 18),
       child: Column(
         children: [
-          Text(
-            l10n?.sharePromptTitle ?? 'Share your result with friends',
-            style: AppTypography.labelLarge.copyWith(
-              color: AppColors.textPrimary,
+          MonoLabel(
+            '· ${_scoreLabel(result.overallScore).toUpperCase()} ·',
+            color: _scoreColor(result.overallScore),
+            centered: true,
+          ),
+          const SizedBox(height: 14),
+          AnimatedBuilder(
+            animation: _scoreAnim,
+            builder: (_, __) => ArcGauge(
+              value: _scoreAnim.value,
+              label: '오늘의 흐름',
+              size: 200,
+              colors: _scoreColors(result.overallScore),
             ),
           ),
-          const SizedBox(height: 12),
-          Row(
-            children: [
-              Expanded(
-                child: OutlinedButton.icon(
-                  onPressed: widget.onShare,
-                  icon: const Icon(Icons.image, size: 18),
-                  label: Text(l10n?.shareAsImage ?? 'Image'),
-                  style: OutlinedButton.styleFrom(
-                    foregroundColor: AppColors.primaryLight,
-                    side: BorderSide(
-                        color: AppColors.primary.withValues(alpha: 0.3)),
-                    shape: RoundedRectangleBorder(
-                        borderRadius: AppRadius.mdAll),
-                    padding: const EdgeInsets.symmetric(vertical: 12),
-                  ),
-                ),
-              ),
-              const SizedBox(width: 10),
-              Expanded(
-                child: OutlinedButton.icon(
-                  onPressed: () {
-                    final text = widget.result.toShareText();
-                    Share.share(text);
-                  },
-                  icon: const Icon(Icons.text_snippet, size: 18),
-                  label: Text(l10n?.shareAsText ?? 'Text'),
-                  style: OutlinedButton.styleFrom(
-                    foregroundColor: AppColors.accentLight,
-                    side: BorderSide(
-                        color: AppColors.accent.withValues(alpha: 0.3)),
-                    shape: RoundedRectangleBorder(
-                        borderRadius: AppRadius.mdAll),
-                    padding: const EdgeInsets.symmetric(vertical: 12),
-                  ),
-                ),
-              ),
-            ],
+          if (result.title.isNotEmpty) ...[
+            const SizedBox(height: 14),
+            Text(
+              result.title,
+              style: AppTypography.serifHeadline(size: 24, italic: false),
+              textAlign: TextAlign.center,
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+
+  // ================================================================
+  // PULL QUOTE — italic serif, gold hairlines above/below
+  // ================================================================
+
+  Widget _pullQuote(String text) {
+    return Container(
+      padding: const EdgeInsets.symmetric(vertical: 18, horizontal: 8),
+      decoration: BoxDecoration(
+        border: Border(
+          top: BorderSide(color: AppColors.hairGold, width: 1),
+          bottom: BorderSide(color: AppColors.hairGold, width: 1),
+        ),
+      ),
+      child: Text(
+        text,
+        style: AppTypography.serifHeadline(
+          size: 17,
+          italic: true,
+          color: AppColors.textPrimary,
+          height: 1.4,
+        ),
+        textAlign: TextAlign.center,
+      ),
+    );
+  }
+
+  // ================================================================
+  // KEYWORDS — small mono chips
+  // ================================================================
+
+  Widget _keywords(List<String> tags) {
+    return Wrap(
+      spacing: 6, runSpacing: 6,
+      alignment: WrapAlignment.center,
+      children: tags.take(6).map((t) {
+        return Container(
+          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+          decoration: BoxDecoration(
+            borderRadius: AppRadius.pillAll,
+            border: Border.all(color: AppColors.hairGold, width: 1),
+            color: AppColors.textPrimary.withValues(alpha: 0.02),
+          ),
+          child: Text(
+            t,
+            style: AppTypography.sans(size: 11, color: AppColors.gold, weight: FontWeight.w500),
+          ),
+        );
+      }).toList(),
+    );
+  }
+
+  // ================================================================
+  // SECTIONS — header + tiles
+  // ================================================================
+
+  Widget _sectionsHeader() {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      children: [
+        const MonoLabel('· details ·'),
+        MonoLabel('${widget.result.sections.length} in all', color: AppColors.textTertiary),
+      ],
+    );
+  }
+
+  // ================================================================
+  // LOCKED OVERLAY — paywall for locked sections
+  // ================================================================
+
+  Widget _lockedOverlay() {
+    return GlassCard(
+      gold: true,
+      padding: const EdgeInsets.fromLTRB(20, 22, 20, 22),
+      child: Column(
+        children: [
+          Icon(Icons.lock_outline, color: AppColors.gold, size: 24),
+          const SizedBox(height: 10),
+          Text(
+            '전체 결과 열어보기',
+            style: AppTypography.serifTitle(size: 18),
+            textAlign: TextAlign.center,
+          ),
+          const SizedBox(height: 6),
+          Text(
+            '광고 시청 후 모든 내용을 확인하세요',
+            style: AppTypography.serifBody(size: 13, color: AppColors.textSecondary),
+            textAlign: TextAlign.center,
+          ),
+          const SizedBox(height: 16),
+          PillButton(
+            label: '광고 보고 열어보기',
+            leadingIcon: Icons.play_circle_outline,
+            onTap: widget.onUnlock,
           ),
         ],
       ),
     );
   }
 
-  Widget _buildRawTextFallback(String text) {
-    return Container(
-      padding: const EdgeInsets.all(20),
-      decoration: BoxDecoration(
-        color: AppColors.cardBackground,
-        borderRadius: AppRadius.lgAll,
-        border: Border.all(color: AppColors.cardBorder),
-      ),
-      child: Text(
-        text,
-        style: const TextStyle(
-          color: AppColors.textPrimary,
-          fontSize: 15,
-          height: 1.7,
-        ),
+  // ================================================================
+  // ACTION ITEM — today's small thing to do
+  // ================================================================
+
+  Widget _actionItem(FortuneActionItem item) {
+    return GlassCard(
+      accent: AppColors.sage,
+      padding: const EdgeInsets.all(18),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          MonoLabel('· 오늘의 한 가지 ·', color: AppColors.sage),
+          const SizedBox(height: 8),
+          Text(item.title, style: AppTypography.serifTitle(size: 18)),
+          const SizedBox(height: 4),
+          Text(
+            item.description,
+            style: AppTypography.serifBody(size: 14, color: AppColors.textSecondary),
+          ),
+        ],
       ),
     );
   }
 
-  Widget _buildOverallScoreCard(FortuneResult result) {
-    return Container(
-      padding: const EdgeInsets.symmetric(vertical: 28, horizontal: 24),
-      decoration: BoxDecoration(
-        gradient: LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: [
-            AppColors.primary.withValues(alpha: 0.15),
-            AppColors.accent.withValues(alpha: 0.10),
+  // ================================================================
+  // SHARE FOOTER — text/image share buttons
+  // ================================================================
+
+  Widget _shareFooter() {
+    final l10n = AppLocalizations.of(context);
+    return Column(
+      children: [
+        Text(
+          l10n?.sharePromptTitle ?? 'Share your reading',
+          style: AppTypography.serifBody(size: 13, color: AppColors.textSecondary),
+          textAlign: TextAlign.center,
+        ),
+        const SizedBox(height: 12),
+        Row(
+          children: [
+            Expanded(
+              child: PillButton(
+                label: l10n?.shareAsImage ?? 'Image',
+                leadingIcon: Icons.image_outlined,
+                ghost: true,
+                small: true,
+                onTap: widget.onShare,
+              ),
+            ),
+            const SizedBox(width: 10),
+            Expanded(
+              child: PillButton(
+                label: l10n?.shareAsText ?? 'Text',
+                leadingIcon: Icons.notes,
+                ghost: true,
+                small: true,
+                onTap: () {
+                  Share.share(widget.result.toShareText());
+                },
+              ),
+            ),
           ],
         ),
-        borderRadius: AppRadius.xlAll,
-        border: Border.all(
-          color: AppColors.primary.withValues(alpha: 0.3),
-        ),
+      ],
+    );
+  }
+
+  // ================================================================
+  // RAW TEXT FALLBACK
+  // ================================================================
+
+  Widget _rawTextFallback(String text) {
+    return GlassCard(
+      padding: const EdgeInsets.all(20),
+      child: Text(
+        text,
+        style: AppTypography.serifBody(size: 15, color: AppColors.textPrimary, italic: false),
       ),
-      child: Row(
-        children: [
-          AnimatedBuilder(
-            animation: Listenable.merge([_scoreAnimation, _glowAnimation]),
-            builder: (context, child) {
-              return Container(
-                decoration: _glowController.isAnimating
-                    ? BoxDecoration(
-                        shape: BoxShape.circle,
-                        boxShadow: [
-                          BoxShadow(
-                            color: _getScoreColor(widget.result.overallScore)
-                                .withValues(alpha: 0.3 * _glowAnimation.value),
-                            blurRadius: 20 * _glowAnimation.value,
-                            spreadRadius: 4 * _glowAnimation.value,
-                          ),
-                        ],
-                      )
-                    : null,
-                child: _ScoreGauge(
-                  score: _scoreAnimation.value,
-                  size: 100,
-                ),
-              );
-            },
-          ),
-          const SizedBox(width: 20),
-          Expanded(
+    );
+  }
+
+  // ================================================================
+  // HELPERS — score → label + color
+  // ================================================================
+
+  String _scoreLabel(int score) {
+    if (score >= 85) return 'luminous';
+    if (score >= 70) return 'a soft day';
+    if (score >= 55) return 'steady';
+    if (score >= 40) return 'reflective';
+    return 'a slow day';
+  }
+
+  Color _scoreColor(int score) {
+    if (score >= 85) return AppColors.gold;
+    if (score >= 70) return AppColors.sage;
+    if (score >= 55) return AppColors.azure;
+    if (score >= 40) return AppColors.lavender;
+    return AppColors.rose;
+  }
+
+  List<Color> _scoreColors(int score) {
+    if (score >= 85) return AppColors.goldGradient;
+    if (score >= 70) return [AppColors.sage, AppColors.sageDp, AppColors.gold];
+    if (score >= 55) return [AppColors.azure, AppColors.azureDp, AppColors.lavender];
+    if (score >= 40) return [AppColors.lavender, AppColors.lavenderDp, AppColors.gold];
+    return [AppColors.rose, AppColors.roseDp, AppColors.gold];
+  }
+}
+
+// =============================================================================
+// SECTION TILE — collapsed/expanded
+// =============================================================================
+
+class _SectionTile extends StatelessWidget {
+  final FortuneSection section;
+  final int index;
+  final bool expanded;
+  final VoidCallback onToggle;
+
+  const _SectionTile({
+    required this.section,
+    required this.index,
+    required this.expanded,
+    required this.onToggle,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final accent = _sectionAccent(index, section.icon);
+    return Container(
+      margin: const EdgeInsets.only(bottom: 8),
+      decoration: BoxDecoration(
+        borderRadius: AppRadius.lgAll,
+        border: Border.all(
+          color: expanded ? accent.withValues(alpha: 0.3) : AppColors.hair,
+          width: 1,
+        ),
+        color: AppColors.textPrimary.withValues(alpha: expanded ? 0.03 : 0.015),
+      ),
+      child: Material(
+        color: Colors.transparent,
+        child: InkWell(
+          onTap: onToggle,
+          borderRadius: AppRadius.lgAll,
+          splashColor: accent.withValues(alpha: 0.08),
+          child: Padding(
+            padding: const EdgeInsets.all(14),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  result.title,
-                  style: const TextStyle(
-                    color: AppColors.textPrimary,
-                    fontSize: 17,
-                    fontWeight: FontWeight.bold,
-                  ),
+                // header row
+                Row(
+                  children: [
+                    Container(
+                      width: 32, height: 32,
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        color: accent.withValues(alpha: 0.12),
+                        border: Border.all(color: accent.withValues(alpha: 0.25)),
+                      ),
+                      child: Icon(_iconFor(section.icon), size: 14, color: accent),
+                    ),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Text(
+                            section.title,
+                            style: AppTypography.serifTitle(size: 17),
+                          ),
+                          const SizedBox(height: 2),
+                          Text(
+                            section.summary,
+                            style: AppTypography.serifBody(size: 12, color: AppColors.textTertiary),
+                            maxLines: expanded ? null : 2,
+                            overflow: expanded ? null : TextOverflow.ellipsis,
+                          ),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(width: 10),
+                    if (section.score != null) ...[
+                      Column(
+                        crossAxisAlignment: CrossAxisAlignment.end,
+                        children: [
+                          Text(
+                            '${section.score}',
+                            style: AppTypography.serifDisplay(
+                              size: 20,
+                              color: accent,
+                            ).copyWith(height: 1, letterSpacing: -0.5),
+                          ),
+                          Text(
+                            '/100',
+                            style: AppTypography.mono(
+                              size: 8,
+                              color: AppColors.textMuted,
+                              letterSpacing: 1.8,
+                            ),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(width: 8),
+                    ],
+                    AnimatedRotation(
+                      turns: expanded ? 0.5 : 0,
+                      duration: AppDurations.fast,
+                      child: Icon(Icons.keyboard_arrow_down,
+                          color: AppColors.textTertiary, size: 18),
+                    ),
+                  ],
                 ),
-                const SizedBox(height: 6),
-                Text(
-                  _getScoreLabel(result.overallScore),
-                  style: TextStyle(
-                    color: _getScoreColor(result.overallScore),
-                    fontSize: 14,
-                    fontWeight: FontWeight.w600,
+                // expanded body
+                AnimatedCrossFade(
+                  firstChild: const SizedBox.shrink(),
+                  secondChild: Padding(
+                    padding: const EdgeInsets.only(top: 14),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        if (section.tags.isNotEmpty) ...[
+                          Wrap(
+                            spacing: 5, runSpacing: 5,
+                            children: section.tags.map((t) => Container(
+                              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+                              decoration: BoxDecoration(
+                                borderRadius: AppRadius.smAll,
+                                color: accent.withValues(alpha: 0.08),
+                              ),
+                              child: Text(
+                                t,
+                                style: AppTypography.mono(size: 9, color: accent, letterSpacing: 1.5),
+                              ),
+                            )).toList(),
+                          ),
+                          const SizedBox(height: 12),
+                        ],
+                        Text(
+                          section.detail,
+                          style: AppTypography.sans(
+                            size: 14,
+                            color: AppColors.textPrimarySoft,
+                            height: 1.6,
+                          ),
+                        ),
+                        if (section.subDetails.isNotEmpty) ...[
+                          const SizedBox(height: 14),
+                          ...section.subDetails.map((sd) => Padding(
+                            padding: const EdgeInsets.only(bottom: 10),
+                            child: Row(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Container(
+                                  width: 4, height: 4,
+                                  margin: const EdgeInsets.only(top: 7, right: 10),
+                                  decoration: BoxDecoration(
+                                    shape: BoxShape.circle,
+                                    color: accent.withValues(alpha: 0.6),
+                                  ),
+                                ),
+                                Expanded(
+                                  child: Column(
+                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    children: [
+                                      Text(
+                                        sd.label,
+                                        style: AppTypography.mono(
+                                          size: 9, color: accent, letterSpacing: 2.0,
+                                        ),
+                                      ),
+                                      const SizedBox(height: 2),
+                                      Text(
+                                        sd.value,
+                                        style: AppTypography.sans(
+                                          size: 13,
+                                          color: AppColors.textPrimarySoft,
+                                          height: 1.5,
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              ],
+                            ),
+                          )),
+                        ],
+                        if (section.advice != null && section.advice!.isNotEmpty) ...[
+                          const SizedBox(height: 10),
+                          Container(
+                            padding: const EdgeInsets.all(12),
+                            decoration: BoxDecoration(
+                              borderRadius: AppRadius.mdAll,
+                              color: accent.withValues(alpha: 0.06),
+                              border: Border(
+                                left: BorderSide(color: accent, width: 2),
+                              ),
+                            ),
+                            child: Text(
+                              section.advice!,
+                              style: AppTypography.serifBody(
+                                size: 13,
+                                color: AppColors.textPrimary,
+                                italic: true,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ],
+                    ),
                   ),
+                  crossFadeState: expanded ? CrossFadeState.showSecond : CrossFadeState.showFirst,
+                  duration: AppDurations.normal,
                 ),
               ],
             ),
           ),
-          if (widget.onShare != null)
-            IconButton(
-              onPressed: widget.onShare,
-              icon: const Icon(Icons.share, color: AppColors.textSecondary),
-              tooltip: AppLocalizations.of(context)!.share,
-            ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildSummaryCard(FortuneResult result) {
-    return Container(
-      width: double.infinity,
-      padding: const EdgeInsets.all(20),
-      decoration: BoxDecoration(
-        color: AppColors.cardBackground,
-        borderRadius: AppRadius.lgAll,
-        border: Border.all(color: AppColors.cardBorder),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              Container(
-                padding: const EdgeInsets.all(8),
-                decoration: BoxDecoration(
-                  color: AppColors.accent.withValues(alpha: 0.15),
-                  borderRadius: AppRadius.mdAll,
-                ),
-                child: const Icon(
-                  Icons.auto_awesome,
-                  color: AppColors.accent,
-                  size: 20,
-                ),
-              ),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Text(
-                  AppLocalizations.of(context)?.overviewTitle ?? 'Overview',
-                  style: const TextStyle(
-                    color: AppColors.textPrimary,
-                    fontSize: 16,
-                    fontWeight: FontWeight.bold,
-                  ),
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 14),
-          Text(
-            result.overallSummary,
-            style: const TextStyle(
-              color: AppColors.textSecondary,
-              fontSize: 14,
-              height: 1.7,
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildKeywordsChips(List<String> keywords) {
-    return SizedBox(
-      height: 34,
-      child: ListView.separated(
-        scrollDirection: Axis.horizontal,
-        itemCount: keywords.length,
-        separatorBuilder: (_, __) => const SizedBox(width: 8),
-        itemBuilder: (context, index) {
-          return Container(
-            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
-            decoration: BoxDecoration(
-              color: AppColors.primary.withValues(alpha: 0.12),
-              borderRadius: BorderRadius.circular(17),
-              border: Border.all(
-                color: AppColors.primary.withValues(alpha: 0.25),
-              ),
-            ),
-            child: Text(
-              '#${keywords[index]}',
-              style: const TextStyle(
-                color: AppColors.primaryLight,
-                fontSize: 12,
-                fontWeight: FontWeight.w600,
-              ),
-            ),
-          );
-        },
-      ),
-    );
-  }
-
-  Widget _buildSectionCard(FortuneSection section, int index) {
-    final isExpanded = _expandedSections.contains(index);
-    final hasScore = section.score != null && section.score! > 0;
-
-    return Container(
-      decoration: BoxDecoration(
-        color: AppColors.cardBackground,
-        borderRadius: AppRadius.lgAll,
-        border: Border.all(color: AppColors.cardBorder),
-      ),
-      child: Column(
-        children: [
-          Semantics(
-            label: section.title,
-            button: true,
-            expanded: isExpanded,
-            child: InkWell(
-            borderRadius: AppRadius.lgAll,
-            onTap: () {
-              HapticFeedback.selectionClick();
-              setState(() {
-                if (isExpanded) {
-                  _expandedSections.remove(index);
-                } else {
-                  _expandedSections.add(index);
-                }
-              });
-            },
-            child: Padding(
-              padding: const EdgeInsets.all(16),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Row(
-                    children: [
-                      Container(
-                        padding: const EdgeInsets.all(8),
-                        decoration: BoxDecoration(
-                          color: _getSectionColor(index).withValues(alpha: 0.15),
-                          borderRadius: AppRadius.mdAll,
-                        ),
-                        child: Icon(
-                          _mapIcon(section.icon),
-                          color: _getSectionColor(index),
-                          size: 20,
-                        ),
-                      ),
-                      const SizedBox(width: 12),
-                      Expanded(
-                        child: Text(
-                          section.title,
-                          style: const TextStyle(
-                            color: AppColors.textPrimary,
-                            fontSize: 15,
-                            fontWeight: FontWeight.bold,
-                          ),
-                        ),
-                      ),
-                      if (hasScore) ...[
-                        Text(
-                          '${section.score}',
-                          style: TextStyle(
-                            color: _getScoreColor(section.score!),
-                            fontSize: 20,
-                            fontWeight: FontWeight.bold,
-                          ),
-                        ),
-                        const SizedBox(width: 4),
-                        Text(
-                          '/100',
-                          style: TextStyle(
-                            color: AppColors.textTertiary,
-                            fontSize: 11,
-                          ),
-                        ),
-                      ],
-                      const SizedBox(width: 8),
-                      AnimatedRotation(
-                        turns: isExpanded ? 0.5 : 0,
-                        duration: AppDurations.fast,
-                        child: const Icon(
-                          Icons.expand_more,
-                          color: AppColors.textTertiary,
-                          size: 22,
-                        ),
-                      ),
-                    ],
-                  ),
-                  if (hasScore) ...[
-                    const SizedBox(height: 10),
-                    ClipRRect(
-                      borderRadius: BorderRadius.circular(4),
-                      child: LinearProgressIndicator(
-                        value: section.score! / 100,
-                        backgroundColor: AppColors.divider,
-                        valueColor: AlwaysStoppedAnimation<Color>(
-                          _getScoreColor(section.score!),
-                        ),
-                        minHeight: 4,
-                      ),
-                    ),
-                  ],
-                  const SizedBox(height: 10),
-                  Text(
-                    section.summary,
-                    style: const TextStyle(
-                      color: AppColors.textSecondary,
-                      fontSize: 13,
-                      height: 1.5,
-                    ),
-                  ),
-                  if (section.tags.isNotEmpty) ...[
-                    const SizedBox(height: 10),
-                    Wrap(
-                      spacing: 6,
-                      runSpacing: 6,
-                      children: section.tags.map((tag) {
-                        return Container(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 10,
-                            vertical: 4,
-                          ),
-                          decoration: BoxDecoration(
-                            color: _getSectionColor(index).withValues(alpha: 0.08),
-                            borderRadius: AppRadius.mdAll,
-                          ),
-                          child: Text(
-                            tag,
-                            style: TextStyle(
-                              color: _getSectionColor(index),
-                              fontSize: 11,
-                              fontWeight: FontWeight.w500,
-                            ),
-                          ),
-                        );
-                      }).toList(),
-                    ),
-                  ],
-                ],
-              ),
-            ),
-          ),
-          ),
-          AnimatedCrossFade(
-            firstChild: const SizedBox.shrink(),
-            secondChild: Container(
-              width: double.infinity,
-              padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  // 상세 분석 텍스트
-                  Container(
-                    padding: const EdgeInsets.all(14),
-                    decoration: BoxDecoration(
-                      color: AppColors.surface,
-                      borderRadius: AppRadius.mdAll,
-                      border: Border.all(
-                        color: AppColors.divider.withValues(alpha: 0.5),
-                      ),
-                    ),
-                    child: Text(
-                      section.detail,
-                      style: const TextStyle(
-                        color: AppColors.textPrimary,
-                        fontSize: 13,
-                        height: 1.7,
-                      ),
-                    ),
-                  ),
-                  // 세부 관찰 포인트 (sub_details)
-                  if (section.subDetails.isNotEmpty) ...[
-                    const SizedBox(height: 10),
-                    ...section.subDetails.map((sub) {
-                      return Container(
-                        width: double.infinity,
-                        margin: const EdgeInsets.only(bottom: 6),
-                        padding: const EdgeInsets.all(12),
-                        decoration: BoxDecoration(
-                          color: _getSectionColor(index).withValues(alpha: 0.05),
-                          borderRadius: AppRadius.mdAll,
-                          border: Border.all(
-                            color: _getSectionColor(index).withValues(alpha: 0.12),
-                          ),
-                        ),
-                        child: Row(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Container(
-                              margin: const EdgeInsets.only(top: 2),
-                              width: 6,
-                              height: 6,
-                              decoration: BoxDecoration(
-                                color: _getSectionColor(index),
-                                shape: BoxShape.circle,
-                              ),
-                            ),
-                            const SizedBox(width: 10),
-                            Expanded(
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Text(
-                                    sub.label,
-                                    style: TextStyle(
-                                      color: _getSectionColor(index),
-                                      fontSize: 12,
-                                      fontWeight: FontWeight.bold,
-                                    ),
-                                  ),
-                                  const SizedBox(height: 3),
-                                  Text(
-                                    sub.value,
-                                    style: const TextStyle(
-                                      color: AppColors.textSecondary,
-                                      fontSize: 12,
-                                      height: 1.5,
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
-                          ],
-                        ),
-                      );
-                    }),
-                  ],
-                  // 맞춤 조언 (advice)
-                  if (section.advice != null && section.advice!.isNotEmpty) ...[
-                    const SizedBox(height: 8),
-                    Container(
-                      width: double.infinity,
-                      padding: const EdgeInsets.all(12),
-                      decoration: BoxDecoration(
-                        color: AppColors.starGold.withValues(alpha: 0.08),
-                        borderRadius: AppRadius.mdAll,
-                        border: Border.all(
-                          color: AppColors.starGold.withValues(alpha: 0.2),
-                        ),
-                      ),
-                      child: Row(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          const Icon(
-                            Icons.lightbulb_outline,
-                            color: AppColors.starGold,
-                            size: 16,
-                          ),
-                          const SizedBox(width: 8),
-                          Expanded(
-                            child: Text(
-                              section.advice!,
-                              style: const TextStyle(
-                                color: AppColors.textPrimary,
-                                fontSize: 12,
-                                height: 1.5,
-                                fontStyle: FontStyle.italic,
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ],
-                ],
-              ),
-            ),
-            crossFadeState: isExpanded
-                ? CrossFadeState.showSecond
-                : CrossFadeState.showFirst,
-            duration: const Duration(milliseconds: 250),
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildLockedOverlay(BuildContext context) {
-    final l10n = AppLocalizations.of(context);
-    return Container(
-      width: double.infinity,
-      padding: const EdgeInsets.symmetric(vertical: 32, horizontal: 24),
-      decoration: BoxDecoration(
-        gradient: LinearGradient(
-          begin: Alignment.topCenter,
-          end: Alignment.bottomCenter,
-          colors: [
-            AppColors.primary.withValues(alpha: 0.08),
-            AppColors.accent.withValues(alpha: 0.12),
-          ],
-        ),
-        borderRadius: AppRadius.lgAll,
-        border: Border.all(
-          color: AppColors.accent.withValues(alpha: 0.3),
-        ),
-      ),
-      child: Column(
-        children: [
-          Icon(
-            Icons.lock_outline,
-            color: AppColors.accent,
-            size: 40,
-          ),
-          const SizedBox(height: 12),
-          Text(
-            l10n?.curiosityHook ?? 'Want to see the full analysis?',
-            style: const TextStyle(
-              color: AppColors.textPrimary,
-              fontSize: 16,
-              fontWeight: FontWeight.bold,
-            ),
-            textAlign: TextAlign.center,
-          ),
-          const SizedBox(height: 8),
-          Text(
-            l10n?.lockedContent ?? 'This content is locked',
-            style: const TextStyle(
-              color: AppColors.textSecondary,
-              fontSize: 13,
-            ),
-            textAlign: TextAlign.center,
-          ),
-          const SizedBox(height: 20),
-          if (widget.onUnlock != null)
-            SizedBox(
-              width: double.infinity,
-              child: ElevatedButton.icon(
-                onPressed: widget.onUnlock,
-                icon: const Icon(Icons.lock_open, size: 18),
-                label: Text(l10n?.unlockFullReport ?? 'Unlock Full Report'),
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: AppColors.accent,
-                  foregroundColor: Colors.white,
-                  padding: const EdgeInsets.symmetric(vertical: 14),
-                  shape: RoundedRectangleBorder(borderRadius: AppRadius.mdAll),
-                ),
-              ),
-            ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildActionItemCard(FortuneActionItem actionItem) {
-    return Container(
-      width: double.infinity,
-      padding: const EdgeInsets.all(20),
-      decoration: BoxDecoration(
-        gradient: LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: [
-            AppColors.starGold.withValues(alpha: 0.12),
-            AppColors.starGold.withValues(alpha: 0.05),
-          ],
-        ),
-        borderRadius: AppRadius.lgAll,
-        border: Border.all(
-          color: AppColors.starGold.withValues(alpha: 0.3),
-        ),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              Container(
-                padding: const EdgeInsets.all(8),
-                decoration: BoxDecoration(
-                  color: AppColors.starGold.withValues(alpha: 0.2),
-                  borderRadius: AppRadius.mdAll,
-                ),
-                child: const Icon(
-                  Icons.lightbulb,
-                  color: AppColors.starGold,
-                  size: 20,
-                ),
-              ),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Text(
-                  actionItem.title,
-                  style: const TextStyle(
-                    color: AppColors.starGold,
-                    fontSize: 15,
-                    fontWeight: FontWeight.bold,
-                  ),
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 12),
-          Text(
-            actionItem.description,
-            style: const TextStyle(
-              color: AppColors.textPrimary,
-              fontSize: 14,
-              height: 1.6,
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  String _getScoreLabel(int score) {
-    final l10n = AppLocalizations.of(context);
-    if (score >= 85) return l10n?.scoreExcellent ?? 'Excellent';
-    if (score >= 70) return l10n?.scoreVeryGood ?? 'Very Good';
-    if (score >= 55) return l10n?.scoreGood ?? 'Good';
-    if (score >= 40) return l10n?.scoreFair ?? 'Fair';
-    return l10n?.scoreNeedsAttention ?? 'Needs Attention';
-  }
-
-  Color _getScoreColor(int score) {
-    if (score >= 80) return AppColors.success;
-    if (score >= 60) return AppColors.accent;
-    if (score >= 40) return AppColors.warning;
-    return AppColors.error;
-  }
-
-  Color _getSectionColor(int index) {
-    const colors = [
-      Color(0xFF6D5CFF),
-      Color(0xFF5B8DFF),
-      Color(0xFF2DCE89),
-      Color(0xFFFB8C4A),
-      Color(0xFF4CC9F0),
-      Color(0xFFF5365C),
-      Color(0xFFFFD166),
-      Color(0xFFA78BFA),
-    ];
-    return colors[index % colors.length];
-  }
-
-  IconData _mapIcon(String iconName) {
-    const iconMap = <String, IconData>{
-      'mood': Icons.mood,
-      'people': Icons.people,
-      'work': Icons.work,
-      'health': Icons.favorite,
-      'favorite': Icons.favorite,
-      'school': Icons.school,
-      'psychology': Icons.psychology,
-      'self_improvement': Icons.self_improvement,
-      'calendar': Icons.calendar_today,
-      'star': Icons.star,
-      'trending_up': Icons.trending_up,
-      'lightbulb': Icons.lightbulb,
-      'warning': Icons.warning_amber,
-      'handshake': Icons.handshake,
-      'family': Icons.family_restroom,
-      'money': Icons.attach_money,
-      'fitness': Icons.fitness_center,
-      'nature': Icons.nature_people,
-      'travel': Icons.flight,
-      'love': Icons.favorite_border,
-      'communication': Icons.chat_bubble_outline,
-      'creativity': Icons.palette,
-      'energy': Icons.bolt,
-      'balance': Icons.balance,
-      'growth': Icons.eco,
-      'pan_tool': Icons.pan_tool,
-      'timeline': Icons.timeline,
-    };
-    return iconMap[iconName] ?? Icons.auto_awesome;
-  }
-}
-
-class _ScoreGauge extends StatelessWidget {
-  final double score;
-  final double size;
-
-  const _ScoreGauge({required this.score, required this.size});
-
-  @override
-  Widget build(BuildContext context) {
-    return SizedBox(
-      width: size,
-      height: size,
-      child: CustomPaint(
-        painter: _ScoreGaugePainter(
-          score: score,
-          color: _getColor(),
-        ),
-        child: Center(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Text(
-                '${score.round()}',
-                style: TextStyle(
-                  color: _getColor(),
-                  fontSize: size * 0.28,
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
-              Text(
-                '/100',
-                style: TextStyle(
-                  color: AppColors.textTertiary,
-                  fontSize: size * 0.11,
-                ),
-              ),
-            ],
-          ),
         ),
       ),
     );
   }
 
-  Color _getColor() {
-    if (score >= 80) return AppColors.success;
-    if (score >= 60) return AppColors.accent;
-    if (score >= 40) return AppColors.warning;
-    return AppColors.error;
-  }
-}
-
-class _ScoreGaugePainter extends CustomPainter {
-  final double score;
-  final Color color;
-
-  _ScoreGaugePainter({required this.score, required this.color});
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final center = Offset(size.width / 2, size.height / 2);
-    final radius = size.width / 2 - 6;
-    const startAngle = -math.pi * 0.75;
-    const totalAngle = math.pi * 1.5;
-    final sweepAngle = totalAngle * (score / 100);
-
-    // Background arc
-    canvas.drawArc(
-      Rect.fromCircle(center: center, radius: radius),
-      startAngle,
-      totalAngle,
-      false,
-      Paint()
-        ..color = AppColors.divider
-        ..strokeWidth = 8
-        ..style = PaintingStyle.stroke
-        ..strokeCap = StrokeCap.round,
-    );
-
-    // Score arc
-    canvas.drawArc(
-      Rect.fromCircle(center: center, radius: radius),
-      startAngle,
-      sweepAngle,
-      false,
-      Paint()
-        ..color = color
-        ..strokeWidth = 8
-        ..style = PaintingStyle.stroke
-        ..strokeCap = StrokeCap.round,
-    );
+  Color _sectionAccent(int index, String iconName) {
+    // map icon keywords to semantic colors, with fallback rotation
+    final key = iconName.toLowerCase();
+    if (key.contains('heart') || key.contains('love') || key.contains('relation')) return AppColors.coral;
+    if (key.contains('work') || key.contains('career') || key.contains('money') || key.contains('coin')) return AppColors.gold;
+    if (key.contains('health') || key.contains('leaf') || key.contains('body')) return AppColors.sage;
+    if (key.contains('mood') || key.contains('mind') || key.contains('emotion')) return AppColors.rose;
+    if (key.contains('social') || key.contains('people') || key.contains('people_outline')) return AppColors.lavender;
+    // rotation fallback
+    const palette = [AppColors.gold, AppColors.lavender, AppColors.coral, AppColors.sage, AppColors.rose, AppColors.azure];
+    return palette[index % palette.length];
   }
 
-  @override
-  bool shouldRepaint(covariant _ScoreGaugePainter oldDelegate) =>
-      oldDelegate.score != score || oldDelegate.color != color;
+  IconData _iconFor(String name) {
+    switch (name) {
+      case 'heart':
+      case 'love': return Icons.favorite_outline;
+      case 'mood': return Icons.sentiment_satisfied;
+      case 'people':
+      case 'social': return Icons.people_outline;
+      case 'work':
+      case 'briefcase': return Icons.work_outline;
+      case 'money':
+      case 'coins':
+      case 'wallet': return Icons.attach_money;
+      case 'health':
+      case 'leaf': return Icons.spa_outlined;
+      case 'star': return Icons.star_outline;
+      case 'moon': return Icons.nightlight_round;
+      case 'sun':
+      case 'sunrise': return Icons.wb_sunny_outlined;
+      case 'hand':
+      case 'palm': return Icons.back_hand_outlined;
+      case 'eye':
+      case 'face': return Icons.visibility_outlined;
+      case 'sparkle':
+      case 'auto_awesome': return Icons.auto_awesome;
+      case 'compass': return Icons.explore_outlined;
+      case 'clock':
+      case 'time': return Icons.schedule;
+      case 'calendar': return Icons.calendar_today_outlined;
+      case 'family': return Icons.family_restroom;
+      case 'journey':
+      case 'path': return Icons.timeline;
+      default: return Icons.auto_awesome;
+    }
+  }
 }

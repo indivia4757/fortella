@@ -17,6 +17,7 @@ import '../widgets/fortune_result_view.dart';
 import '../widgets/common_states.dart';
 import '../widgets/skeleton_loader.dart';
 import '../widgets/credit_purchase_sheet.dart';
+import '../widgets/observatory.dart';
 import '../utils/page_transitions.dart';
 import 'profile_screen.dart';
 
@@ -86,7 +87,10 @@ class _TarotScreenState extends State<TarotScreen> {
       _saveReport(result);
     } catch (e) {
       setState(() => _isLoading = false);
+      // 에러 발생 시 소비한 크레딧 환불
       if (mounted) {
+        final creditService = context.read<CreditService>();
+        await creditService.addCredits(1);
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(AppLocalizations.of(context)!
@@ -126,35 +130,14 @@ class _TarotScreenState extends State<TarotScreen> {
     }
 
     return Scaffold(
-      backgroundColor: AppColors.background,
-      appBar: AppBar(
-        title: Text(
-          l10n.tarotReading,
-          style: const TextStyle(
-            color: AppColors.textPrimary,
-            fontWeight: FontWeight.bold,
-          ),
-        ),
-        backgroundColor: Colors.transparent,
-        elevation: 0,
-        iconTheme: const IconThemeData(color: AppColors.textPrimary),
-        actions: [
-          if (_result != null)
-            IconButton(
-              icon: const Icon(Icons.refresh),
-              tooltip: l10n.refresh,
-              onPressed: _checkCreditsAndGenerate,
-            ),
-        ],
+      extendBodyBehindAppBar: true,
+      appBar: ObservatoryAppBar(
+        title: '· ${l10n.tarotReading.toLowerCase()} ·',
+        showBack: !widget.isTab,
+        trailingIcon: _result != null ? Icons.refresh : null,
+        onTrailingTap: _result != null ? _checkCreditsAndGenerate : null,
       ),
-      body: Container(
-        decoration: const BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            colors: AppColors.backgroundGradient,
-          ),
-        ),
+      body: StarfieldBackground(
         child: SafeArea(
           child: SingleChildScrollView(
             padding: const EdgeInsets.all(20),
@@ -190,58 +173,13 @@ class _TarotScreenState extends State<TarotScreen> {
   }
 
   Widget _buildTabProfileRequired(AppLocalizations l10n) {
-    return Scaffold(
-      backgroundColor: AppColors.background,
-      body: Container(
-        decoration: const BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            colors: AppColors.backgroundGradient,
-          ),
-        ),
-        child: SafeArea(
-          child: Center(
-            child: Padding(
-              padding: const EdgeInsets.all(40),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  const Icon(Icons.style, size: 64, color: AppColors.accent),
-                  const SizedBox(height: 20),
-                  Text(
-                    l10n.tarotReading,
-                    style: AppTypography.headingMedium.copyWith(
-                      color: AppColors.textPrimary,
-                    ),
-                  ),
-                  const SizedBox(height: 12),
-                  Text(
-                    l10n.profileRequiredMessage(l10n.tarotReading),
-                    style: AppTypography.bodyLarge.copyWith(
-                      color: AppColors.textSecondary,
-                    ),
-                    textAlign: TextAlign.center,
-                  ),
-                  const SizedBox(height: 24),
-                  ElevatedButton(
-                    onPressed: () => Navigator.push(
-                      context,
-                      SlideUpRoute(page: const ProfileScreen()),
-                    ),
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: AppColors.accent,
-                      foregroundColor: Colors.white,
-                      padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 14),
-                    ),
-                    child: Text(l10n.goToProfileSettings),
-                  ),
-                ],
-              ),
-            ),
-          ),
-        ),
-      ),
+    return AppProfileRequiredScreen(
+      appBarTitle: l10n.tarotReading,
+      icon: Icons.auto_awesome,
+      title: l10n.tarotReading,
+      message: l10n.profileRequiredMessage(l10n.tarotReading),
+      actionLabel: l10n.goToProfileSettings,
+      onAction: () => Navigator.push(context, SlideUpRoute(page: const ProfileScreen())),
     );
   }
 
@@ -455,7 +393,8 @@ class _TarotScreenState extends State<TarotScreen> {
             icon: Icons.copy,
             label: l10n.copyResult,
             onTap: _copyResult,
-            color: AppColors.surfaceLight,
+            color: AppColors.accent,
+            outlined: true,
           ),
         ),
         const SizedBox(width: 10),
@@ -476,24 +415,32 @@ class _TarotScreenState extends State<TarotScreen> {
     required String label,
     required VoidCallback onTap,
     required Color color,
+    bool outlined = false,
   }) {
+    final fg = outlined ? color : AppColors.textOnPrimary;
     return Material(
-      color: color,
+      color: outlined ? Colors.transparent : color,
       borderRadius: AppRadius.mdAll,
       child: InkWell(
         borderRadius: AppRadius.mdAll,
         onTap: onTap,
-        child: Padding(
+        child: Container(
+          decoration: outlined
+              ? BoxDecoration(
+                  borderRadius: AppRadius.mdAll,
+                  border: Border.all(color: color, width: 1),
+                )
+              : null,
           padding: const EdgeInsets.symmetric(vertical: 12),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Icon(icon, color: AppColors.textOnPrimary, size: 18),
+              Icon(icon, color: fg, size: 18),
               const SizedBox(width: 8),
               Text(
                 label,
-                style: const TextStyle(
-                  color: AppColors.textOnPrimary,
+                style: TextStyle(
+                  color: fg,
                   fontWeight: FontWeight.w600,
                   fontSize: 13,
                 ),

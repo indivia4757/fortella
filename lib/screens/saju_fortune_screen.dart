@@ -18,6 +18,7 @@ import '../widgets/fortune_result_view.dart';
 import '../models/report_history.dart';
 import '../services/report_history_service.dart';
 import '../services/feature_usage_service.dart';
+import '../widgets/observatory.dart';
 import 'profile_screen.dart';
 import '../utils/page_transitions.dart';
 
@@ -311,27 +312,11 @@ class _SajuFortuneScreenState extends State<SajuFortuneScreen> {
     final profile = profileService.currentProfile;
 
     return Scaffold(
-      backgroundColor: AppColors.background,
-      appBar: AppBar(
-        title: Text(
-          AppLocalizations.of(context)!.sajuFortune,
-          style: const TextStyle(
-            color: AppColors.textPrimary,
-            fontWeight: FontWeight.bold,
-          ),
-        ),
-        backgroundColor: Colors.transparent,
-        elevation: 0,
-        iconTheme: const IconThemeData(color: AppColors.primary),
+      extendBodyBehindAppBar: true,
+      appBar: ObservatoryAppBar(
+        title: '· ${AppLocalizations.of(context)!.sajuFortune.toLowerCase()} · 사주 ·',
       ),
-      body: Container(
-        decoration: const BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            colors: AppColors.backgroundGradient,
-          ),
-        ),
+      body: StarfieldBackground(
         child: SafeArea(
           child: SingleChildScrollView(
             controller: _scrollController,
@@ -649,13 +634,15 @@ class _SajuFortuneScreenState extends State<SajuFortuneScreen> {
         Row(
           children: [
             Expanded(
-              child: ElevatedButton.icon(
+              child: OutlinedButton.icon(
                 onPressed: () => _copyResult(),
-                icon: const Icon(Icons.copy, size: 18),
-                label: Text(AppLocalizations.of(context)!.copyResult),
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: AppColors.surfaceLight,
-                  foregroundColor: AppColors.textOnPrimary,
+                icon: const Icon(Icons.copy, size: 18, color: AppColors.accent),
+                label: Text(
+                  AppLocalizations.of(context)!.copyResult,
+                  style: const TextStyle(color: AppColors.accent),
+                ),
+                style: OutlinedButton.styleFrom(
+                  side: const BorderSide(color: AppColors.accent, width: 1),
                   padding: const EdgeInsets.symmetric(vertical: 12),
                   shape: RoundedRectangleBorder(
                     borderRadius: AppRadius.smAll,

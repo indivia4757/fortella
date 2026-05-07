@@ -3879,6 +3879,408 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Pig'**
   String get czPig;
+
+  /// No description provided for @diaryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'My Fortune Diary'**
+  String get diaryTitle;
+
+  /// No description provided for @diaryHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Write your thoughts about this reading...'**
+  String get diaryHint;
+
+  /// No description provided for @diarySave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get diarySave;
+
+  /// No description provided for @diarySaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Diary saved'**
+  String get diarySaved;
+
+  /// No description provided for @diaryEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to record your thoughts'**
+  String get diaryEmpty;
+
+  /// No description provided for @palmEduTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Palm Reading Guide'**
+  String get palmEduTitle;
+
+  /// No description provided for @palmEduBannerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Learn Palm Lines'**
+  String get palmEduBannerTitle;
+
+  /// No description provided for @palmEduBannerDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Discover the meaning behind each palm line'**
+  String get palmEduBannerDesc;
+
+  /// No description provided for @palmEduIntroTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Palm Reading Basics'**
+  String get palmEduIntroTitle;
+
+  /// No description provided for @palmEduIntroDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Palm reading is a self-discovery tool with thousands of years of history. Through the lines and shape of your palm, you can read personality, talents, and life flow.'**
+  String get palmEduIntroDesc;
+
+  /// No description provided for @palmEduMajorLines.
+  ///
+  /// In en, this message translates to:
+  /// **'MAJOR LINES'**
+  String get palmEduMajorLines;
+
+  /// No description provided for @palmEduLifeLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Life Line'**
+  String get palmEduLifeLine;
+
+  /// No description provided for @palmEduLifeLineDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Runs from between the thumb and index finger down toward the wrist. Represents vitality, health, and energy.'**
+  String get palmEduLifeLineDesc;
+
+  /// No description provided for @palmEduLifeLineTips.
+  ///
+  /// In en, this message translates to:
+  /// **'The length of the life line is not directly related to lifespan. Depth and clarity matter more — a deep, clear line indicates strong vitality.'**
+  String get palmEduLifeLineTips;
+
+  /// No description provided for @palmEduHeadLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Head Line'**
+  String get palmEduHeadLine;
+
+  /// No description provided for @palmEduHeadLineDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Starts between the thumb and index finger and crosses the palm. Shows thinking style, intellectual ability, and learning approach.'**
+  String get palmEduHeadLineDesc;
+
+  /// No description provided for @palmEduHeadLineTips.
+  ///
+  /// In en, this message translates to:
+  /// **'A straight line indicates logical/analytical thinking, while a curved line suggests creative/intuitive thinking. Longer lines mean deeper contemplation.'**
+  String get palmEduHeadLineTips;
+
+  /// No description provided for @palmEduHeartLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Heart Line'**
+  String get palmEduHeartLine;
+
+  /// No description provided for @palmEduHeartLineDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Starts below the little finger and extends toward the index finger. Represents emotional expression, love, and relationship style.'**
+  String get palmEduHeartLineDesc;
+
+  /// No description provided for @palmEduHeartLineTips.
+  ///
+  /// In en, this message translates to:
+  /// **'A long line reaching the index finger suggests idealistic love; ending at the middle finger indicates a practical approach. Deeper curves mean richer emotions.'**
+  String get palmEduHeartLineTips;
+
+  /// No description provided for @palmEduFateLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Fate Line'**
+  String get palmEduFateLine;
+
+  /// No description provided for @palmEduFateLineDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Runs vertically from the wrist toward the middle finger. Shows career direction, life purpose, and social achievement.'**
+  String get palmEduFateLineDesc;
+
+  /// No description provided for @palmEduFateLineTips.
+  ///
+  /// In en, this message translates to:
+  /// **'No fate line? Don\'t worry — it\'s common for free-spirited individuals. Multiple branches indicate versatility and diverse talents.'**
+  String get palmEduFateLineTips;
+
+  /// No description provided for @palmEduMinorLines.
+  ///
+  /// In en, this message translates to:
+  /// **'MINOR LINES'**
+  String get palmEduMinorLines;
+
+  /// No description provided for @palmEduSunLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Sun Line (Success Line)'**
+  String get palmEduSunLine;
+
+  /// No description provided for @palmEduSunLineDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'A vertical line below the ring finger, associated with fame, success, and artistic talent.'**
+  String get palmEduSunLineDesc;
+
+  /// No description provided for @palmEduSunLineTips.
+  ///
+  /// In en, this message translates to:
+  /// **'A clear sun line suggests public recognition. It can appear later in life, so consistent effort matters.'**
+  String get palmEduSunLineTips;
+
+  /// No description provided for @palmEduHealthLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Health Line'**
+  String get palmEduHealthLine;
+
+  /// No description provided for @palmEduHealthLineDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Runs from below the little finger toward the wrist, indicating overall health status.'**
+  String get palmEduHealthLineDesc;
+
+  /// No description provided for @palmEduHealthLineTips.
+  ///
+  /// In en, this message translates to:
+  /// **'Having no health line is actually a good sign. A prominent line may suggest areas needing health attention.'**
+  String get palmEduHealthLineTips;
+
+  /// No description provided for @palmEduMarriageLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Marriage Line'**
+  String get palmEduMarriageLine;
+
+  /// No description provided for @palmEduMarriageLineDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Short horizontal lines below the little finger, above the heart line. Indicates significant relationships and marriage timing.'**
+  String get palmEduMarriageLineDesc;
+
+  /// No description provided for @palmEduMarriageLineTips.
+  ///
+  /// In en, this message translates to:
+  /// **'The number of lines doesn\'t mean number of marriages — they represent deep connections. The longest, clearest line is your most significant bond.'**
+  String get palmEduMarriageLineTips;
+
+  /// No description provided for @palmEduHandShape.
+  ///
+  /// In en, this message translates to:
+  /// **'HAND SHAPE ANALYSIS'**
+  String get palmEduHandShape;
+
+  /// No description provided for @palmEduHandShapeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Palm and Finger Shape'**
+  String get palmEduHandShapeTitle;
+
+  /// No description provided for @palmEduHandShapeDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Palm size, finger length ratio, and knuckle shape are also important factors in understanding personality and talents.'**
+  String get palmEduHandShapeDesc;
+
+  /// No description provided for @palmEduHandShapeTips.
+  ///
+  /// In en, this message translates to:
+  /// **'Wide palms with short fingers indicate practical nature; narrow palms with long fingers suggest analytical/scholarly tendencies. Prominent knuckles prefer systematic thinking.'**
+  String get palmEduHandShapeTips;
+
+  /// No description provided for @palmEduTipTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'For More Accurate Readings'**
+  String get palmEduTipTitle;
+
+  /// No description provided for @palmEduTipDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Analyzing both hands together gives better results. The left hand shows innate traits, the right hand shows current efforts. Take photos in bright lighting with your palm gently open.'**
+  String get palmEduTipDesc;
+
+  /// No description provided for @seasonNewYear.
+  ///
+  /// In en, this message translates to:
+  /// **'New Year Fortune'**
+  String get seasonNewYear;
+
+  /// No description provided for @seasonNewYearDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Start the year by checking your fortune for the year ahead'**
+  String get seasonNewYearDesc;
+
+  /// No description provided for @seasonSpring.
+  ///
+  /// In en, this message translates to:
+  /// **'Spring New Beginnings'**
+  String get seasonSpring;
+
+  /// No description provided for @seasonSpringDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Check today\'s fortune for your fresh start this spring'**
+  String get seasonSpringDesc;
+
+  /// No description provided for @seasonSummer.
+  ///
+  /// In en, this message translates to:
+  /// **'Summer Palm Analysis'**
+  String get seasonSummer;
+
+  /// No description provided for @seasonSummerDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Read your energy through palm reading this vibrant summer'**
+  String get seasonSummerDesc;
+
+  /// No description provided for @seasonAutumn.
+  ///
+  /// In en, this message translates to:
+  /// **'Autumn Face Reading'**
+  String get seasonAutumn;
+
+  /// No description provided for @seasonAutumnDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'In this season of harvest, discover the story in your face'**
+  String get seasonAutumnDesc;
+
+  /// No description provided for @seasonYearEnd.
+  ///
+  /// In en, this message translates to:
+  /// **'Next Year Preview'**
+  String get seasonYearEnd;
+
+  /// No description provided for @seasonYearEndDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'As the year wraps up, preview your fortune for next year'**
+  String get seasonYearEndDesc;
+
+  /// No description provided for @seasonTagSpring.
+  ///
+  /// In en, this message translates to:
+  /// **'Spring Pick'**
+  String get seasonTagSpring;
+
+  /// No description provided for @seasonTagSummer.
+  ///
+  /// In en, this message translates to:
+  /// **'Summer Pick'**
+  String get seasonTagSummer;
+
+  /// No description provided for @seasonTagAutumn.
+  ///
+  /// In en, this message translates to:
+  /// **'Autumn Pick'**
+  String get seasonTagAutumn;
+
+  /// No description provided for @seasonTagWinter.
+  ///
+  /// In en, this message translates to:
+  /// **'Winter Pick'**
+  String get seasonTagWinter;
+
+  /// No description provided for @seasonTagEvent.
+  ///
+  /// In en, this message translates to:
+  /// **'Seasonal Event'**
+  String get seasonTagEvent;
+
+  /// No description provided for @referralTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite Friends'**
+  String get referralTitle;
+
+  /// No description provided for @referralDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite a friend and you both get 2 free credits!'**
+  String get referralDesc;
+
+  /// No description provided for @referralMyCode.
+  ///
+  /// In en, this message translates to:
+  /// **'My Code'**
+  String get referralMyCode;
+
+  /// No description provided for @referralEnterCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Have a friend\'s referral code?'**
+  String get referralEnterCode;
+
+  /// No description provided for @referralApply.
+  ///
+  /// In en, this message translates to:
+  /// **'Apply'**
+  String get referralApply;
+
+  /// No description provided for @referralShareText.
+  ///
+  /// In en, this message translates to:
+  /// **'Get free AI fortune readings on Fortella! Referral code: {code}\nhttps://fortella.app'**
+  String referralShareText(String code);
+
+  /// No description provided for @referralCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} friends accepted your invitation'**
+  String referralCount(int count);
+
+  /// No description provided for @referralSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Referral code applied! You received {credits} credits'**
+  String referralSuccess(int credits);
+
+  /// No description provided for @referralInvalidCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Invalid referral code'**
+  String get referralInvalidCode;
+
+  /// No description provided for @referralOwnCode.
+  ///
+  /// In en, this message translates to:
+  /// **'You cannot use your own referral code'**
+  String get referralOwnCode;
+
+  /// No description provided for @referralAlreadyUsed.
+  ///
+  /// In en, this message translates to:
+  /// **'You have already used a referral code'**
+  String get referralAlreadyUsed;
+
+  /// No description provided for @referralAlreadyApplied.
+  ///
+  /// In en, this message translates to:
+  /// **'Referral code applied'**
+  String get referralAlreadyApplied;
+
+  /// No description provided for @referralError.
+  ///
+  /// In en, this message translates to:
+  /// **'Error processing referral code'**
+  String get referralError;
 }
 
 class _AppLocalizationsDelegate

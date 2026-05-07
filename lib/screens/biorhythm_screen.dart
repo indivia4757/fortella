@@ -13,6 +13,7 @@ import '../models/fortune_result.dart';
 import '../models/report_history.dart';
 import '../services/report_history_service.dart';
 import '../services/feature_usage_service.dart';
+import '../widgets/observatory.dart';
 import 'package:provider/provider.dart';
 
 class BiorhythmScreen extends StatefulWidget {
@@ -104,40 +105,13 @@ class _BiorhythmScreenState extends State<BiorhythmScreen> {
     }
 
     return Scaffold(
-      backgroundColor: AppColors.background,
-      appBar: AppBar(
-        title: Text(
-          localizations.biorhythm,
-          style: const TextStyle(
-            color: AppColors.textPrimary,
-            fontWeight: FontWeight.bold,
-          ),
-        ),
-        backgroundColor: Colors.transparent,
-        elevation: 0,
-        iconTheme: const IconThemeData(color: AppColors.textPrimary),
-        actions: _biorhythmResult != null
-            ? [
-                IconButton(
-                  icon: const Icon(Icons.refresh),
-                  tooltip: localizations.refresh,
-                  onPressed: _checkCreditsAndGenerate,
-                ),
-              ]
-            : null,
+      extendBodyBehindAppBar: true,
+      appBar: ObservatoryAppBar(
+        title: '· biorhythm · 바이오리듬 ·',
+        trailingIcon: _biorhythmResult != null ? Icons.refresh : null,
+        onTrailingTap: _biorhythmResult != null ? _checkCreditsAndGenerate : null,
       ),
-      body: Container(
-        decoration: const BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            colors: [
-              AppColors.background,
-              AppColors.surface,
-              AppColors.surfaceLight,
-            ],
-          ),
-        ),
+      body: StarfieldBackground(
         child: SafeArea(
           child: SingleChildScrollView(
             padding: const EdgeInsets.all(20),

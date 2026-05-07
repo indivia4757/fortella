@@ -6,6 +6,7 @@ import '../../config/app_theme.dart';
 import '../../l10n/app_localizations.dart';
 import '../../services/auth_service.dart';
 import '../../widgets/social_sign_in_button.dart';
+import '../../widgets/observatory.dart';
 import '../../utils/page_transitions.dart';
 import 'privacy_policy_screen.dart';
 
@@ -51,26 +52,12 @@ class _AccountSettingsScreenState extends State<AccountSettingsScreen> {
     final isAuth = authService.isAuthenticated;
 
     return Scaffold(
-      backgroundColor: AppColors.background,
-      appBar: AppBar(
-        title: Text(
-          l10n.accountSettings,
-          style: AppTypography.headingSmall.copyWith(
-            color: AppColors.textPrimary,
-          ),
-        ),
-        backgroundColor: Colors.transparent,
-        elevation: 0,
+      extendBodyBehindAppBar: true,
+      appBar: ObservatoryAppBar(
+        title: '· ${l10n.accountSettings.toLowerCase()} ·',
       ),
-      body: Container(
-        decoration: const BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            colors: AppColors.backgroundGradient,
-          ),
-        ),
-        child: SingleChildScrollView(
+      body: StarfieldBackground(
+        child: SafeArea(child: SingleChildScrollView(
           padding: EdgeInsets.fromLTRB(
             AppResponsive.horizontalPadding(context),
             16,
@@ -159,7 +146,7 @@ class _AccountSettingsScreenState extends State<AccountSettingsScreen> {
               ),
             ],
           ),
-        ),
+        )),
       ),
     );
   }

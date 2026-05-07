@@ -1,69 +1,104 @@
 import 'package:flutter/material.dart';
 
-/// Fortella 앱의 자기이해/관계 리포트 기반 다크 테마
-/// 차분한 인사이트 리포트 느낌의 컬러 팔레트
+/// Fortella Observatory — deep twilight + champagne gold.
+/// Editorial, premium, calm. Reads the sky before the noise.
 class AppColors {
-  // Primary Colors - 인사이트 블루/퍼플
-  static const Color primary = Color(0xFF6D5CFF);        // 인사이트 퍼플
-  static const Color primaryLight = Color(0xFF8A7BFF);   // 밝은 퍼플
-  static const Color primaryDark = Color(0xFF4E41D9);    // 딥 퍼플
+  // --- base · twilight ---
+  static const Color voidBlack   = Color(0xFF070A18);
+  static const Color midnight    = Color(0xFF0C1024); // primary background
+  static const Color ink         = Color(0xFF141A33);
+  static const Color velvet      = Color(0xFF1A2142);
+  static const Color surface     = Color(0xFF1E2647);
+  static const Color surface2    = Color(0xFF242D52);
 
-  // Accent Colors - 쿨 블루
-  static const Color accent = Color(0xFF5B8DFF);         // 쿨 블루
-  static const Color accentLight = Color(0xFF7BA4FF);    // 라이트 블루
-  static const Color accentDark = Color(0xFF3F6FE0);     // 딥 블루
+  // --- gold · primary accent ---
+  static const Color gold        = Color(0xFFE5C07B); // primary
+  static const Color goldHi      = Color(0xFFF2D59A);
+  static const Color goldDeep    = Color(0xFFC89B4E);
+  static Color goldSoft          = const Color(0xFFE5C07B).withValues(alpha: 0.10);
+  static Color goldLine          = const Color(0xFFE5C07B).withValues(alpha: 0.22);
+  static Color goldGlow          = const Color(0xFFE5C07B).withValues(alpha: 0.35);
 
-  // Background Colors - 차분한 다크 배경
-  static const Color background = Color(0xFF0F111A);     // 깊은 다크
-  static const Color surface = Color(0xFF171A26);        // 다크 서피스
-  static const Color surfaceLight = Color(0xFF1E2234);   // 라이트 서피스
+  // --- semantic accents ---
+  static const Color lavender    = Color(0xFFB8A5E3); // tarot · mind
+  static const Color lavenderDp  = Color(0xFF8E77C0);
+  static const Color coral       = Color(0xFFE89B8A); // relationships · love
+  static const Color coralDp     = Color(0xFFC87562);
+  static const Color sage        = Color(0xFF9DC3A8); // growth · body
+  static const Color sageDp      = Color(0xFF6E9B7A);
+  static const Color rose        = Color(0xFFE8B8A5); // face · beauty
+  static const Color roseDp      = Color(0xFFC29280);
+  static const Color azure       = Color(0xFF8FB8D4); // sky · today
+  static const Color azureDp     = Color(0xFF5F8BAE);
 
-  // Card Colors - 신비로운 카드
-  static const Color cardBackground = Color(0xFF171A26);  // 다크 카드
-  static const Color cardBorder = Color(0xFF2A3150);      // 차분한 보더
+  // --- text ---
+  static const Color textPrimary     = Color(0xFFF5F1E8); // cream
+  static const Color textPrimarySoft = Color(0xFFE8E3D5);
+  static const Color textSecondary   = Color(0xFFC8CBDA); // pearl
+  static const Color textTertiary    = Color(0xFF7A829C); // shadow
+  static const Color textMuted       = Color(0xFF505870); // deep shadow
+  static const Color textOnPrimary   = Color(0xFF2A1F0A); // dark text on gold
 
-  // Text Colors - 명확한 가독성
-  static const Color textPrimary = Color(0xFFFFFFFF);    // 순수 화이트
-  static const Color textSecondary = Color(0xFFA8B0C8);  // 밝은 그레이
-  static const Color textTertiary = Color(0xFF6E768E);   // 뮤티드 그레이
-  static const Color textOnPrimary = Color(0xFFFFFFFF);  // 순수 화이트
+  // --- lines ---
+  static Color hair        = const Color(0xFFFFFFFF).withValues(alpha: 0.06);
+  static Color hairFaint   = const Color(0xFFFFFFFF).withValues(alpha: 0.03);
+  static Color hairGold    = const Color(0xFFE5C07B).withValues(alpha: 0.14);
 
-  // Gradient Colors - 인사이트 그라데이션
+  // --- gradients ---
   static const List<Color> backgroundGradient = [
-    Color(0xFF0F111A),  // 깊은 다크
-    Color(0xFF151827),  // 다크 블루
-    Color(0xFF121626),  // 딥 네이비
+    Color(0xFF070A18),
+    Color(0xFF0C1024),
+    Color(0xFF0A0D20),
   ];
 
-  static const List<Color> buttonGradient = [
-    Color(0xFF6D5CFF),  // 인사이트 퍼플
-    Color(0xFF5B8DFF),  // 쿨 블루
+  static const List<Color> goldGradient = [
+    Color(0xFFF2D59A),
+    Color(0xFFE5C07B),
+    Color(0xFFC89B4E),
   ];
 
   static const List<Color> cardGradient = [
-    Color(0xFF171A26),  // 다크 서피스
-    Color(0xFF1E2234),  // 라이트 서피스
+    Color(0xFF1A2142),
+    Color(0xFF141A33),
   ];
 
-  // Constellation/Star Colors - 포인트
-  static const Color starGold = Color(0xFFFFD166);       // 소프트 골드
-  static const Color starWhite = Color(0xFFFFFFFF);      // 화이트 별
-  static const Color constellation = Color(0xFF7BA4FF);  // 블루 연결선
+  static const List<Color> glowGradient = [
+    Color(0x1AE5C07B),
+    Color(0x00E5C07B),
+  ];
 
-  // AI Element Color - 신비로운 AI
-  static const Color aiElement = Color(0xFF6D5CFF);      // 인사이트 퍼플
+  // --- status ---
+  static const Color success = Color(0xFF9DC3A8); // sage
+  static const Color warning = Color(0xFFE89B8A); // coral
+  static const Color error   = Color(0xFFE87A6A);
+  static const Color info    = Color(0xFF8FB8D4); // azure
 
-  // Status Colors - 선명한 상태 색상
-  static const Color success = Color(0xFF2DCE89);        // 네온 그린
-  static const Color warning = Color(0xFFFB8C4A);        // 코랄 오렌지
-  static const Color error = Color(0xFFF5365C);          // 네온 레드
-  static const Color info = Color(0xFF4CC9F0);           // 시안 블루
+  // --- shadows ---
+  static Color shadow      = const Color(0xFF000000).withValues(alpha: 0.55);
+  static Color shadowSoft  = const Color(0xFF000000).withValues(alpha: 0.25);
+  static Color shadowGold  = const Color(0xFFE5C07B).withValues(alpha: 0.18);
 
-  // Shadow Colors - 신비로운 글로우 효과
-  static Color shadow = const Color(0xFF000000).withValues(alpha: 0.45);
-  static Color shadowLight = const Color(0xFF6D5CFF).withValues(alpha: 0.18);
+  // --- dividers (legacy aliases kept for backward-compat) ---
+  static Color get divider      => hair;
+  static Color get dividerLight => hairFaint;
 
-  // Divider Colors - 은은한 구분선
-  static const Color divider = Color(0xFF28304A);
-  static const Color dividerLight = Color(0xFF1E2234);
+  // --- legacy aliases (will be phased out) ---
+  // Keep these so the massive existing codebase compiles while we migrate screens.
+  static const Color primary        = gold;
+  static const Color primaryLight   = goldHi;
+  static const Color primaryDark    = goldDeep;
+  static const Color accent         = gold;
+  static const Color accentLight    = goldHi;
+  static const Color accentDark     = goldDeep;
+  static const Color background     = midnight;
+  static const Color surfaceLight   = surface2;
+  static const Color cardBackground = ink;
+  static const Color cardBorder     = surface;
+  static const Color starGold       = gold;
+  static const Color starWhite      = textPrimary;
+  static const Color constellation  = lavender;
+  static const Color aiElement      = gold;
+
+  // --- legacy gradient aliases ---
+  static const List<Color> buttonGradient = goldGradient;
 }

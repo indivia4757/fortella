@@ -18,6 +18,7 @@ import '../models/report_history.dart';
 import '../widgets/fortune_result_view.dart';
 import '../widgets/skeleton_loader.dart';
 import '../widgets/credit_purchase_sheet.dart';
+import '../widgets/observatory.dart';
 import 'package:image_picker/image_picker.dart';
 
 class FaceReadingScreen extends StatefulWidget {
@@ -120,38 +121,18 @@ class _FaceReadingScreenState extends State<FaceReadingScreen> {
     final l10n = AppLocalizations.of(context)!;
 
     return Scaffold(
-      backgroundColor: AppColors.background,
-      appBar: AppBar(
-        title: Text(
-          l10n.faceReadingTitle,
-          style: const TextStyle(
-            color: AppColors.textPrimary,
-            fontWeight: FontWeight.bold,
-          ),
-        ),
-        backgroundColor: Colors.transparent,
-        elevation: 0,
-        iconTheme: const IconThemeData(color: AppColors.textPrimary),
-        actions: [
-          if (_result != null)
-            IconButton(
-              icon: const Icon(Icons.refresh),
-              tooltip: l10n.refresh,
-              onPressed: () => setState(() {
-                _result = null;
-                _faceImage = null;
-              }),
-            ),
-        ],
+      extendBodyBehindAppBar: true,
+      appBar: ObservatoryAppBar(
+        title: '· face · 관상 ·',
+        trailingIcon: _result != null ? Icons.refresh : null,
+        onTrailingTap: _result != null
+            ? () => setState(() {
+                  _result = null;
+                  _faceImage = null;
+                })
+            : null,
       ),
-      body: Container(
-        decoration: const BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            colors: AppColors.backgroundGradient,
-          ),
-        ),
+      body: StarfieldBackground(
         child: SafeArea(
           child: SingleChildScrollView(
             padding: const EdgeInsets.all(20),
@@ -349,22 +330,26 @@ class _FaceReadingScreenState extends State<FaceReadingScreen> {
       children: [
         Expanded(
           child: Material(
-            color: AppColors.surfaceLight,
+            color: Colors.transparent,
             borderRadius: AppRadius.mdAll,
             child: InkWell(
               borderRadius: AppRadius.mdAll,
               onTap: _copyResult,
-              child: Padding(
+              child: Container(
+                decoration: BoxDecoration(
+                  borderRadius: AppRadius.mdAll,
+                  border: Border.all(color: AppColors.accent, width: 1),
+                ),
                 padding: const EdgeInsets.symmetric(vertical: 12),
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    const Icon(Icons.copy, color: AppColors.textOnPrimary, size: 18),
+                    const Icon(Icons.copy, color: AppColors.accent, size: 18),
                     const SizedBox(width: 8),
                     Text(
                       l10n.copyResult,
                       style: const TextStyle(
-                        color: AppColors.textOnPrimary,
+                        color: AppColors.accent,
                         fontWeight: FontWeight.w600,
                         fontSize: 13,
                       ),
