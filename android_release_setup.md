@@ -29,9 +29,9 @@ keytool -genkey -v -keystore fortella-release-key.keystore -alias fortella -keya
 ```
 키 저장소 비밀번호 입력: [안전한 비밀번호 입력]
 새 비밀번호 다시 입력: [비밀번호 재입력]
-이름과 성을 입력하십시오: YSoft
+이름과 성을 입력하십시오: Michorang
 조직 단위 이름을 입력하십시오: Development
-조직 이름을 입력하십시오: YSoft
+조직 이름을 입력하십시오: Michorang
 구/군/시 이름을 입력하십시오: Seoul
 시/도 이름을 입력하십시오: Seoul
 이 조직의 두 자리 국가 코드를 입력하십시오: KR

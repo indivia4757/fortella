@@ -158,7 +158,7 @@ flutter build appbundle --release
 
 ### Step 5: 앱 정보 설정
 ```
-개발자 이름: YSoft
+개발자 이름: Michorang
 개발자 이메일: support@fortella.app
 웹사이트: (선택사항)
 개인정보처리방침: https://your-privacy-policy-url.com
@@ -217,9 +217,9 @@ flutter build appbundle --release
 
 ## 📞 지원 정보
 
-**개발자**: YSoft  
+**개발자**: Michorang  
 **지원 이메일**: support@fortella.app  
-**저작권**: © 2024 YSoft. All rights reserved.
+**저작권**: © 2024 Michorang. All rights reserved.
 
 ---
 

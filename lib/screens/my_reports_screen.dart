@@ -10,6 +10,7 @@ import '../widgets/language_selector.dart';
 import '../utils/page_transitions.dart';
 import '../widgets/empty_state.dart';
 import '../widgets/report_filter_chips.dart';
+import '../widgets/report_type_badge.dart';
 import '../widgets/observatory.dart';
 import 'profile_screen.dart';
 import 'report_detail_screen.dart';
@@ -40,11 +41,11 @@ class _MyReportsScreenState extends State<MyReportsScreen> {
                     AppResponsive.horizontalPadding(context), 14,
                     8, 0,
                   ),
-                  child: Row(
+                  child: const Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      const MonoLabel('· history · 기록 ·'),
-                      const LanguageSelector(),
+                      MonoLabel('· history · 기록 ·'),
+                      LanguageSelector(),
                     ],
                   ),
                 ),
@@ -55,7 +56,7 @@ class _MyReportsScreenState extends State<MyReportsScreen> {
                     AppResponsive.horizontalPadding(context), 14,
                     AppResponsive.horizontalPadding(context), 10,
                   ),
-                  child: SerifHeadline(
+                  child: const SerifHeadline(
                     text: '당신의 ',
                     italicAccent: '기록',
                     size: 30,
@@ -147,26 +148,44 @@ class _MyReportsScreenState extends State<MyReportsScreen> {
       ),
       child: Row(
         children: [
-          _buildStatItem('$totalCount', '총 횟수'),
+          _buildStatItem(value: '$totalCount', label: '총 횟수'),
           _buildStatDivider(),
-          _buildStatItem(topType.displayIcon, '최다'),
+          _buildStatItem(
+            label: '최다',
+            icon: ReportTypeBadge(
+              type: topType,
+              selected: true,
+              size: 30,
+              iconSize: 16,
+            ),
+          ),
           _buildStatDivider(),
-          _buildStatItem('${avgScore.round()}', '평균 점수'),
+          _buildStatItem(value: '${avgScore.round()}', label: '평균 점수'),
         ],
       ),
     );
   }
 
-  Widget _buildStatItem(String value, String label) {
+  Widget _buildStatItem({
+    String? value,
+    required String label,
+    Widget? icon,
+  }) {
     return Expanded(
       child: Column(
         children: [
-          Text(
-            value,
-            style: const TextStyle(
-              color: AppColors.textPrimary,
-              fontSize: 20,
-              fontWeight: FontWeight.bold,
+          SizedBox(
+            height: 30,
+            child: Center(
+              child: icon ??
+                  Text(
+                    value ?? '',
+                    style: const TextStyle(
+                      color: AppColors.textPrimary,
+                      fontSize: 20,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
             ),
           ),
           const SizedBox(height: 2),
@@ -397,7 +416,11 @@ class _ReportCard extends StatelessWidget {
           ),
           child: Row(
             children: [
-              Text(report.type.displayIcon, style: const TextStyle(fontSize: 28)),
+              ReportTypeBadge(
+                type: report.type,
+                size: 42,
+                iconSize: 22,
+              ),
               const SizedBox(width: 14),
               Expanded(
                 child: Column(

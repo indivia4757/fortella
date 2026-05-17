@@ -4,12 +4,12 @@
 
 ### **회사명**
 ```
-YSoft
+Michorang
 ```
 
 ### **저작권 표기**
 ```
-© 2024 YSoft. All rights reserved.
+© 2024 Michorang. All rights reserved.
 ```
 
 ### **저작권 연도**
@@ -28,12 +28,12 @@ Fortella - AI Fortune Analysis
 
 ### **저작권 표기 (한국어)**
 ```
-© 2024 YSoft. 모든 권리 보유.
+© 2024 Michorang. 모든 권리 보유.
 ```
 
 ### **저작권 표기 (영어)**
 ```
-© 2024 YSoft. All rights reserved.
+© 2024 Michorang. All rights reserved.
 ```
 
 ---
@@ -64,7 +64,7 @@ Fortella - AI Fortune Analysis
 
 ### **저작권 필드 입력값**
 ```
-© 2024 YSoft. All rights reserved.
+© 2024 Michorang. All rights reserved.
 ```
 
 ### **추가 정보**
@@ -97,7 +97,7 @@ AI 분석 기능은 OpenAI의 ChatGPT API를 활용합니다.
 
 ### **연락처**
 ```
-회사: YSoft
+회사: Michorang
 이메일: copyright@fortella.app
 지원: support@fortella.app
 ```
@@ -117,7 +117,7 @@ AI 분석 기능은 OpenAI의 ChatGPT API를 활용합니다.
 
 ### **저작권 고지**
 ```
-이 앱의 모든 원본 콘텐츠는 YSoft의 저작권입니다.
+이 앱의 모든 원본 콘텐츠는 Michorang의 저작권입니다.
 무단 복제, 배포, 수정을 금지합니다.
 ```
 
@@ -136,11 +136,11 @@ AI 분석 기능은 OpenAI의 ChatGPT API를 활용합니다.
 2. App Information → Copyright
 3. 다음 텍스트 입력:
    ```
-   © 2024 YSoft. All rights reserved.
+   © 2024 Michorang. All rights reserved.
    ```
 
 ### **추가 정보 (선택사항)**
-- **개발자**: YSoft
+- **개발자**: Michorang
 - **연락처**: support@fortella.app
 - **웹사이트**: (선택사항)
 
@@ -150,13 +150,13 @@ AI 분석 기능은 OpenAI의 ChatGPT API를 활용합니다.
 
 ### **로고 및 아이콘**
 ```
-Fortella 로고 및 앱 아이콘은 YSoft의 상표권입니다.
+Fortella 로고 및 앱 아이콘은 Michorang의 상표권입니다.
 무단 사용을 금지합니다.
 ```
 
 ### **색상 및 디자인**
 ```
-앱의 색상 팔레트 및 디자인 요소는 YSoft의 브랜드 자산입니다.
+앱의 색상 팔레트 및 디자인 요소는 Michorang의 브랜드 자산입니다.
 ```
 
 ---

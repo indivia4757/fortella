@@ -241,7 +241,7 @@ flutter build ios --release --verbose
 
 **Version Information**
 ```
-- Copyright: 2024 YSoft
+- Copyright: 2024 Michorang
 - Age Rating: 4+ (All Ages)
 - Trade Representative Contact: [연락처 정보]
 ```

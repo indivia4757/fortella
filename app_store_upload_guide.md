@@ -28,7 +28,7 @@
 
 **App Store Connect에 입력할 저작권 정보:**
 ```
-© 2024 YSoft. All rights reserved.
+© 2024 Michorang. All rights reserved.
 ```
 
 ## 📋 App Store Connect 설정 방법
@@ -58,7 +58,7 @@
 1. **App Information** 탭 선택
 2. **Copyright** 필드에 다음 내용 입력:
    ```
-   © 2024 YSoft. All rights reserved.
+   © 2024 Michorang. All rights reserved.
    ```
 3. **저장** 버튼 클릭
 
@@ -125,7 +125,7 @@ fortune, palm reading, face reading, AI, analysis, future, prediction, entertain
 
 ## 📞 지원 정보
 
-**개발자:** YSoft  
+**개발자:** Michorang  
 **지원 이메일:** support@fortella.app  
 **저작권 문의:** copyright@fortella.app  
 

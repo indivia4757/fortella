@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import '../config/app_colors.dart';
 import '../models/report_history.dart';
+import 'report_type_badge.dart';
 
 /// 리포트 필터 칩 행 (가로 스크롤)
 class ReportFilterChips extends StatelessWidget {
@@ -16,24 +17,30 @@ class ReportFilterChips extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final filters = <_FilterItem>[
-      _FilterItem(null, 'All', '📋'),
-      _FilterItem(ReportType.todayFortune, '', '☀️'),
-      _FilterItem(ReportType.monthlyFortune, '', '📅'),
-      _FilterItem(ReportType.palm, '', '🤚'),
-      _FilterItem(ReportType.faceReading, '', '👤'),
-      _FilterItem(ReportType.tarot, '', '🃏'),
-      _FilterItem(ReportType.saju, '', '🔮'),
-      _FilterItem(ReportType.coupleCompatibility, '', '💕'),
-      _FilterItem(ReportType.biorhythm, '', '📊'),
+    const filters = <_FilterItem>[
+      _FilterItem(null, 'All'),
+      _FilterItem(ReportType.todayFortune, ''),
+      _FilterItem(ReportType.monthlyFortune, ''),
+      _FilterItem(ReportType.palm, ''),
+      _FilterItem(ReportType.faceReading, ''),
+      _FilterItem(ReportType.tarot, ''),
+      _FilterItem(ReportType.saju, ''),
+      _FilterItem(ReportType.coupleCompatibility, ''),
+      _FilterItem(ReportType.biorhythm, ''),
     ];
 
     return SizedBox(
-      height: 38,
-      child: ListView.separated(
+      height: 80,
+      child: GridView.builder(
         scrollDirection: Axis.horizontal,
+        physics: const BouncingScrollPhysics(),
+        gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+          crossAxisCount: 2,
+          mainAxisExtent: 42,
+          mainAxisSpacing: 8,
+          crossAxisSpacing: 8,
+        ),
         itemCount: filters.length,
-        separatorBuilder: (_, __) => const SizedBox(width: 8),
         itemBuilder: (context, index) {
           final filter = filters[index];
           final isSelected = filter.type == selectedType;
@@ -45,22 +52,32 @@ class ReportFilterChips extends StatelessWidget {
             },
             child: AnimatedContainer(
               duration: const Duration(milliseconds: 200),
-              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+              padding: EdgeInsets.fromLTRB(
+                filter.label.isEmpty ? 4 : 5,
+                4,
+                filter.label.isEmpty ? 4 : 12,
+                4,
+              ),
               decoration: BoxDecoration(
                 color: isSelected
-                    ? AppColors.primary.withValues(alpha: 0.2)
+                    ? AppColors.cardBackground.withValues(alpha: 0.95)
                     : AppColors.cardBackground,
-                borderRadius: BorderRadius.circular(19),
+                borderRadius: BorderRadius.circular(21),
                 border: Border.all(
                   color: isSelected
-                      ? AppColors.primary
+                      ? (filter.type?.accentColor ?? AppColors.accent)
                       : AppColors.cardBorder,
                 ),
               ),
               child: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Text(filter.emoji, style: const TextStyle(fontSize: 14)),
+                  ReportTypeBadge(
+                    type: filter.type,
+                    selected: isSelected,
+                    size: 30,
+                    iconSize: filter.type == null ? 15 : 17,
+                  ),
                   if (filter.label.isNotEmpty) ...[
                     const SizedBox(width: 6),
                     Text(
@@ -88,7 +105,6 @@ class ReportFilterChips extends StatelessWidget {
 class _FilterItem {
   final ReportType? type;
   final String label;
-  final String emoji;
 
-  const _FilterItem(this.type, this.label, this.emoji);
+  const _FilterItem(this.type, this.label);
 }

@@ -107,4 +107,4 @@ URL 생성 후:
 개인정보처리방침에 포함된 연락처:
 - **Email**: privacy@fortella.app
 - **Support**: support@fortella.app
-- **Company**: YSoft 
+- **Company**: Michorang 
